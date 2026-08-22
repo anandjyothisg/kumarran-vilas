@@ -5,12 +5,12 @@ const LoadingPage = () => {
   const [showContent, setShowContent] = useState(false);
   const [particles, setParticles] = useState([]);
 
-  // Kumarran Vilas theme colors
+  // Kumaran Vilas theme colors (desaturated 40% for a calmer look)
   const colors = {
-    maroon: '#8B1A1A', // Dark maroon for inner circle
-    gold: '#F9E5B7',   // Golden yellow for background
-    darkGold: '#D4AF37', // Darker gold for accents
-    red: '#B22222',    // Red for some elements
+    maroon: '#833737', // Dark maroon for inner circle
+    gold: '#ECE0C4',   // Golden yellow for background
+    darkGold: '#B59E56', // Darker gold for accents
+    red: '#953F3F',    // Red for some elements
   };
 
   useEffect(() => {
@@ -67,7 +67,7 @@ const LoadingPage = () => {
         ))}
         <div className="absolute inset-0 opacity-20" 
           style={{
-            background: `repeating-conic-gradient(rgba(212, 175, 55, 0.1) 0deg, rgba(212, 175, 55, 0) 5deg, rgba(212, 175, 55, 0.1) 10deg)`,
+            background: `repeating-conic-gradient(rgba(181, 158, 86, 0.1) 0deg, rgba(181, 158, 86, 0) 5deg, rgba(181, 158, 86, 0.1) 10deg)`,
             animation: 'spin 40s linear infinite'
           }}
         />
@@ -84,18 +84,18 @@ const LoadingPage = () => {
         <div className="absolute w-60 h-60 rounded-full animate-pulse-glow border opacity-70"
              style={{
                borderColor: colors.darkGold,
-               boxShadow: `0 0 15px 2px rgba(212, 175, 55, 0.4)`,
+               boxShadow: `0 0 15px 2px rgba(181, 158, 86, 0.4)`,
                animation: 'pulse-glow 3s ease-in-out infinite alternate'
              }}></div>
 
         <div className="absolute w-48 h-48 rounded-full flex items-center justify-center"
              style={{
                backgroundColor: colors.maroon,
-               boxShadow: 'inset 0 0 20px 5px rgba(80, 0, 0, 0.55)'
+               boxShadow: 'inset 0 0 20px 5px rgba(80, 30, 30, 0.55)'
              }}>
           <div className="absolute inset-0 rounded-full"
                style={{
-                 background: 'radial-gradient(circle at center, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0) 70%)'
+                 background: 'radial-gradient(circle at center, rgba(204, 180, 51, 0.15) 0%, rgba(204, 180, 51, 0) 70%)'
                }}></div>
         </div>
 
@@ -105,14 +105,14 @@ const LoadingPage = () => {
             alt="Om Symbol" 
             className="w-36 h-36 object-contain z-10"
             style={{
-              filter: 'drop-shadow(0 0 8px rgba(255, 215, 0, 0.8))',
+              filter: 'drop-shadow(0 0 8px rgba(204, 180, 51, 0.8))',
               animation: 'pulse-subtle 2s infinite ease-in-out'
             }}
           />
           <div 
             className="absolute inset-0 rounded-full"
             style={{
-              background: 'radial-gradient(circle at center, rgba(255, 215, 0, 0.4) 0%, rgba(255, 215, 0, 0) 70%)',
+              background: 'radial-gradient(circle at center, rgba(204, 180, 51, 0.4) 0%, rgba(204, 180, 51, 0) 70%)',
               animation: 'pulse-glow 4s infinite ease-in-out alternate',
             }}
           />
@@ -120,27 +120,27 @@ const LoadingPage = () => {
       </div>
 
       <div className="absolute bottom-16 left-0 right-0 flex flex-col items-center">
-        <div className="w-64 h-1.5 rounded-full overflow-hidden mb-3" style={{ backgroundColor: 'rgba(139, 26, 26, 0.3)' }}>
+        <div className="w-64 h-1.5 rounded-full overflow-hidden mb-3" style={{ backgroundColor: 'rgba(131, 55, 55, 0.3)' }}>
           <div 
             className="h-full rounded-full"
             style={{ 
               width: `${loadingProgress}%`,
               transition: 'width 0.3s ease-out',
               background: `linear-gradient(90deg, ${colors.maroon}, ${colors.red}, ${colors.maroon})`,
-              boxShadow: '0 0 10px rgba(139, 26, 26, 0.7)'
+              boxShadow: '0 0 10px rgba(131, 55, 55, 0.7)'
             }}
           />
         </div>
         <div className="font-semibold tracking-wider text-lg" 
           style={{ 
             color: colors.maroon, 
-            textShadow: '0 0 5px rgba(255, 215, 0, 0.5)' 
+            textShadow: '0 0 5px rgba(204, 180, 51, 0.5)' 
           }}>
-          {loadingProgress < 100 ? 'LOADING...' : 'KUMARRAN VILAS'}
+          {loadingProgress < 100 ? 'LOADING...' : 'KUMARAN VILAS'}
         </div>
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes spin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }

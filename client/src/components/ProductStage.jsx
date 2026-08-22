@@ -3,13 +3,13 @@ import React, { useState, useEffect } from 'react';
 const ProductStage = () => {
   // Replace these with your actual product images
   const products = [
-    { id: 1, name: 'Product 1', image: 'images/specialvibuthi/03.png' },
-    { id: 2, name: 'Product 2', image: 'images/handmadetranscopy.png' },
-    { id: 3, name: 'Product 3', image: 'images/regularvibuthi/03trans.png' },
-    { id: 4, name: 'Product 4', image: 'images/plainvibuthi/04.png' },
-    { id: 5, name: 'Product 5', image: 'images/villaisandal/06.png' },
-    { id: 5, name: 'Product 5', image: 'images/ppvibuthi/03trans.png' },
-    { id: 5, name: 'Product 5', image: 'images/javvadhu/01trans.png' },
+    { id: 1, name: 'Special Quality Viboothi', image: '/images/specialvibuthi/03.png' },
+    { id: 2, name: 'Hand Made Paper Packets', image: '/images/handmadetranscopy.png' },
+    { id: 3, name: 'Regular Quality Viboothi', image: '/images/regularvibuthi/03trans.png' },
+    { id: 4, name: 'Plain Viboothi', image: '/images/plainvibuthi/04.png' },
+    { id: 5, name: 'Sandal Scented Balls', image: '/images/villaisandal/06.png' },
+    { id: 6, name: 'Pouch Packing Viboothi', image: '/images/ppvibuthi/03trans.png' },
+    { id: 7, name: 'Javvathu Powder', image: '/images/javvadhu/01trans.png' },
   ];
 
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -24,13 +24,15 @@ const ProductStage = () => {
   }, [products.length]);
 
   return (
-    <div className="w-full">
+    <div className="w-full overflow-hidden">
       {/* Main Container */}
       <div className="relative w-full">
-        
-        {/* Background Stage Image Container */}
-        <div 
-          className="relative w-full scale-150 md:scale-100 origin-center"
+
+        {/* Background Stage Image Container.
+            Mobile zooms in slightly to keep the stage readable, but the parent
+            clips the overflow so the page never scrolls sideways. */}
+        <div
+          className="relative w-full scale-125 md:scale-100 origin-center"
           style={{
             aspectRatio: '2368/1204', // Maintains original image aspect ratio (2368:1204)
             backgroundImage: "url('/images/stagebg.png')",

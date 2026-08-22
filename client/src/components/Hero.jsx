@@ -91,9 +91,18 @@ const Hero = () => {
   };
 
   return (
-    <section id="home" className="relative w-full h-auto overflow-hidden bg-black">
-      {/* Image slider with 16:9 aspect ratio */}
-      <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+    <section id="home" className="relative w-full h-auto lg:px-8 lg:pt-8">
+      <h1 className="sr-only">Palani Kumaran Vilas — Viboothi, Sandalwood & Pooja Products Since 1940</h1>
+      {/* Aspect ratio matches the real banner files (1920x900 = 2.133:1) so the
+          artwork is never cropped. Full-bleed on mobile; capped and inset on
+          desktop so the gallery reads as a contained panel. */}
+      {/* aspect-ratio (not percentage padding) so the box keeps the banner's
+          exact 1920x900 ratio even with a max-width applied — the image then
+          fills it edge to edge with no letterbox bars. */}
+      <div
+        className="relative w-full overflow-hidden lg:rounded-lg lg:max-w-7xl lg:mx-auto"
+        style={{ aspectRatio: '1920 / 900' }}
+      >
         {images.map((img, index) => (
           <div
             key={index}
@@ -101,9 +110,11 @@ const Hero = () => {
               index === currentSlide ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <img 
+            <img
               src={img}
-              alt={`Slide ${index + 1}`}
+              alt={`Palani Kumaran Vilas — banner ${index + 1}`}
+              width={1920}
+              height={900}
               className="w-full h-full object-cover"
               loading={index === 0 ? "eager" : "lazy"}
             />
@@ -112,58 +123,58 @@ const Hero = () => {
         
         {/* Subtle bottom vignette only */}
         <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/40 to-transparent"></div>
-      </div>
-      
-      {/* Pure white arrow SVGs with no container or background */}
-      <div 
-        onClick={handlePrev}
-        className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer"
-        aria-label="Previous slide"
-      >
-        <svg
-          className="w-8 h-8 md:w-10 md:h-10"
-          fill="none"
-          stroke="white"
-          strokeWidth="2.5"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-      </div>
 
-      <div
-        onClick={handleNext}
-        className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer"
-        aria-label="Next slide"
-      >
-        <svg
-          className="w-8 h-8 md:w-10 md:h-10"
-          fill="none"
-          stroke="white"
-          strokeWidth="2.5"
-          viewBox="0 0 24 24"
-          xmlns="http://www.w3.org/2000/svg"
+        {/* Pure white arrow SVGs with no container or background */}
+        <button
+          onClick={handlePrev}
+          className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer"
+          aria-label="Previous slide"
         >
-          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </div>
-      
-      {/* Sleek curved rectangular indicators */}
-      <div className="absolute bottom-3 md:bottom-5 left-0 right-0 flex justify-center gap-2 z-20">
-        {images.map((_, index) => (
-          <div
-            key={index}
-            className={`h-1 md:h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
-              index === currentSlide ? 'bg-white w-4 md:w-6' : 'bg-white/40 w-2 md:w-3'
-            }`}
-            onClick={() => {
-              setCurrentSlide(index);
-              resetTimer();
-            }}
-            aria-hidden="true"
-          />
-        ))}
+          <svg
+            className="w-8 h-8 md:w-10 md:h-10"
+            fill="none"
+            stroke="white"
+            strokeWidth="2.5"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 cursor-pointer"
+          aria-label="Next slide"
+        >
+          <svg
+            className="w-8 h-8 md:w-10 md:h-10"
+            fill="none"
+            stroke="white"
+            strokeWidth="2.5"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        {/* Sleek curved rectangular indicators */}
+        <div className="absolute bottom-3 md:bottom-5 left-0 right-0 flex justify-center gap-2 z-20">
+          {images.map((_, index) => (
+            <div
+              key={index}
+              className={`h-1 md:h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
+                index === currentSlide ? 'bg-white w-4 md:w-6' : 'bg-white/40 w-2 md:w-3'
+              }`}
+              onClick={() => {
+                setCurrentSlide(index);
+                resetTimer();
+              }}
+              aria-hidden="true"
+            />
+          ))}
+        </div>
       </div>
     </section>
   );

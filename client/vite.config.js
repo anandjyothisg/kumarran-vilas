@@ -9,7 +9,6 @@ export default defineConfig({
     react()
   ],
   server: {
-    host: true,
-    allowedHosts: ["2b98-157-51-74-170.ngrok-free.app"]
+    host: true
   }
 })

@@ -31,71 +31,62 @@ const Story = () => {
     <section id="story" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-t from-amber-100 to-amber-50">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-serif font-bold text-amber-800 mb-4">
+          <h2 className="t-h2 text-maroon-800 mb-4">
             Our Story
           </h2>
-          <div className="w-24 h-1 bg-amber-600 mx-auto mb-6"></div>
-          <p className="text-lg text-amber-900 max-w-3xl mx-auto">
-            The journey of Kumarran Vilas is a tale of passion, perseverance, and artistic excellence.
+          <div className="w-16 h-0.5 bg-accent-500 mx-auto mb-6"></div>
+          <p className="t-body text-stone-600 max-w-2xl mx-auto">
+            The journey of Kumaran Vilas is a tale of tradition, purity, and devotion.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Image */}
-          <div 
+          <div
             ref={imgRef}
             className="relative opacity-0 translate-y-10 transition-all duration-1000"
           >
-            <div className="relative h-96 sm:h-[32rem] rounded-2xl overflow-hidden">
-              <img 
-                src="/images/artisan.jpg" // Add your own image
-                alt="Master artisan crafting a piece" 
-                className="w-full h-full object-cover"
+            {/* Old_shop.png is a tall 672x1536 portrait, so it is contained
+                rather than cropped into a landscape frame. */}
+            <div className="media-contain relative h-96 sm:h-[32rem] rounded-lg overflow-hidden border border-sky-100">
+              <img
+                src="/images/Old_shop.png"
+                alt="The original Palani Kumaran Vilas shopfront"
+                className="w-full h-full object-contain"
+                loading="lazy"
               />
-            </div>
-            <div className="absolute -bottom-8 -right-8 bg-white bg-opacity-80 backdrop-filter backdrop-blur-lg p-6 rounded-2xl shadow-lg border border-white border-opacity-50 max-w-xs">
-              <p className="text-amber-900 italic font-serif text-lg">
-                "We don't just make products; we create heirlooms meant to be passed down through generations."
-              </p>
-              <p className="text-amber-800 font-medium mt-2">
-                — Rajiv Kumar, Master Craftsman
-              </p>
             </div>
           </div>
 
           {/* Content */}
-          <div 
+          <div
             ref={contentRef}
-            className="bg-white bg-opacity-30 backdrop-filter backdrop-blur-md rounded-2xl border border-white border-opacity-50 p-8 shadow-xl opacity-0 translate-y-10 transition-all duration-1000"
+            className="bg-white bg-opacity-30 backdrop-filter backdrop-blur-md rounded-lg border border-white border-opacity-50 p-8 shadow-xl opacity-0 translate-y-10 transition-all duration-1000"
             style={{ transitionDelay: '300ms' }}
           >
-            <h3 className="text-2xl font-serif font-bold text-amber-900 mb-6">
-              Crafting Excellence Since 1965
+            <h3 className="t-h3 text-maroon-900 mb-6">
+              A Legacy Since 1940
             </h3>
-            
-            <div className="space-y-6 text-amber-800">
+
+            <div className="space-y-5 t-body text-stone-600">
               <p>
-                "Palani Kumarran vilas viboothi store" was established in this year 1940 by (late) Thiru. K.sivagnana Nadar.The Pooja Products manufactured by Palani Kumarran vilas viboothi store such as Viboothi, Sandal Scented Pooja Powder, Sandal Scented Pooja Tablets,Thattu Villai (Idly Kalabam), Javvathu Powder, Dasangam, Instant Benzoin Sambirani, Panchamirtham have been sent to many states in and around India for the past 81 years at reasonable price and produced at good quality.
+                "Palani Kumaran Vilas Viboothi Store" was established in 1940 by (late) Thiru. K. Sivagnana Nadar. The pooja products we manufacture — Viboothi, Sandal Scented Pooja Powder, Sandal Scented Pooja Tablets, Thattu Villai (Idly Kalabam), Javvathu Powder, Dasangam, Instant Benzoin Sambirani, and Panchamirtham — have been sent to states across India for over eight decades at a reasonable price and good quality.
               </p>
-              
+
               <p>
-                Our products are aptly suitable for use in pooja purposes, religious purposes and other etc. At every production and quality testing stage, our personnel follow international quality norms, thereby ensuring the production of goods that are flawless in all respects and perfect in every application. We are a 100% pure and original, and have established a firm base of clients all over the world.
+                Our products are suited for pooja and religious purposes. At every production and quality-testing stage, our personnel follow quality norms to ensure our goods are pure and consistent.
               </p>
-              
+
               <p>
-                What sets us apart is our unwavering commitment to authenticity. We source only the finest materials, ethically obtained and carefully selected to ensure that each creation meets our exacting standards of quality and beauty.
-              </p>
-              
-              <p>
-                Today, under the leadership of the second and third generations of the Vilas family, we continue to honor our heritage while embracing innovation. Our designs blend timeless aesthetics with contemporary sensibilities, creating pieces that are both traditional and relevant.
+                Today, under the leadership of the third generation of the founding family, we continue to honor our heritage while serving devotees, temples, and pooja item sellers across the country.
               </p>
             </div>
-            
+
             <div className="mt-8 flex flex-wrap gap-4">
-              <StoryHighlight number="75+" text="Years of Excellence" />
-              <StoryHighlight number="35+" text="Master Artisans" />
-              <StoryHighlight number="100+" text="Unique Products" />
-              <StoryHighlight number="1L+" text="Happy Customers" />
+              <StoryHighlight number="1940" text="Founded" />
+              <StoryHighlight number="3rd" text="Generation Family-Run" />
+              <StoryHighlight number="85+" text="Years of Heritage" />
+              <StoryHighlight number="All-India" text="Delivery" />
             </div>
           </div>
         </div>
