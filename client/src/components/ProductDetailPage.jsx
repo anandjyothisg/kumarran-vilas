@@ -1,326 +1,384 @@
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { m, AnimatePresence } from 'motion/react';
 import {
   IconWhatsApp, IconPhone, IconShare, IconChevronLeft, IconChevronRight,
-  IconPlus, IconMinus, IconTruck, IconShield, IconAward, IconCheck,
+  IconPlus, IconMinus, IconTruck, IconShield, IconAward,
 } from './Icons';
-import { getRelatedProducts, getProductContent } from '../data/products';
+import { getRelatedProducts, getProductContent, formatInr, titleCase } from '../data/products';
+import { useSiteReady } from '../lib/ready';
+import { EASE_OUT, EASE_IN_OUT } from './motion-tokens';
+import ProductCard from './ProductCard';
 
 const WHATSAPP_NUMBER = '919443060703';
 const PHONE_NUMBER = '+919443060703';
 
+const INK = '#4a1610';
+
+// Real facts only: the brand's labels, each backed by something verifiable.
+const PROOF = [
+  { icon: IconShield, title: '100% Authentic', note: 'Traditional preparation since 1940' },
+  { icon: IconAward, title: 'Trusted Brand', note: 'Regd. trade mark No. 254739' },
+  { icon: IconTruck, title: 'All-India Delivery', note: 'Retail & wholesale supply' },
+];
+
+const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } } };
+const rise = {
+  hidden: { opacity: 0, y: 18 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT } },
+};
+
 const ProductDetailPage = ({ product }) => {
-  const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState('description');
-
-  if (!product) {
-    return (
-      <div className="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 min-h-screen flex items-center justify-center px-4">
-        <div className="text-center">
-          <h1 className="t-h2 text-maroon-800 mb-3">Product not found</h1>
-          <p className="text-maroon-700 mb-6">This product may have been removed or the link is out of date.</p>
-          <Link to="/" className="inline-block bg-maroon-700 hover:bg-maroon-800 text-white py-3 px-6 rounded-md font-semibold transition-colors">
-            Browse our collection
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  const { description, specs } = getProductContent(product);
-  const relatedProducts = getRelatedProducts(product);
+  const ready = useSiteReady();
+  const name = titleCase(product.name);
   const images = product.images;
+  const packs = product.mrp ?? [];
+  const { description, specs } = getProductContent(product);
+  const related = getRelatedProducts(product);
 
-  const handleImageChange = (direction) => {
-    if (direction === 'prev') {
-      setSelectedImageIndex(prev => prev === 0 ? images.length - 1 : prev - 1);
-    } else {
-      setSelectedImageIndex(prev => prev === images.length - 1 ? 0 : prev + 1);
-    }
+  const [imgIndex, setImgIndex] = useState(0);
+  const [packIndex, setPackIndex] = useState(0);
+  const [qty, setQty] = useState(1);
+  const [shareStatus, setShareStatus] = useState('');
+  const trackRef = useRef(null);
+
+  const pack = packs[packIndex];
+  const total = pack ? pack.price * qty : null;
+
+  // One swipeable photo track for every screen; arrows and thumbnails drive it.
+  const goTo = (i) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const next = (i + images.length) % images.length;
+    track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+  };
+  const onTrackScroll = () => {
+    const track = trackRef.current;
+    if (track) setImgIndex(Math.round(track.scrollLeft / track.clientWidth));
   };
 
-  const enquiryMessage =
-    `Hi 👋, I just visited your website PALANI KUMARAN VILAS and I would like to enquire ` +
-    `about the price and availability of ${product.name} (Quantity: ${quantity}). 😊`;
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(enquiryMessage)}`;
+  const orderText = pack
+    ? `Hello Kumarran Vilas, I would like to order:\n${qty} × ${name} (${pack.size ?? 'pack'}), MRP ${formatInr(pack.price)} each.\nTotal at MRP: ${formatInr(total)}.\nPlease confirm availability and delivery.`
+    : `Hello Kumarran Vilas, I would like the price and pack sizes of ${name} (quantity: ${qty}).`;
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(orderText)}`;
 
   const handleShare = async () => {
-    const shareData = {
-      title: product.name,
-      text: `Check out ${product.name} at Palani Kumaran Vilas`,
-      url: window.location.href,
-    };
+    const url = window.location.href;
     if (navigator.share) {
       try {
-        await navigator.share(shareData);
+        await navigator.share({ title: name, text: `${name} from Palani Kumarran Vilas`, url });
       } catch {
-        // user cancelled the share sheet — nothing to do
+        // share sheet dismissed
       }
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(window.location.href);
+      return;
     }
+    try {
+      await navigator.clipboard.writeText(url);
+      setShareStatus('Link copied');
+    } catch {
+      setShareStatus('Could not copy the link');
+    }
+    setTimeout(() => setShareStatus(''), 2500);
   };
 
   return (
-    <div className="bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-12">
+    <div className="bg-gradient-to-b from-amber-50 to-amber-100 min-h-screen">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16 lg:pt-8 lg:pb-24">
         {/* Breadcrumb */}
-        <nav className="text-sm text-maroon-600 mb-6 lg:mb-10 flex items-center space-x-2 flex-wrap">
-          <Link to="/" className="hover:text-maroon-800 transition-colors font-medium">Home</Link>
-          <IconChevronRight className="w-3 h-3" />
-          <span className="hover:text-maroon-800 transition-colors font-medium">{product.subcategory}</span>
-          <IconChevronRight className="w-3 h-3" />
-          <span className="text-maroon-900 font-semibold">{product.name}</span>
+        <nav aria-label="Breadcrumb" className="mb-5 lg:mb-8 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-[#8a6a52]">
+          <Link to="/" className="hover:text-[#4a1610] transition-colors">Home</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/#products" className="hover:text-[#4a1610] transition-colors">Products</Link>
+          <span aria-hidden="true">/</span>
+          <span className="text-[#4a1610] font-semibold truncate max-w-[60vw]" aria-current="page">{name}</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 mb-16 lg:mb-24">
-          {/* Image Gallery */}
-          <div className="space-y-4 lg:sticky lg:top-6 lg:self-start">
-            <div className="media-contain relative aspect-[4/3] rounded-lg overflow-hidden shadow-md border border-sky-100 group">
-              {product.featured && (
-                <div className="absolute top-5 left-5 bg-gradient-to-r from-maroon-600 to-maroon-700 text-white px-4 py-1.5 rounded-full text-xs font-bold z-20 shadow-lg uppercase tracking-wide">
-                  Premium
-                </div>
-              )}
-              <img
-                src={images[selectedImageIndex]}
-                alt={product.name}
-                className="w-full h-full object-contain p-4"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              {images.length > 1 && (
-                <>
-                  <button
-                    onClick={() => handleImageChange('prev')}
-                    className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-xl transition-all hover:scale-110 border border-amber-100 opacity-0 group-hover:opacity-100 focus:opacity-100"
-                    aria-label="Previous image"
-                  >
-                    <IconChevronLeft className="w-5 h-5 text-maroon-800" />
-                  </button>
-                  <button
-                    onClick={() => handleImageChange('next')}
-                    className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-xl transition-all hover:scale-110 border border-amber-100 opacity-0 group-hover:opacity-100 focus:opacity-100"
-                    aria-label="Next image"
-                  >
-                    <IconChevronRight className="w-5 h-5 text-maroon-800" />
-                  </button>
-                  <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
-                    {images.map((_, index) => (
-                      <div
-                        key={index}
-                        className={`w-2 h-2 rounded-full transition-all ${
-                          selectedImageIndex === index ? 'bg-white w-6' : 'bg-white/50'
-                        }`}
+        <div className="grid lg:grid-cols-12 gap-7 lg:gap-12">
+          {/* ---------------- Gallery ---------------- */}
+          <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
+            <m.div
+              className="relative bg-[#fbf7ee] p-2 rounded-[4px] ring-1 ring-[#4a1610]/10 shadow-[0_1px_0_rgba(74,22,16,0.05),0_14px_34px_-22px_rgba(74,22,16,0.4)]"
+              initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
+              animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+              transition={{ duration: 0.9, ease: EASE_IN_OUT }}
+            >
+              <div className="relative aspect-square rounded-[2px] overflow-hidden bg-[radial-gradient(75%_75%_at_50%_40%,#fbf3e1_0%,#efe2c6_100%)]">
+                <div
+                  ref={trackRef}
+                  onScroll={onTrackScroll}
+                  className="absolute inset-0 flex overflow-x-auto snap-x snap-mandatory no-scrollbar"
+                  aria-roledescription="carousel"
+                  aria-label={`${name} photographs`}
+                >
+                  {images.map((src, i) => (
+                    <div key={src} className="relative shrink-0 w-full h-full snap-center" aria-hidden={i !== imgIndex}>
+                      <img
+                        src={src}
+                        alt={`${name}, photograph ${i + 1} of ${images.length}`}
+                        loading={i === 0 ? 'eager' : 'lazy'}
+                        fetchPriority={i === 0 ? 'high' : 'auto'}
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-contain p-6 sm:p-10"
                       />
-                    ))}
-                  </div>
-                </>
-              )}
-            </div>
+                    </div>
+                  ))}
+                </div>
+
+                {product.featured && (
+                  <span className="absolute top-3 left-3 rounded-[2px] bg-[#4a1610] px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-[#f3dfa6]">
+                    Premium
+                  </span>
+                )}
+                {images.length > 1 && (
+                  <>
+                    <span className="absolute bottom-3 right-3 rounded-[2px] bg-[#fbf7ee]/90 px-2 py-0.5 text-xs font-semibold text-[#4a1610] tabular-nums" aria-hidden="true">
+                      {imgIndex + 1} / {images.length}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => goTo(imgIndex - 1)}
+                      className="hidden md:grid absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 place-items-center rounded-[3px] bg-[#fbf7ee]/95 text-[#4a1610] ring-1 ring-[#4a1610]/10 hover:bg-white transition-colors active:scale-95"
+                      aria-label="Previous photograph"
+                    >
+                      <IconChevronLeft className="w-5 h-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goTo(imgIndex + 1)}
+                      className="hidden md:grid absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 place-items-center rounded-[3px] bg-[#fbf7ee]/95 text-[#4a1610] ring-1 ring-[#4a1610]/10 hover:bg-white transition-colors active:scale-95"
+                      aria-label="Next photograph"
+                    >
+                      <IconChevronRight className="w-5 h-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </m.div>
 
             {images.length > 1 && (
-              <div className="grid grid-cols-4 gap-3">
-                {images.map((image, index) => (
+              <div className="mt-3 flex gap-2 overflow-x-auto no-scrollbar">
+                {images.map((src, i) => (
                   <button
-                    key={index}
-                    onClick={() => setSelectedImageIndex(index)}
-                    className={`media-contain aspect-square rounded-md overflow-hidden border-2 transition-all ${
-                      selectedImageIndex === index
-                        ? 'border-sky-600 ring-2 ring-sky-200'
-                        : 'border-sky-100 hover:border-sky-300'
+                    key={src}
+                    type="button"
+                    onClick={() => goTo(i)}
+                    aria-label={`Show photograph ${i + 1}`}
+                    aria-current={i === imgIndex ? 'true' : undefined}
+                    className={`shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-[3px] overflow-hidden bg-[#f3ead6] transition-[box-shadow,opacity] duration-200 ${
+                      i === imgIndex ? 'ring-2 ring-[#4a1610] opacity-100' : 'ring-1 ring-[#4a1610]/10 opacity-60 hover:opacity-100'
                     }`}
                   >
-                    <img src={image} alt={`${product.name} thumbnail ${index + 1}`} className="w-full h-full object-contain p-1" loading="lazy" />
+                    <img src={src} alt="" loading="lazy" decoding="async" className="w-full h-full object-contain p-1.5" />
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {/* Product Details */}
-          <div className="space-y-7">
-            <div>
-              <div className="inline-flex items-center bg-gradient-to-r from-amber-100 to-amber-50 px-4 py-1.5 rounded-full text-sm text-maroon-800 font-semibold mb-4 border border-amber-200">
-                {product.subcategory}
-              </div>
-              <h1 className="t-h1 text-maroon-900 mb-3">{product.name}</h1>
-              <p className="t-body text-maroon-700">
-                Message us on WhatsApp or call for current pricing and availability.
-              </p>
-            </div>
+          {/* ---------------- Details and ordering ---------------- */}
+          <m.div className="lg:col-span-5" variants={stagger} initial="hidden" animate={ready ? 'show' : 'hidden'}>
+            <m.p variants={rise} className="text-[13px] font-semibold text-[#8a6a52]">{product.subcategory}</m.p>
+            <m.h1
+              variants={rise}
+              className="mt-1.5 font-[family-name:var(--font-display)] text-[1.875rem] sm:text-[2.25rem] lg:text-[2.5rem] font-bold leading-[1.08] tracking-[-0.025em]"
+              style={{ color: INK }}
+            >
+              {name}
+            </m.h1>
+            <m.span variants={rise} aria-hidden="true" className="mt-5 block h-px w-full bg-gradient-to-r from-[#c9a24b] via-[#e8cf86] to-[#c9a24b]/0" />
+
+            {/* Price and packs */}
+            {pack ? (
+              <m.div variants={rise} className="mt-5">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[12px] font-semibold text-[#8a6a52]">MRP{pack.size ? ` · ${pack.size}` : ''}</p>
+                    <div className="relative h-[3.25rem] overflow-hidden">
+                      <AnimatePresence mode="popLayout" initial={false}>
+                        <m.p
+                          key={`${pack.size}-${pack.price}`}
+                          className="font-[family-name:var(--font-display)] text-[2.75rem] font-bold leading-[1.15] tracking-[-0.03em] tabular-nums"
+                          style={{ color: INK }}
+                          initial={{ y: '70%', opacity: 0 }}
+                          animate={{ y: '0%', opacity: 1 }}
+                          exit={{ y: '-70%', opacity: 0 }}
+                          transition={{ duration: 0.35, ease: EASE_OUT }}
+                        >
+                          {formatInr(pack.price)}
+                        </m.p>
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                  <p className="pb-2 text-[12px] text-[#8a6a52] text-right">As printed on the pack</p>
+                </div>
+
+                {packs.length > 1 && (
+                  <fieldset className="mt-5">
+                    <legend className="text-sm font-semibold mb-2.5" style={{ color: INK }}>Choose a pack</legend>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      {packs.map((p, i) => {
+                        const active = i === packIndex;
+                        return (
+                          <button
+                            key={`${p.size}-${p.price}`}
+                            type="button"
+                            onClick={() => setPackIndex(i)}
+                            aria-pressed={active}
+                            className={`min-h-[52px] px-3 py-2 rounded-[3px] text-left transition-colors duration-200 active:scale-[0.98] ${
+                              active
+                                ? 'bg-[#4a1610] text-[#fbf7ee] ring-1 ring-[#4a1610]'
+                                : 'bg-[#fbf7ee] text-[#4a1610] ring-1 ring-[#4a1610]/15 hover:ring-[#4a1610]/40'
+                            }`}
+                          >
+                            <span className="block text-sm font-semibold leading-tight">{p.size ?? 'Per pack'}</span>
+                            <span className={`block text-[12.5px] tabular-nums ${active ? 'text-[#f3dfa6]' : 'text-[#8a6a52]'}`}>{formatInr(p.price)}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </fieldset>
+                )}
+              </m.div>
+            ) : (
+              <m.div variants={rise} className="mt-5 rounded-[4px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/10 p-4">
+                <p className="font-semibold" style={{ color: INK }}>Price on request</p>
+                <p className="mt-1 text-sm text-stone-600">This product isn&apos;t in our printed MRP list. Message or call us and we&apos;ll share the packs and price.</p>
+              </m.div>
+            )}
 
             {/* Quantity */}
-            <div className="bg-white p-5 rounded-md shadow-sm border border-amber-100">
-              <h3 className="text-sm font-semibold text-maroon-900 mb-3 uppercase tracking-wide">Quantity</h3>
-              <div className="flex items-center space-x-4">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-3 border-2 border-amber-300 rounded-md hover:bg-amber-50 bg-white transition-all hover:border-amber-500 active:scale-95"
-                  aria-label="Decrease quantity"
-                >
-                  <IconMinus className="w-5 h-5 text-maroon-800" />
+            <m.div variants={rise} className="mt-6 flex items-center justify-between gap-4">
+              <p className="text-sm font-semibold" style={{ color: INK }} id="qty-label">Quantity</p>
+              <div className="inline-flex items-stretch rounded-[3px] ring-1 ring-[#4a1610]/20 bg-[#fbf7ee]" role="group" aria-labelledby="qty-label">
+                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-11 h-11 grid place-items-center text-[#4a1610] hover:bg-[#f3ead6] transition-colors" aria-label="Decrease quantity">
+                  <IconMinus className="w-4 h-4" />
                 </button>
-                <span className="px-6 py-3 border-2 border-amber-300 rounded-md min-w-20 text-center bg-amber-50 font-bold text-maroon-900 text-lg">{quantity}</span>
-                <button
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="p-3 border-2 border-amber-300 rounded-md hover:bg-amber-50 bg-white transition-all hover:border-amber-500 active:scale-95"
-                  aria-label="Increase quantity"
-                >
-                  <IconPlus className="w-5 h-5 text-maroon-800" />
+                <output className="w-12 grid place-items-center font-bold tabular-nums" style={{ color: INK }} aria-live="polite">{qty}</output>
+                <button type="button" onClick={() => setQty((q) => Math.min(999, q + 1))} className="w-11 h-11 grid place-items-center text-[#4a1610] hover:bg-[#f3ead6] transition-colors" aria-label="Increase quantity">
+                  <IconPlus className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </m.div>
 
-            {/* Action Buttons — real contact channels, no cart exists */}
-            <div className="space-y-3">
-              <a
+            {/* Order */}
+            <m.div variants={rise} className="mt-6">
+              <m.a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full bg-green-700 hover:bg-green-800 text-white py-4 px-8 rounded-md font-bold text-lg flex items-center justify-center space-x-3 transition-all shadow-md hover:shadow-lg"
+                whileTap={{ scale: 0.98 }}
+                className="flex items-center justify-center gap-2.5 w-full min-h-[54px] rounded-[3px] bg-[#1f8f4e] text-white text-base font-bold transition-colors hover:bg-[#187a42]"
               >
-                <IconWhatsApp className="w-6 h-6" />
-                <span>Enquire on WhatsApp</span>
-              </a>
-              <div className="grid grid-cols-2 gap-3">
+                <IconWhatsApp className="w-5 h-5" />
+                Order on WhatsApp
+              </m.a>
+              {pack && (
+                <p className="mt-2 text-center text-[13px] text-[#8a6a52] tabular-nums">
+                  {qty} × {pack.size ?? 'pack'} · {formatInr(total)} at MRP · we confirm delivery on WhatsApp
+                </p>
+              )}
+              <div className="mt-3 grid grid-cols-2 gap-2">
                 <a
                   href={`tel:${PHONE_NUMBER}`}
-                  className="border-2 border-amber-300 hover:border-amber-500 hover:bg-amber-50 py-3 px-6 rounded-md font-semibold flex items-center justify-center space-x-2 transition-all bg-white text-maroon-800 shadow-sm hover:shadow-md"
+                  className="flex items-center justify-center gap-2 min-h-12 rounded-[3px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/20 text-[#4a1610] font-semibold text-sm hover:ring-[#4a1610]/50 transition-shadow active:scale-[0.98]"
                 >
-                  <IconPhone className="w-5 h-5" />
-                  <span>Call to Order</span>
+                  <IconPhone className="w-4 h-4" /> Call to order
                 </a>
                 <button
+                  type="button"
                   onClick={handleShare}
-                  className="border-2 border-amber-300 hover:border-amber-500 hover:bg-amber-50 py-3 px-6 rounded-md font-semibold flex items-center justify-center space-x-2 transition-all bg-white text-maroon-800 shadow-sm hover:shadow-md"
+                  className="flex items-center justify-center gap-2 min-h-12 rounded-[3px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/20 text-[#4a1610] font-semibold text-sm hover:ring-[#4a1610]/50 transition-shadow active:scale-[0.98]"
                 >
-                  <IconShare className="w-5 h-5" />
-                  <span>Share</span>
+                  <IconShare className="w-4 h-4" /> Share
                 </button>
               </div>
-            </div>
+              <p className="mt-2 min-h-5 text-center text-sm text-[#8a6a52]" role="status">{shareStatus}</p>
+            </m.div>
 
-            {/* Features */}
-            <div className="bg-gradient-to-br from-white to-amber-50 rounded-md p-6 shadow-sm border border-amber-200">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-start space-x-3">
-                  <div className="bg-green-100 p-2 rounded-md">
-                    <IconTruck className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon-900">All-India Delivery</p>
-                    <p className="text-xs text-maroon-700">Retail & wholesale supply</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="bg-purple-100 p-2 rounded-md">
-                    <IconShield className="w-5 h-5 text-purple-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon-900">100% Authentic</p>
-                    <p className="text-xs text-maroon-700">Traditional preparation</p>
-                  </div>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <div className="bg-yellow-100 p-2 rounded-md">
-                    <IconAward className="w-5 h-5 text-yellow-600" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-semibold text-maroon-900">Trusted Brand</p>
-                    <p className="text-xs text-maroon-700">Since 1940</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+            {/* Proof */}
+            <m.ul variants={rise} className="mt-4 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-px rounded-[4px] overflow-hidden ring-1 ring-[#4a1610]/10 bg-[#4a1610]/10">
+              {PROOF.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li key={item.title} className="flex items-start gap-3 bg-[#fbf7ee] p-3.5">
+                    <Icon className="w-5 h-5 mt-0.5 shrink-0 text-[#a77b2b]" />
+                    <span>
+                      <span className="block text-sm font-bold" style={{ color: INK }}>{item.title}</span>
+                      <span className="block text-[12.5px] leading-snug text-[#8a6a52]">{item.note}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </m.ul>
+          </m.div>
         </div>
 
-        {/* Product Information Tabs */}
-        <div className="bg-white rounded-lg shadow-lg border border-amber-100 overflow-hidden mb-16 lg:mb-24">
-          <nav className="flex border-b border-amber-100 overflow-x-auto">
-            {['description', 'specifications'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`flex-1 min-w-fit py-5 px-8 font-semibold text-base capitalize transition-all relative ${
-                  activeTab === tab
-                    ? 'text-maroon-900 bg-gradient-to-b from-amber-50 to-white'
-                    : 'text-maroon-600 hover:text-maroon-800 hover:bg-amber-50/50'
-                }`}
-              >
-                {tab}
-                {activeTab === tab && (
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-maroon-700" />
-                )}
-              </button>
-            ))}
-          </nav>
+        {/* ---------------- About and specifications ---------------- */}
+        <div className="mt-14 lg:mt-20 grid lg:grid-cols-12 gap-4 lg:gap-6">
+          <m.section
+            aria-labelledby="about-title"
+            className="lg:col-span-7 rounded-[4px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/10 p-5 sm:p-8"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 0.7, ease: EASE_OUT }}
+          >
+            <h2 id="about-title" className="text-xl sm:text-2xl font-bold" style={{ color: INK }}>About this product</h2>
+            <span aria-hidden="true" className="mt-3 block h-px w-10 bg-[#c9a24b]" />
+            <p className="mt-4 text-[0.9375rem] sm:text-base leading-relaxed text-stone-700">{product.description || description}</p>
+          </m.section>
 
-          <div className="p-8 lg:p-12">
-            {activeTab === 'description' && (
-              <div className="prose max-w-none">
-                <p className="text-maroon-800 leading-relaxed mb-6 text-lg">
-                  {product.description || description}
-                </p>
-                <h4 className="t-h3 text-maroon-900 mb-5">Highlights:</h4>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {Object.entries(specs).map(([label, value]) => (
-                    <div key={label} className="flex items-start space-x-3 bg-amber-50 p-4 rounded-md border border-amber-100">
-                      <IconCheck className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-                      <span className="text-maroon-800 font-medium">{label}: {value}</span>
-                    </div>
-                  ))}
+          <m.section
+            aria-labelledby="specs-title"
+            className="lg:col-span-5 rounded-[4px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/10 p-5 sm:p-8"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+            transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.08 }}
+          >
+            <h2 id="specs-title" className="text-xl sm:text-2xl font-bold" style={{ color: INK }}>Specifications</h2>
+            <span aria-hidden="true" className="mt-3 block h-px w-10 bg-[#c9a24b]" />
+            <dl className="mt-4 divide-y divide-dashed divide-[#4a1610]/15">
+              {packs.length > 0 && (
+                <div className="flex justify-between gap-6 py-2.5">
+                  <dt className="text-sm text-[#8a6a52]">Pack sizes</dt>
+                  <dd className="text-sm font-semibold text-right" style={{ color: INK }}>{packs.map((p) => p.size ?? 'Per pack').join(', ')}</dd>
                 </div>
-              </div>
-            )}
-
-            {activeTab === 'specifications' && (
-              <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-md border border-amber-100 max-w-xl">
-                <dl className="space-y-4">
-                  {Object.entries(specs).map(([label, value]) => (
-                    <div key={label} className="flex justify-between items-center pb-3 border-b border-amber-200 last:border-b-0 last:pb-0">
-                      <dt className="text-maroon-700 font-medium">{label}:</dt>
-                      <dd className="text-maroon-900 font-semibold text-right">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Related Products */}
-        {relatedProducts.length > 0 && (
-          <div>
-            <div className="mb-10">
-              <h2 className="t-h2 text-maroon-900 mb-2">You May Also Like</h2>
-              <div className="flex items-center space-x-3">
-                <div className="h-1 w-20 bg-maroon-700" />
-                <div className="h-1 w-12 bg-gold-600" />
-              </div>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {relatedProducts.map((related) => (
-                <Link
-                  key={related.id}
-                  to={`/product/${related.id}`}
-                  className="group cursor-pointer bg-white rounded-lg shadow-md overflow-hidden border border-amber-100 hover:shadow-xl transition-all duration-300"
-                >
-                  <div className="media-contain aspect-[4/3] overflow-hidden relative">
-                    <img
-                      src={related.images[0]}
-                      alt={related.name}
-                      className="w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="t-h3 text-maroon-900 group-hover:text-maroon-700 transition-colors line-clamp-2">{related.name}</h3>
-                  </div>
-                </Link>
+              )}
+              {Object.entries(specs).map(([label, value]) => (
+                <div key={label} className="flex justify-between gap-6 py-2.5">
+                  <dt className="text-sm text-[#8a6a52]">{label}</dt>
+                  <dd className="text-sm font-semibold text-right" style={{ color: INK }}>{value}</dd>
+                </div>
               ))}
+            </dl>
+          </m.section>
+        </div>
+
+        {/* ---------------- Related ---------------- */}
+        {related.length > 0 && (
+          <section aria-labelledby="related-title" className="mt-16 lg:mt-24">
+            <div className="flex items-end justify-between gap-4 mb-5 lg:mb-8">
+              <h2 id="related-title" className="t-h2 text-maroon-800">You May Also Like</h2>
+              <Link to="/#products" className="shrink-0 pb-1 text-sm font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4">
+                All products
+              </Link>
             </div>
-          </div>
+            <ul className="-mx-4 sm:mx-0 px-4 sm:px-0 flex lg:grid lg:grid-cols-4 gap-3 sm:gap-5 overflow-x-auto lg:overflow-visible snap-x snap-mandatory no-scrollbar pb-2">
+              {related.map((p, i) => (
+                <m.li
+                  key={p.id}
+                  className="shrink-0 w-[46%] sm:w-[31%] lg:w-auto snap-start"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -8% 0px' }}
+                  transition={{ duration: 0.6, ease: EASE_OUT, delay: i * 0.06 }}
+                >
+                  <ProductCard product={p} />
+                </m.li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
     </div>

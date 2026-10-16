@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react';
 
-const LoadingPage = () => {
-  const [loadingProgress, setLoadingProgress] = useState(0);
-  const [showContent, setShowContent] = useState(false);
+/**
+ * @param {{ progress: number }} props  real asset-loading progress, 0–100
+ */
+const LoadingPage = ({ progress = 0 }) => {
   const [particles, setParticles] = useState([]);
+  const loadingProgress = Math.round(Math.min(100, Math.max(0, progress)));
+  const showContent = loadingProgress >= 100;
 
   // Kumaran Vilas theme colors (desaturated 40% for a calmer look)
   const colors = {
@@ -23,20 +26,6 @@ const LoadingPage = () => {
       opacity: Math.random() * 0.6 + 0.2
     }));
     setParticles(newParticles);
-  }, []);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setLoadingProgress(prev => {
-        if (prev >= 100) {
-          clearInterval(timer);
-          setTimeout(() => setShowContent(true), 500);
-          return 100;
-        }
-        return prev + 2;
-      });
-    }, 100);
-    return () => clearInterval(timer);
   }, []);
 
   return (
@@ -101,8 +90,11 @@ const LoadingPage = () => {
 
         <div className="relative w-40 h-40 flex items-center justify-center">
           <img 
-            src="/images/om_symbol.png" 
-            alt="Om Symbol" 
+            src="/images/om_symbol.webp"
+            alt=""
+            width={405}
+            height={512}
+            fetchPriority="high"
             className="w-36 h-36 object-contain z-10"
             style={{
               filter: 'drop-shadow(0 0 8px rgba(204, 180, 51, 0.8))',
@@ -120,7 +112,15 @@ const LoadingPage = () => {
       </div>
 
       <div className="absolute bottom-16 left-0 right-0 flex flex-col items-center">
-        <div className="w-64 h-1.5 rounded-full overflow-hidden mb-3" style={{ backgroundColor: 'rgba(131, 55, 55, 0.3)' }}>
+        <div
+          className="w-64 max-w-[80vw] h-1.5 rounded-full overflow-hidden mb-3"
+          style={{ backgroundColor: 'rgba(131, 55, 55, 0.3)' }}
+          role="progressbar"
+          aria-label="Loading Palani Kumarran Vilas"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={loadingProgress}
+        >
           <div 
             className="h-full rounded-full"
             style={{ 
@@ -136,7 +136,7 @@ const LoadingPage = () => {
             color: colors.maroon, 
             textShadow: '0 0 5px rgba(204, 180, 51, 0.5)' 
           }}>
-          {loadingProgress < 100 ? 'LOADING...' : 'KUMARAN VILAS'}
+          {loadingProgress < 100 ? 'LOADING...' : 'KUMARRAN VILAS'}
         </div>
       </div>
 

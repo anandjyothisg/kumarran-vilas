@@ -1,10 +1,10 @@
-// Real product catalog for Palani Kumaran Vilas — Viboothi Stores.
+// Real product catalog for Palani Kumarran Vilas — Viboothi Stores.
 // Image paths point at real product photography in client/public/images/.
 
 const categoryContent = {
   viboothi: {
     description:
-      'Prepared following traditional methods passed down through generations at Palani Kumaran Vilas since 1940, this Viboothi (sacred ash) is finely sifted for a smooth texture and gentle fragrance. It is suited for daily prayers, temple rituals, and pilgrimage kits.',
+      'Prepared following traditional methods passed down through generations at Palani Kumarran Vilas since 1940, this Viboothi (sacred ash) is finely sifted for a smooth texture and gentle fragrance. It is suited for daily prayers, temple rituals, and pilgrimage kits.',
     specs: {
       Material: 'Traditional sacred ash blend',
       Texture: 'Fine powder',
@@ -24,7 +24,7 @@ const categoryContent = {
   },
   dhoop: {
     description:
-      'A traditional Dasangam dhoop powder blended for temple and home rituals, carrying forward the same recipe used at Palani Kumaran Vilas for over eight decades.',
+      'A traditional Dasangam dhoop powder blended for temple and home rituals, carrying forward the same recipe used at Palani Kumarran Vilas for over eight decades.',
     specs: {
       Material: 'Traditional Dasangam blend',
       Texture: 'Fine powder',
@@ -43,7 +43,7 @@ const categoryContent = {
   },
   other: {
     description:
-      'A traditional spiritual product prepared at Palani Kumaran Vilas, trusted by generations of devotees and temples across India.',
+      'A traditional spiritual product prepared at Palani Kumarran Vilas, trusted by generations of devotees and temples across India.',
     specs: {
       Usage: 'Pooja & daily rituals',
       Storage: 'Store in a cool, dry place',
@@ -58,12 +58,17 @@ export const products = [
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
     images: [
-      '/images/specialvibuthi/01.png',
-      '/images/specialvibuthi/03.png',
-      '/images/specialvibuthi/04.png',
-      '/images/specialvibuthi/05.png',
+      '/images/specialvibuthi/01.webp',
+      '/images/specialvibuthi/03.webp',
+      '/images/specialvibuthi/04.webp',
+      '/images/specialvibuthi/05.webp',
     ],
     featured: true,
+    stage: '/images/specialvibuthi/01.webp', // cut-out for the spotlight stage
+    mrp: [
+      { size: '1 kg', price: 300 },
+      { size: '500 g', price: 150 },
+    ],
   },
   {
     id: 2,
@@ -71,13 +76,18 @@ export const products = [
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
     images: [
-      '/images/regularvibuthi/01.png',
-      '/images/regularvibuthi/02.png',
-      '/images/regularvibuthi/03.png',
-      '/images/regularvibuthi/04.png',
-      '/images/regularvibuthi/05.png',
+      '/images/regularvibuthi/01.webp',
+      '/images/regularvibuthi/02.webp',
+      '/images/regularvibuthi/03.webp',
+      '/images/regularvibuthi/04.webp',
+      '/images/regularvibuthi/05.webp',
     ],
     featured: false,
+    stage: '/images/regularvibuthi/01.webp', // cut-out for the spotlight stage
+    mrp: [
+      { size: '1 kg', price: 200 },
+      { size: '500 g', price: 100 },
+    ],
   },
   {
     id: 3,
@@ -85,11 +95,18 @@ export const products = [
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
     images: [
-      '/images/ppvibuthi/01.png',
-      '/images/ppvibuthi/02.png',
-      '/images/ppvibuthi/03.png',
+      '/images/ppvibuthi/01.webp',
+      '/images/ppvibuthi/02.webp',
+      '/images/ppvibuthi/03.webp',
     ],
     featured: false,
+    stage: '/images/ppvibuthi/03trans.webp', // cut-out for the spotlight stage
+    mrp: [
+      { size: '10 g', price: 4 },
+      { size: '25 g', price: 8 },
+      { size: '50 g', price: 15 },
+      { size: '100 g', price: 30 },
+    ],
   },
   {
     id: 4,
@@ -97,11 +114,18 @@ export const products = [
     category: 'packaging',
     subcategory: 'Packaging',
     images: [
-      '/images/handmadevibuthi/01.png',
-      '/images/handmadevibuthi/02.png',
-      '/images/handmadevibuthi/03.png',
+      '/images/handmadevibuthi/01.webp',
+      '/images/handmadevibuthi/02.webp',
+      '/images/handmadevibuthi/03.webp',
     ],
     featured: false,
+    stage: '/images/handmadetranscopy.webp', // cut-out for the spotlight stage
+    mrp: [
+      { size: '40 g', price: 15 },
+      { size: '80 g', price: 30 },
+      { size: '160 g', price: 50 },
+      { size: '320 g', price: 100 },
+    ],
   },
   {
     id: 5,
@@ -109,11 +133,12 @@ export const products = [
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
     images: [
-      '/images/plainvibuthi/01.png',
-      '/images/plainvibuthi/02.png',
-      '/images/plainvibuthi/03.png',
+      '/images/plainvibuthi/01.webp',
+      '/images/plainvibuthi/02.webp',
+      '/images/plainvibuthi/03.webp',
     ],
     featured: false,
+    stage: '/images/plainvibuthi/04.webp', // cut-out for the spotlight stage
   },
   {
     id: 6,
@@ -121,13 +146,17 @@ export const products = [
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/specialsandal/01.png',
-      '/images/specialsandal/02.png',
-      '/images/specialsandal/03.png',
-      '/images/specialsandal/04.png',
-      '/images/specialsandal/05.png',
+      '/images/specialsandal/01.webp',
+      '/images/specialsandal/02.webp',
+      '/images/specialsandal/03.webp',
+      '/images/specialsandal/04.webp',
+      '/images/specialsandal/05.webp',
     ],
     featured: true,
+    mrp: [
+      { size: '250 g', price: 100 },
+      { size: '500 g', price: 160 },
+    ],
   },
   {
     id: 7,
@@ -135,13 +164,17 @@ export const products = [
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/regularsandal/01.png',
-      '/images/regularsandal/02.png',
-      '/images/regularsandal/03.png',
-      '/images/regularsandal/04.png',
-      '/images/regularsandal/05.png',
+      '/images/regularsandal/01.webp',
+      '/images/regularsandal/02.webp',
+      '/images/regularsandal/03.webp',
+      '/images/regularsandal/04.webp',
+      '/images/regularsandal/05.webp',
     ],
     featured: false,
+    mrp: [
+      { size: '250 g', price: 75 },
+      { size: '500 g', price: 120 },
+    ],
   },
   {
     id: 8,
@@ -149,13 +182,14 @@ export const products = [
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/tabletsandal/01.png',
-      '/images/tabletsandal/02.png',
-      '/images/tabletsandal/03.png',
-      '/images/tabletsandal/04.png',
-      '/images/tabletsandal/05.png',
+      '/images/tabletsandal/01.webp',
+      '/images/tabletsandal/02.webp',
+      '/images/tabletsandal/03.webp',
+      '/images/tabletsandal/04.webp',
+      '/images/tabletsandal/05.webp',
     ],
     featured: true,
+    mrp: [{ size: '150 g jar', price: 30 }],
   },
   {
     id: 9,
@@ -163,14 +197,18 @@ export const products = [
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/tinsandal/01.png',
-      '/images/tinsandal/02.png',
-      '/images/tinsandal/03.png',
-      '/images/tinsandal/04.png',
-      '/images/tinsandal/05.png',
-      '/images/tinsandal/06.png',
+      '/images/tinsandal/01.webp',
+      '/images/tinsandal/02.webp',
+      '/images/tinsandal/03.webp',
+      '/images/tinsandal/04.webp',
+      '/images/tinsandal/05.webp',
+      '/images/tinsandal/06.webp',
     ],
     featured: false,
+    mrp: [
+      { size: '15 g tin', price: 10 },
+      { size: '20 g special quality tin', price: 20 },
+    ],
   },
   {
     id: 10,
@@ -178,13 +216,14 @@ export const products = [
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/villaisandal/01.png',
-      '/images/villaisandal/02.png',
-      '/images/villaisandal/03.png',
-      '/images/villaisandal/04.png',
-      '/images/villaisandal/05.png',
+      '/images/villaisandal/01.webp',
+      '/images/villaisandal/02.webp',
+      '/images/villaisandal/03.webp',
+      '/images/villaisandal/04.webp',
+      '/images/villaisandal/05.webp',
     ],
     featured: false,
+    stage: '/images/villaisandal/06.webp', // cut-out for the spotlight stage
   },
   {
     id: 11,
@@ -192,14 +231,15 @@ export const products = [
     category: 'dhoop',
     subcategory: 'Cup & Dhoops',
     images: [
-      '/images/dasangam/01.png',
-      '/images/dasangam/02.png',
-      '/images/dasangam/03.png',
-      '/images/dasangam/04.png',
-      '/images/dasangam/05.png',
-      '/images/dasangam/06.png',
+      '/images/dasangam/01.webp',
+      '/images/dasangam/02.webp',
+      '/images/dasangam/03.webp',
+      '/images/dasangam/04.webp',
+      '/images/dasangam/05.webp',
+      '/images/dasangam/06.webp',
     ],
     featured: true,
+    mrp: [{ size: null, price: 50 }],
   },
   {
     id: 12,
@@ -207,11 +247,13 @@ export const products = [
     category: 'other',
     subcategory: 'Incense & Viboothi',
     images: [
-      '/images/javvadhu/01.png',
-      '/images/javvadhu/02.png',
-      '/images/javvadhu/03.png',
+      '/images/javvadhu/01.webp',
+      '/images/javvadhu/02.webp',
+      '/images/javvadhu/03.webp',
     ],
     featured: false,
+    stage: '/images/javvadhu/01trans.webp', // cut-out for the spotlight stage
+    mrp: [{ size: 'Per piece', price: 40 }],
     description:
       'Our premium traditional perfume powder, blended using a recipe carried forward through three generations of the founding family since 1940.',
   },
@@ -221,16 +263,54 @@ export const products = [
     category: 'other',
     subcategory: 'Special Products',
     images: [
-      '/images/panchamirtham/01.png',
-      '/images/panchamirtham/02.png',
+      '/images/panchamirtham/01.webp',
+      '/images/panchamirtham/02.webp',
     ],
     featured: true,
     description:
-      'A traditional Panchamirtham mix prepared for temple rituals and personal pooja use, made with the same care and purity Palani Kumaran Vilas has been known for since 1940.',
+      'A traditional Panchamirtham mix prepared for temple rituals and personal pooja use, made with the same care and purity Palani Kumarran Vilas has been known for since 1940.',
+  },
+  {
+    id: 14,
+    name: 'STAND UP POUCH JAVVATHU SCENTED VIBOOTHI',
+    category: 'viboothi',
+    subcategory: 'Incense & Viboothi',
+    images: [
+      '/images/standupvibuthi/01.webp',
+      '/images/standupvibuthi/02.webp',
+    ],
+    featured: false,
+    stage: '/images/standupvibuthi/01.webp', // cut-out for the spotlight stage
+    mrp: [{ size: '250 g', price: 60 }],
+  },
+  {
+    id: 15,
+    name: 'SANDAL SCENTED POWDER POUCH',
+    category: 'sandal',
+    subcategory: 'Cup & Dhoops',
+    images: ['/images/sandalpouch/01.webp'],
+    featured: false,
+    mrp: [{ size: '40 g', price: 30 }],
   },
 ];
 
+// MRP figures come from the printed company catalogue. Only the MRP is
+// published here; ordering and bulk rates are handled over WhatsApp/phone.
+export function getLowestMrp(product) {
+  if (!product?.mrp?.length) return null;
+  return Math.min(...product.mrp.map((m) => m.price));
+}
+
+export const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+
+export function formatInr(amount) {
+  return `₹${amount.toLocaleString('en-IN')}`;
+}
+
 export function getProductById(id) {
+  // Only plain integer ids are valid, so /product/01 or /product/1.0 don't
+  // create duplicate URLs for the same product.
+  if (!/^[1-9]\d*$/.test(String(id))) return undefined;
   const numericId = Number(id);
   return products.find((product) => product.id === numericId);
 }

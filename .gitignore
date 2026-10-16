@@ -22,3 +22,9 @@ client/.env
 # Misc committed-by-mistake binaries
 client/ngrok.exe
 client/public/images/Untitled.zip
+
+# taste-skill working files (screenshots, drawn directions)
+.taste-skill/
+
+# Price-list catalogues must never be committed or deployed
+*.pdf

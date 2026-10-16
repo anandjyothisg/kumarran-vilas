@@ -3,8 +3,10 @@
 
 @theme
 {
-  --font-display: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  /* Headings: Clarkson, then Helvetica. Body: Plus Jakarta Sans (Google Fonts). */
+  --font-display: "Clarkson", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-sans: var(--font-body);
   --breakpoint-3xl: 120rem;
 
   /* Heritage maroon — anchored on the established brand color #791603.
@@ -114,7 +116,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* In-page anchors land below the 80px sticky navbar instead of under it. */
+section[id],
+footer[id] {
+  scroll-margin-top: 5rem;
+}
+
+h1, h2, h3, h4, h5, h6,
+.t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-display);
+}
+
 body {
+  background-color: #fffbeb; /* amber-50: no white flash before styles/images paint */
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -202,3 +216,7 @@ body {
   height: 100%;
   object-fit: contain;
 }
+
+/* Horizontal rows scroll by touch without a visible scrollbar. */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

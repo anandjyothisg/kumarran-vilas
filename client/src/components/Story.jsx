@@ -1,107 +1,156 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { m, animate, useInView, useReducedMotion } from 'motion/react';
+import { EASE_OUT, VIEWPORT } from './motion-tokens';
 
-const Story = () => {
-  const imgRef = useRef(null);
-  const contentRef = useRef(null);
+const INK = '#4a1610';
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('opacity-100', 'translate-y-0');
-            entry.target.classList.remove('opacity-0', 'translate-y-10');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    if (imgRef.current) observer.observe(imgRef.current);
-    if (contentRef.current) observer.observe(contentRef.current);
-
-    return () => {
-      if (imgRef.current) observer.unobserve(imgRef.current);
-      if (contentRef.current) observer.unobserve(contentRef.current);
-    };
-  }, []);
-
-  return (
-    <section id="story" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-t from-amber-100 to-amber-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="t-h2 text-maroon-800 mb-4">
+/*
+  Our Story as an editorial chapter on ivory paper: the story set beside a
+  heading that holds while you read, and the four figures that sum it up.
+*/
+const Story = () => (
+  <section id="story" aria-labelledby="story-title" className="bg-[#fbf7ee] py-24 lg:py-36 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <div className="max-w-7xl mx-auto">
+      {/* ---------- Heading ---------- */}
+      <m.div
+        className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-end"
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+      >
+        <h2
+          id="story-title"
+          className="lg:col-span-7 font-[family-name:var(--font-display)] font-bold leading-[0.92] tracking-[-0.04em] text-[clamp(3rem,10vw,6.5rem)] overflow-hidden pb-[0.06em]"
+          style={{ color: INK }}
+        >
+          <m.span
+            className="block"
+            variants={{ hidden: { y: '105%' }, show: { y: '0%', transition: { duration: 1, ease: EASE_OUT } } }}
+          >
             Our Story
-          </h2>
-          <div className="w-16 h-0.5 bg-accent-500 mx-auto mb-6"></div>
-          <p className="t-body text-stone-600 max-w-2xl mx-auto">
-            The journey of Kumaran Vilas is a tale of tradition, purity, and devotion.
-          </p>
-        </div>
+          </m.span>
+        </h2>
+        <m.p
+          className="lg:col-span-5 lg:pb-3 text-[1.25rem] sm:text-[1.5rem] leading-snug text-stone-700 max-w-[30ch]"
+          variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
+        >
+          The journey of Kumarran Vilas is a tale of tradition, purity, and devotion.
+        </m.p>
+      </m.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div
-            ref={imgRef}
-            className="relative opacity-0 translate-y-10 transition-all duration-1000"
-          >
-            {/* Old_shop.png is a tall 672x1536 portrait, so it is contained
-                rather than cropped into a landscape frame. */}
-            <div className="media-contain relative h-96 sm:h-[32rem] rounded-lg overflow-hidden border border-sky-100">
-              <img
-                src="/images/Old_shop.png"
-                alt="The original Palani Kumaran Vilas shopfront"
-                className="w-full h-full object-contain"
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          {/* Content */}
-          <div
-            ref={contentRef}
-            className="bg-white bg-opacity-30 backdrop-filter backdrop-blur-md rounded-lg border border-white border-opacity-50 p-8 shadow-xl opacity-0 translate-y-10 transition-all duration-1000"
-            style={{ transitionDelay: '300ms' }}
-          >
-            <h3 className="t-h3 text-maroon-900 mb-6">
+      {/* ---------- The story ---------- */}
+      <div className="mt-16 lg:mt-24 grid lg:grid-cols-12 gap-8 lg:gap-12">
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <m.h3
+              className="font-[family-name:var(--font-display)] font-bold leading-[1] tracking-[-0.035em] text-[clamp(2.25rem,6vw,4rem)]"
+              style={{ color: INK }}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.9, ease: EASE_OUT }}
+            >
               A Legacy Since 1940
-            </h3>
-
-            <div className="space-y-5 t-body text-stone-600">
-              <p>
-                "Palani Kumaran Vilas Viboothi Store" was established in 1940 by (late) Thiru. K. Sivagnana Nadar. The pooja products we manufacture — Viboothi, Sandal Scented Pooja Powder, Sandal Scented Pooja Tablets, Thattu Villai (Idly Kalabam), Javvathu Powder, Dasangam, Instant Benzoin Sambirani, and Panchamirtham — have been sent to states across India for over eight decades at a reasonable price and good quality.
-              </p>
-
-              <p>
-                Our products are suited for pooja and religious purposes. At every production and quality-testing stage, our personnel follow quality norms to ensure our goods are pure and consistent.
-              </p>
-
-              <p>
-                Today, under the leadership of the third generation of the founding family, we continue to honor our heritage while serving devotees, temples, and pooja item sellers across the country.
-              </p>
-            </div>
-
-            <div className="mt-8 flex flex-wrap gap-4">
-              <StoryHighlight number="1940" text="Founded" />
-              <StoryHighlight number="3rd" text="Generation Family-Run" />
-              <StoryHighlight number="85+" text="Years of Heritage" />
-              <StoryHighlight number="All-India" text="Delivery" />
-            </div>
+            </m.h3>
+            <m.span
+              aria-hidden="true"
+              className="mt-6 block h-[3px] w-14 origin-left bg-[#c9a24b]"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={VIEWPORT}
+              transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.2 }}
+            />
           </div>
         </div>
+
+        <m.div
+          className="lg:col-span-7 space-y-6 text-stone-800"
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.12 } } }}
+        >
+          <m.p variants={para} className="text-[1.1875rem] sm:text-[1.3125rem] leading-[1.65] text-stone-900">
+            &ldquo;Palani Kumaran Vilas Viboothi Store&rdquo; was established in 1940 by (late) Thiru. K. Sivagnana Nadar. The pooja products we manufacture —{' '}
+            <P to="/product/1">Viboothi</P>, <P to="/product/6">Sandal Scented Pooja Powder</P>,{' '}
+            <P to="/product/8">Sandal Scented Pooja Tablets</P>, <P to="/product/10">Thattu Villai (Idly Kalabam)</P>,{' '}
+            <P to="/product/12">Javvathu Powder</P>, <P to="/product/11">Dasangam</P>, Instant Benzoin Sambirani, and{' '}
+            <P to="/product/13">Panchamirtham</P> — have been sent to states across India for over eight decades at a reasonable price and good quality.
+          </m.p>
+          <m.p variants={para} className="text-[1.0625rem] leading-[1.75]">
+            Our products are suited for pooja and religious purposes. At every production and quality-testing stage, our personnel follow quality norms to ensure our goods are pure and consistent.
+          </m.p>
+          <m.p variants={para} className="text-[1.0625rem] leading-[1.75]">
+            Today, under the leadership of the third generation of the founding family, we continue to honor our heritage while serving devotees, temples, and pooja item sellers across the country.
+          </m.p>
+        </m.div>
       </div>
-    </section>
-  );
+
+      {/* ---------- The figures ---------- */}
+      <m.dl
+        className="mt-20 lg:mt-28 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[4px] overflow-hidden bg-[#4a1610]/10 ring-1 ring-[#4a1610]/10"
+        initial="hidden"
+        whileInView="show"
+        viewport={VIEWPORT}
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1 } } }}
+      >
+        <Figure value="1940" label="Founded" />
+        <Figure value="3rd" label="Generation Family-Run" />
+        <Figure value={<CountUp to={85} suffix="+" />} label="Years of Heritage" />
+        <Figure value="All-India" label="Delivery" />
+      </m.dl>
+    </div>
+  </section>
+);
+
+const para = {
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } },
 };
 
+// A product named in the story, linked to its page.
+const P = ({ to, children }) => (
+  <Link
+    to={to}
+    className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-[#8f1d16] hover:decoration-[#8f1d16]"
+  >
+    {children}
+  </Link>
+);
 
-const StoryHighlight = ({ number, text }) => {
+const Figure = ({ value, label }) => (
+  // label (dt) comes first in the markup; the figure is shown above it
+  <m.div
+    className="flex flex-col-reverse justify-end bg-[#f6efe0] px-4 py-6 sm:px-8 sm:py-10 min-w-0"
+    variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
+  >
+    <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-[#8a6a52]">{label}</dt>
+    <dd className="font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.04em] text-[clamp(1.75rem,6.6vw,3.75rem)] tabular-nums whitespace-nowrap" style={{ color: INK }}>
+      {value}
+    </dd>
+  </m.div>
+);
+
+// Counts up once when it scrolls into view.
+const CountUp = ({ to, suffix = '' }) => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
+  const reduce = useReducedMotion();
+  const [n, setN] = useState(reduce ? to : 0);
+
+  useEffect(() => {
+    if (!inView || reduce) return undefined;
+    const controls = animate(0, to, { duration: 1.6, ease: EASE_OUT, onUpdate: (v) => setN(Math.round(v)) });
+    return () => controls.stop();
+  }, [inView, reduce, to]);
+
   return (
-    <div className="bg-amber-800 text-white p-4 rounded-lg flex flex-col items-center justify-center w-32 h-32">
-      <span className="text-2xl font-bold">{number}</span>
-      <span className="text-xs text-center mt-1">{text}</span>
-    </div>
+    <span ref={ref}>
+      {n}
+      {suffix}
+    </span>
   );
 };
 

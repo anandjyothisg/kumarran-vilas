@@ -23,7 +23,8 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // `m` is used as <m.div> in JSX, which core no-unused-vars cannot see.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^([A-Z_]|m$)' }],
       'react-refresh/only-export-components': [
         'warn',
         { allowConstantExport: true },

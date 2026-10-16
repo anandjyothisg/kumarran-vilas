@@ -1,165 +1,166 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { m, AnimatePresence } from 'motion/react';
+import { EASE_OUT } from './motion-tokens';
 
-const Navbar = ({ scrollY }) => {
+const LINKS = [
+  { to: '/#home', label: 'Home' },
+  { to: '/#legacy', label: 'Our Legacy', mobileLabel: 'Legacy' },
+  { to: '/#story', label: 'Our Story' },
+  { to: '/#products', label: 'Products' },
+  { to: '/#contact', label: 'Contact' },
+];
+
+const Logo = () => (
+  <Link to="/#home" className="block" aria-label="Palani Kumarran Vilas — home">
+    <img
+      src="/images/logo_foot.webp"
+      alt="Kumarran Vilas Logo"
+      width={400}
+      height={143}
+      className="h-12 w-auto"
+      fetchPriority="high"
+    />
+  </Link>
+);
+
+const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [isHovered, setIsHovered] = useState(null);
+  const [isScrolled, setIsScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
+  // Only a boolean is stored, so scrolling re-renders the navbar at most when
+  // the threshold is crossed — never the whole page on every scroll event.
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-  // Enhanced glass-morphic effect that increases with scroll
-  const navbarOpacity = Math.min(0.8, 0.2 + scrollY / 1200);
-  const navbarBlur = Math.min(20, 8 + scrollY / 100);
-  
   // Close mobile menu when resizing to desktop
   useEffect(() => {
+    if (!isMenuOpen) return undefined;
     const handleResize = () => {
-      if (window.innerWidth >= 768 && isMenuOpen) {
-        setIsMenuOpen(false);
-      }
+      if (window.innerWidth >= 768) setIsMenuOpen(false);
     };
-    
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, [isMenuOpen]);
 
+  const closeMenu = () => setIsMenuOpen(false);
+
   return (
-    <nav 
-      className="sticky top-0 w-full z-50 transition-all duration-500 ease-in-out border-b border-red-900/20"
-      style={{
-        backgroundColor: `rgba(255, 255, 255, ${navbarOpacity})`,
-        backdropFilter: `blur(${navbarBlur}px)`,
-        boxShadow: scrollY > 20
-          ? '0 4px 30px rgba(118, 42, 42, 0.15), 0 0 10px rgba(118, 42, 42, 0.05)'
-          : 'none',
-      }}
+    <nav
+      className={`sticky top-0 w-full z-50 transition-[background-color,box-shadow] duration-500 ease-in-out border-b border-red-900/20 ${
+        isScrolled
+          ? 'bg-white/90 shadow-[0_4px_30px_rgba(118,42,42,0.15),0_0_10px_rgba(118,42,42,0.05)]'
+          : 'bg-white/60'
+      }`}
+      aria-label="Main"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Desktop view with centered layout - logo and nav horizontally aligned */}
         <div className="hidden md:flex items-center justify-center h-20">
           <div className="flex items-center justify-center space-x-6">
-            {/* Logo */}
             <div className="flex-shrink-0 transition-transform duration-500 ease-in-out hover:scale-105">
-              <a href="/#home" className="block">
-                <img 
-                  src="/images/logo_foot.png" 
-                  alt="Kumaran Vilas Logo" 
-                  className="h-12 w-auto"
-                />
-              </a>
+              <Logo />
             </div>
-            
-            {/* Navigation Links */}
+
             <div className="flex items-baseline space-x-2">
-              <NavLink href="/#home" isActive={isHovered === 'home'} onHover={() => setIsHovered('home')}>Home</NavLink>
-              <NavLink href="/#legacy" isActive={isHovered === 'legacy'} onHover={() => setIsHovered('legacy')}>Our Legacy</NavLink>
-              <NavLink href="/#story" isActive={isHovered === 'story'} onHover={() => setIsHovered('story')}>Our Story</NavLink>
-              <NavLink href="/#products" isActive={isHovered === 'products'} onHover={() => setIsHovered('products')}>Products</NavLink>
-              <NavLink href="/#contact" isActive={isHovered === 'contact'} onHover={() => setIsHovered('contact')}>Contact</NavLink>
+              {LINKS.map((link) => (
+                <NavLink key={link.to} to={link.to}>{link.label}</NavLink>
+              ))}
             </div>
           </div>
         </div>
-        
+
         {/* Mobile view */}
         <div className="md:hidden flex items-center justify-between h-20">
-          <div className="flex items-center">
-            <div className="flex-shrink-0 transition-all duration-500 ease-in-out hover:scale-105">
-              <a href="/#home" className="block">
-                <img 
-                  src="/images/logo_foot.png" 
-                  alt="Kumaran Vilas Logo" 
-                  className="h-12 w-auto"
-                />
-              </a>
+          <div className="flex-shrink-0">
+            <Logo />
+          </div>
+
+          <m.button
+            type="button"
+            whileTap={{ scale: 0.92 }}
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="inline-flex items-center justify-center p-2.5 rounded-md bg-white border border-sky-300 text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors duration-200 hover:bg-sky-50"
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+          >
+            <span className="sr-only">{isMenuOpen ? 'Close main menu' : 'Open main menu'}</span>
+            <div className="relative w-6 h-6" aria-hidden="true">
+              <span
+                className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
+                  isMenuOpen ? 'rotate-45 top-3' : 'top-2'
+                }`}
+              ></span>
+              <span
+                className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out top-3 ${
+                  isMenuOpen ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'
+                }`}
+              ></span>
+              <span
+                className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
+                  isMenuOpen ? '-rotate-45 top-3' : 'top-4'
+                }`}
+              ></span>
             </div>
-          </div>
-          
-          {/* Mobile menu button with smoother animation */}
-          <div>
-            <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2.5 rounded-md bg-white border border-sky-300 text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors duration-200 hover:bg-sky-50"
-              aria-expanded={isMenuOpen}
-            >
-              <span className="sr-only">Open main menu</span>
-              <div className="relative w-6 h-6">
-                <span 
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
-                    isMenuOpen ? 'rotate-45 top-3' : 'top-2'
-                  }`}
-                ></span>
-                <span 
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out top-3 ${
-                    isMenuOpen ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'
-                  }`}
-                ></span>
-                <span 
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
-                    isMenuOpen ? '-rotate-45 top-3' : 'top-4'
-                  }`}
-                ></span>
-              </div>
-            </button>
-          </div>
+          </m.button>
         </div>
       </div>
 
-      {/* Mobile menu with enhanced animation */}
-      <div 
-        className={`md:hidden transition-all duration-700 ease-in-out transform ${
-          isMenuOpen 
-            ? 'max-h-64 opacity-100' 
-            : 'max-h-0 opacity-0 overflow-hidden'
-        }`}
-      >
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gradient-to-b from-amber-50/95 to-white/80 backdrop-blur-xl border-t border-amber-800/20 shadow-lg">
-          <MobileNavLink href="/#home">Home</MobileNavLink>
-          <MobileNavLink href="/#legacy">Legacy</MobileNavLink>
-          <MobileNavLink href="/#story">Our Story</MobileNavLink>
-          <MobileNavLink href="/#products">Products</MobileNavLink>
-          <MobileNavLink href="/#contact">Contact</MobileNavLink>
-        </div>
-      </div>
+      {/* Mobile menu */}
+      <AnimatePresence initial={false}>
+        {isMenuOpen && (
+          <m.div
+            id="mobile-menu"
+            key="mobile-menu"
+            className="md:hidden overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE_OUT }}
+          >
+            <m.div
+              className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gradient-to-b from-amber-50 to-white border-t border-amber-800/20 shadow-lg"
+              initial="hidden"
+              animate="show"
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.04, delayChildren: 0.05 } } }}
+            >
+              {LINKS.map((link) => (
+                <m.div
+                  key={link.to}
+                  variants={{ hidden: { opacity: 0, x: -12 }, show: { opacity: 1, x: 0, transition: { duration: 0.3, ease: EASE_OUT } } }}
+                >
+                  <Link
+                    to={link.to}
+                    onClick={closeMenu}
+                    className="block px-3 py-3 rounded-md text-base font-medium text-red-900 hover:text-red-800 hover:bg-amber-200/40 transition-colors duration-300 ease-in-out"
+                  >
+                    {link.mobileLabel || link.label}
+                  </Link>
+                </m.div>
+              ))}
+            </m.div>
+          </m.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
 
-// Enhanced navigation link component for desktop with smoother hover effects
-const NavLink = ({ href, children, isActive, onHover }) => {
-  return (
-    <a
-      href={href}
-      className={`px-4 py-2 rounded-md text-sm font-medium text-red-900 transition-all duration-500 ease-in-out relative overflow-hidden ${
-        isActive ? 'bg-amber-100/30' : ''
-      }`}
-      onMouseEnter={onHover}
-      onMouseLeave={() => onHover(null)}
-    >
-      {children}
-      <span 
-        className={`absolute bottom-0 left-1/2 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
-          isActive ? 'w-4/5 -translate-x-1/2' : 'w-0'
-        }`}
-      ></span>
-      <span className="absolute inset-0 bg-amber-100/0 transition-all duration-500 ease-in-out hover:bg-amber-100/20 rounded-md"></span>
-    </a>
-  );
-};
-
-// Enhanced navigation link component for mobile with smoother transitions
-const MobileNavLink = ({ href, children }) => {
-  return (
-    <a
-      href={href}
-      className="block px-3 py-3 rounded-md text-base font-medium text-red-900 hover:text-red-800 hover:bg-amber-200/40 transition-all duration-500 ease-in-out transform hover:translate-x-2 group"
-    >
-      <div className="flex items-center">
-        <span className="mr-2 opacity-0 transition-all duration-500 ease-in-out transform -translate-x-4 group-hover:opacity-100 group-hover:translate-x-0">•</span>
-        {children}
-      </div>
-    </a>
-  );
-};
+const NavLink = ({ to, children }) => (
+  <Link
+    to={to}
+    className="group px-4 py-2 rounded-md text-sm font-medium text-red-900 transition-colors duration-300 ease-in-out relative hover:bg-amber-100/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+  >
+    {children}
+    <span
+      className="absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out w-0 group-hover:w-4/5 group-focus-visible:w-4/5"
+      aria-hidden="true"
+    ></span>
+  </Link>
+);
 
 export default Navbar;

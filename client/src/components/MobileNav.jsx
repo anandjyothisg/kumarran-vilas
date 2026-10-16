@@ -13,11 +13,12 @@ const MobileNav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
 
-  const itemClass = 'flex flex-1 flex-col items-center justify-center gap-1 py-2 text-[11px] font-medium transition-colors';
+  const itemClass =
+    'flex flex-1 flex-col items-center justify-center gap-1 min-h-14 py-2 text-xs font-medium transition-[color,transform] duration-150 active:scale-90';
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-sky-200/70 bg-white/95 backdrop-blur-md"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-sky-200/70 bg-white/95"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Quick navigation"
     >
@@ -27,10 +28,10 @@ const MobileNav = () => {
           <span>Home</span>
         </Link>
 
-        <a href="/#products" className={`${itemClass} text-stone-500`}>
+        <Link to="/#products" className={`${itemClass} text-stone-500`}>
           <IconGrid className="w-[22px] h-[22px]" />
           <span>Products</span>
-        </a>
+        </Link>
 
         <a
           href={`https://wa.me/${WHATSAPP_NUMBER}`}

@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { useParams, Navigate } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import ProductDetailPage from '../components/ProductDetailPage';
@@ -6,55 +5,56 @@ import Footer from '../components/Footer';
 import AIAssistant from '../components/AIChat.jsx';
 import MobileNav from '../components/MobileNav';
 import { getProductById, getProductContent } from '../data/products';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useDocumentMeta, SITE_URL } from '../hooks/useDocumentMeta';
 
 function ProductPage() {
   const { id } = useParams();
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const product = id ? getProductById(id) : undefined;
+  const product = getProductById(id);
 
   useDocumentMeta({
-    title: product ? `${product.name} — Palani Kumaran Vilas` : 'Product — Palani Kumaran Vilas',
+    title: product ? `${product.name} — Palani Kumarran Vilas` : undefined,
     description: product ? (product.description || getProductContent(product).description) : undefined,
+    path: product ? `/product/${product.id}` : undefined,
+    image: product?.images[0],
   });
 
-  if (id && !product) {
+  if (!product) {
     return <Navigate to="/" replace />;
   }
 
-  const productJsonLd = product && {
+  const productJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    image: product.images.map((img) => `https://www.palanikumaranvilas.com${img}`),
+    image: product.images.map((img) => `${SITE_URL}${img}`),
     description: product.description || getProductContent(product).description,
     category: product.subcategory,
     brand: {
       '@type': 'Brand',
-      name: 'Palani Kumaran Vilas',
+      name: 'Palani Kumarran Vilas',
     },
+    // Printed MRP only; no availability or delivery claims are made here.
+    ...(product.mrp?.length && {
+      offers: product.mrp.map((pack) => ({
+        '@type': 'Offer',
+        ...(pack.size && { name: pack.size }),
+        price: pack.price,
+        priceCurrency: 'INR',
+        url: `${SITE_URL}/product/${product.id}`,
+      })),
+    }),
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {productJsonLd && (
-        <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
-      )}
+    <div className="min-h-screen flex flex-col overflow-x-clip">
+      <script type="application/ld+json">{JSON.stringify(productJsonLd)}</script>
       <main className="flex-grow">
-        <Navbar scrollY={scrollY} />
-        <ProductDetailPage product={product} />
+        <Navbar />
+        {/* keyed by id so gallery/tab state resets when moving between products */}
+        <ProductDetailPage key={product.id} product={product} />
       </main>
       <Footer />
       <AIAssistant />
-      {/* spacer so the fixed mobile nav never covers footer content */}
-      <div className="h-16 md:hidden" />
       <MobileNav />
     </div>
   );
