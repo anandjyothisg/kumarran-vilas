@@ -16,6 +16,9 @@ import LoadingPage from './LoadingPage';
 //  - progress is a smooth 3 s fill, because nothing is preloaded any more;
 //  - any tap, click or key press skips straight to the slide-out, so input is
 //    never blocked; a failsafe removes it even if something goes wrong.
+// HOLD_MS: how long the loader holds before sliding out (the original 3 s).
+// TODO(owner): may be shortened to about 2000 before launch; it is the only
+// number to change, the progress bar and slide-out follow it.
 const HOLD_MS = 3000;
 const SLIDE_MS = 800;
 

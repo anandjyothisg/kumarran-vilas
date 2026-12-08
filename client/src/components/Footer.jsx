@@ -45,7 +45,7 @@ const linkClass =
   the links, the shop on the map, and the name at full width.
 */
 const Footer = () => (
-  <footer id="contact" className="relative bg-[#f0e3c6] text-ink overflow-hidden">
+  <footer id="contact" className="relative bg-footer text-ink overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-16 lg:pt-24">
       {/* ---------- Order ---------- */}
       <m.div className="grid lg:grid-cols-12 gap-8 lg:items-end" initial="hidden" whileInView="show" viewport={VIEWPORT} variants={group}>
@@ -76,7 +76,7 @@ const Footer = () => (
         {/* Brand */}
         <m.div variants={rise} className="col-span-2 lg:col-span-3">
           <img src={SITE.logo} alt={SITE.brandName} width={400} height={143} loading="lazy" decoding="async" className="h-12 w-auto" />
-          <p className="mt-5 text-[0.9375rem] leading-relaxed text-[#5a3a2c] max-w-[34ch]">
+          <p className="mt-5 text-[0.9375rem] leading-relaxed text-ink-soft max-w-[34ch]">
             Preserving traditional spiritual values since {SITE.foundingYear} — pure Viboothi, sandalwood
             and pooja products for devotees across India.
           </p>
@@ -189,7 +189,7 @@ const Footer = () => (
             <IconArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
         </m.div>
-        <m.div variants={rise} className="lg:col-span-8 overflow-hidden rounded-[4px] ring-1 ring-ink/15 bg-[#e8d8b6]">
+        <m.div variants={rise} className="lg:col-span-8 overflow-hidden rounded-[4px] ring-1 ring-ink/15 bg-footer-map">
           <iframe
             title={`${SITE.brandName} location`}
             src={SITE.mapsEmbedUrl}
@@ -216,7 +216,7 @@ const Footer = () => (
         lines={['KUMARRAN VILAS']}
         fallback="12vw"
         max={420}
-        className="font-[family-name:var(--font-display)] font-bold leading-[0.82] tracking-[-0.045em] text-[#e2cd9f]"
+        className="font-[family-name:var(--font-display)] font-bold leading-[0.82] tracking-[-0.045em] text-footer-mark"
         lineClassName="overflow-hidden pb-[0.04em]"
         renderLine={(line) =>
           line.split('').map((ch, i) => (

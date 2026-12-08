@@ -107,3 +107,37 @@ Choices to know about:
 **Colour.** Audit, palette and contrast tables: `docs/COLOUR_AUDIT.md`. Red-leaning decorative colour (rose navigation text, brick hover, brick chat button, and the blue accents) moved onto one warm accent family through new tokens; maroon remains only as ink and brand surfaces; errors keep a gentler brick red with a text label and an icon. Three variants (A minimal, B turmeric-led, C marigold plus tulsi) switch through `client/src/palette.css`; **B is the default and my recommendation**. Side-by-side sheets: `reports/visual/colour-options/sheet-*.png` (git-ignored; columns before, A, B, C). Lighthouse unchanged (100s, LCP 1.0 to 1.7 s), `verify:seo`, lint and `npm audit` pass, JSX hex values 30 to 25, contrast passes in every variant, colour-blind simulation in `reports/visual/colour-blind/`.
 
 Needs the owner's decision: which variant (A, B or C); keep the 3 s loader or shorten it; whether to commission new hero banners (the dominant red on the home page is the banner artwork itself); whether the loader's red progress bar (kept as original) should join the retune.
+
+## Decisions taken (final)
+
+1. **Colour variant B (turmeric-led) is the default.** A (minimal) and C (marigold plus tulsi) stay switchable in `client/src/palette.css`; they are two small CSS files with no code in the live path, so removal would gain nothing. Documented in `docs/COLOUR_AUDIT.md` and `docs/DESIGN_TOKENS.md`.
+2. **Loader:** original 3 s hold and motion kept. Only the progress bar's middle colour changed from red `#953F3F` to the variant-B accent token (`var(--color-accent)`). Every guardrail stands: home only, once per session, skip on tap or key, reduced motion, failsafe, crawlers. `HOLD_MS` in `components/Splash.jsx` is one named constant with a comment that the owner may shorten it to about 2 s before launch.
+3. **Hero banners** stay as they are (red is in the artwork). `docs/PHOTO_SPEC.md` now says new banners should be shot or designed together with the product photography.
+4. **Home transfer:** 700 KB is treated as a first-paint target, not a hard failure. Initial load is about 700 KiB; the Lighthouse full observation window reads 802 KiB because the carousel and spotlight load their next images and the loader adds about 30 KB. Both numbers are recorded here.
+5. **Hard-coded colours:** all hex values in JSX and in `ChatPanel.css` moved to tokens in `src/palettes/base.css` with unchanged values (pixel-identical). `npm run lint` now also runs `scripts/check-hex.mjs`, which fails on any new hex outside a short allow-list with reasons: the palette files, `index.css` (font fallback and print), the restored loader artwork palette, per-product card tints sampled from the photos, and the `theme-color` meta value.
+
+## What remains for the owner
+
+- Brand spelling (Kumarran or Kumaran), www or bare domain.
+- Stock, shipping, returns, opening hours, coordinates, payment methods, social profiles (`CONTENT_TO_VERIFY.md`).
+- Lawyer review of privacy, terms, returns and shipping; Panchamirtham naming.
+- Optional: shorten the loader to about 2 s.
+- New product photography (`docs/PHOTO_SPEC.md`), then new hero banners with it.
+- Tier 3 items from `docs/UI_AUDIT.md`; real-device test pass (iPhone, Samsung).
+- Deployment steps, in order, in `DEPLOY_DAY_CHECKLIST.md`.
+
+## Final verification (after the decisions above)
+
+Lint (including the new hex check), build, `verify:seo` (29 pages, 15 legacy redirects) and `npm audit` (0 vulnerabilities) pass. Visual matrix (136 shots, Chromium, Firefox, WebKit), compared with a baseline built from the commit before these changes: page heights identical in every shot, overflow cases 1 to 1, small tap targets 270 to 270, console errors 3 to 3. Pixel differences (0 to 0.8 % on most shots) sit in the top of the page where entry animations are mid-flight when captured; the footer, chat and legacy regions that were token-swapped show none. Home at 1920x1080 differs by 10 % because the hero carousel is on a different slide. The loader bar colour is not in the matrix (it only shows while the loader plays).
+
+Lighthouse mobile (simulated slow 4G, 4x CPU), local build of this branch:
+
+| Page | Perf | A11y | BP | SEO | LCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| `/` (4 runs) | 99 to 100 | 100 | 100 | 100 | 1.6 to 1.8 s | 0 to 10 ms | 0.001 | 670 KiB |
+| `/viboothi` | 100 | 100 | 100 | 100 | 1.0 s | 0 ms | 0 | 814 KiB |
+| `/products/special-javvathu-scented-viboothi` | 100 | 100 | 100 | 100 | 1.3 s | 0 ms | 0 | 885 KiB |
+| `/products/special-panchamirtham` | 100 | 100 | 100 | 100 | 1.3 s | 0 ms | 0 | 781 KiB |
+| `/faq` | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 | 240 KiB |
+
+Home LCP is the hero banner and sits at 1.6 to 1.8 s run to run (it was 1.8 s in the earlier UI pass, before the colour and loader work), so it is marginally over the 1.7 s goal in three of four runs; performance still scores 99 to 100. Home first-paint transfer is 670 KiB (under 700); with the loader forced on and Lighthouse's longer window it was 802 KiB.

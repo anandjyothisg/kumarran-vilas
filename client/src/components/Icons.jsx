@@ -124,7 +124,7 @@ export const IconStatusDot = ({ className = '', tone = 'idle' }) => {
     connected: 'var(--color-success)',
     error: 'var(--color-danger)',
     testing: 'var(--color-accent)',
-    idle: '#B9B4AE',
+    idle: 'var(--color-idle)',
   }[tone];
   return (
     <svg viewBox="0 0 8 8" className={className} aria-hidden="true">

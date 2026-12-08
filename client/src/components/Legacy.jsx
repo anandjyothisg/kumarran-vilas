@@ -67,7 +67,7 @@ const Legacy = () => (
         <FeatureCard />
         <SideCard
           className="lg:col-span-5"
-          tone="#f5ead3"
+          tone="var(--color-paper-warm)"
           figure="3"
           figureNote="Generations of one family"
           title="Traditional Methods"
@@ -78,7 +78,7 @@ const Legacy = () => (
         />
         <SideCard
           className="lg:col-span-5"
-          tone="#fbf7ee"
+          tone="var(--color-paper)"
           figure="All India"
           figureNote="Delivered to every state"
           title="Trusted Nationwide"
@@ -266,18 +266,18 @@ const TrademarkSeal = () => {
         <defs>
           <path id="seal-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
         </defs>
-        <circle cx="100" cy="100" r="96" fill="#4a1610" />
-        <circle cx="100" cy="100" r="90" fill="none" stroke="#c9a24b" strokeWidth="1" />
-        <circle cx="100" cy="100" r="62" fill="none" stroke="#c9a24b" strokeWidth="1" />
+        <circle cx="100" cy="100" r="96" fill="var(--color-ink)" />
+        <circle cx="100" cy="100" r="90" fill="none" stroke="var(--color-medal-gold)" strokeWidth="1" />
+        <circle cx="100" cy="100" r="62" fill="none" stroke="var(--color-medal-gold)" strokeWidth="1" />
         {/* The lettering turns slowly with the scroll; the centre stays still */}
         <m.g style={{ rotate, originX: '100px', originY: '100px' }}>
-          <text fill="#f3dfa6" fontSize="11.2" fontWeight="700" letterSpacing="1.6" fontFamily="var(--font-body)">
+          <text fill="var(--color-gold-pale)" fontSize="11.2" fontWeight="700" letterSpacing="1.6" fontFamily="var(--font-body)">
             <textPath href="#seal-ring">{ringText}</textPath>
           </text>
         </m.g>
-        <text x="100" y="92" textAnchor="middle" fill="#f3dfa6" fontSize="11" fontWeight="600" letterSpacing="3" fontFamily="var(--font-body)">SINCE</text>
-        <text x="100" y="124" textAnchor="middle" fill="#ffffff" fontSize="34" fontWeight="800" letterSpacing="-1" fontFamily="var(--font-display)">1940</text>
-        <path d="M78 134 h44" stroke="#c9a24b" strokeWidth="1" />
+        <text x="100" y="92" textAnchor="middle" fill="var(--color-gold-pale)" fontSize="11" fontWeight="600" letterSpacing="3" fontFamily="var(--font-body)">SINCE</text>
+        <text x="100" y="124" textAnchor="middle" fill="white" fontSize="34" fontWeight="800" letterSpacing="-1" fontFamily="var(--font-display)">1940</text>
+        <path d="M78 134 h44" stroke="var(--color-medal-gold)" strokeWidth="1" />
       </svg>
     </div>
   );

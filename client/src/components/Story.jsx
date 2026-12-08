@@ -124,7 +124,7 @@ const P = ({ to, children }) => (
 const Figure = ({ value, label }) => (
   // label (dt) comes first in the markup; the figure is shown above it
   <m.div
-    className="flex flex-col-reverse justify-end bg-[#f6efe0] px-4 py-6 sm:px-8 sm:py-10 min-w-0"
+    className="flex flex-col-reverse justify-end bg-paper-cream px-4 py-6 sm:px-8 sm:py-10 min-w-0"
     variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
   >
     <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-muted">{label}</dt>

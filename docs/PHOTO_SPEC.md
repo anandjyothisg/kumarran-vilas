@@ -37,3 +37,7 @@ Pack-size families (for example the four pouch sizes of Pouch Packing Viboothi) 
 ## After new photos arrive
 
 Run `npm run images:manifest` (updates width/height attributes), then `npm run og-images`. Responsive sizes (400/800/1200 or similar) become worthwhile at that point and can be generated then.
+
+## Hero banners
+
+The home hero banners (1920x900) carry their red, text and composition inside the artwork, so no code change can retune them. Owner decision (final): leave the current banners as they are. When new hero banners are made, shoot or design them together with the new product photography, so colour, lighting and layout match the product shots and the palette (variant B, turmeric-led), and keep any text out of the image.

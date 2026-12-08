@@ -41,7 +41,7 @@ const ProductGallery = () => {
         >
           <h2 className="t-h2 text-maroon-800 mb-4">Our Authentic Collection of Products</h2>
           <div className="w-16 h-0.5 bg-accent-500 mx-auto"></div>
-          <p className="mt-5 text-sm text-[#6b4a35]">
+          <p className="mt-5 text-sm text-muted-warm">
             Browse by range:{' '}
             {categoryPages.map((c, i) => (
               <span key={c.key}>

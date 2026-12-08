@@ -11,4 +11,28 @@
   --color-paper-pale: #fffcf5;     /* listing ground */
   --color-whatsapp: #167a40;       /* WhatsApp actions only */
   --color-whatsapp-dark: #126633;
+  /* Surface and detail tokens (values unchanged from the pre-token code) */
+  --color-ink-soft: #5a3a2c;       /* footer body text */
+  --color-muted-warm: #6b4a35;     /* gallery caption */
+  --color-paper-warm: #f5ead3;     /* legacy card ground */
+  --color-paper-cream: #f6efe0;    /* story panel ground */
+  --color-footer: #f0e3c6;         /* footer ground */
+  --color-footer-map: #e8d8b6;     /* footer map frame */
+  --color-footer-mark: #e2cd9f;    /* footer wordmark */
+  --color-medal-gold: #c9a24b;     /* since-1940 medallion rings */
+  --color-stage: #140604;          /* product stage (dark showcase) */
+  --color-stage-deep: #0b0302;
+  --color-stage-focus: #f7c22e;    /* focus ring on the dark stage */
+  --color-idle: #b9b4ae;           /* neutral idle status dot */
+  /* Chat widget surfaces (ChatPanel.css), values unchanged */
+  --color-chat-ground-top: #fdfbf4;
+  --color-chat-ground-bottom: #f9f2d8;
+  --color-chat-gold-from: #d4be45;
+  --color-chat-gold-to: #d3a044;
+  --color-chat-on-gold: #4a1c13;
+  --color-chat-line: #e8daa1;
+  --color-chat-note-from: #fffbeb;
+  --color-chat-note-to: #fefce8;
+  --color-chat-field-border: #d6d3d1;
+  --color-chat-field-bg: #fafaf9;
 }

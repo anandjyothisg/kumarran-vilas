@@ -20,7 +20,7 @@ const ProductCard = ({ product, priority = false }) => {
         {/* The plate */}
         <div
           className="relative aspect-[4/5] rounded-[4px] overflow-hidden ring-1 ring-ink/[0.06] transition-[box-shadow] duration-300 [@media(hover:hover)]:group-hover:ring-highlight/70 group-focus-visible:ring-2 group-focus-visible:ring-ink"
-          style={{ background: product.tint ?? '#f3ead6' }}
+          style={{ background: product.tint ?? 'var(--color-paper-sand)' }}
         >
           {/* Soft floor shadow that shrinks as the product lifts */}
           <span

@@ -13,7 +13,7 @@ const LoadingPage = ({ progress = 0 }) => {
     maroon: '#833737', // Dark maroon for inner circle
     gold: '#ECE0C4',   // Golden yellow for background
     darkGold: '#B59E56', // Darker gold for accents
-    red: '#953F3F',    // Red for some elements
+    red: 'var(--color-accent)', // progress-bar highlight: was red #953F3F, now the variant-B accent token (colour only)
   };
 
   useEffect(() => {
