@@ -49,7 +49,7 @@ export const SITE = {
   mapsEmbedUrl:
     'https://www.google.com/maps?q=No.105,+Sannathi+Street,+Adivaram,+Palani,+Tamil+Nadu+624601&output=embed',
   // TODO(owner): exact coordinates (not in the repo; only a Maps short link). Omitted from JSON-LD until set.
-  geo: null, // e.g. { latitude: 10.4493, longitude: 77.5160 } -- do NOT guess
+  geo: null, // shape: { latitude: <number>, longitude: <number> }. Never guess these.
   // TODO(owner): opening hours. The shop says hours are not published. Contact page and JSON-LD show nothing until set.
   // Free text for the page, e.g. 'Mon-Sat 9am-8pm'. Structured version (optional) for JSON-LD:
   // [{ days: ['Monday', ...], opens: '09:00', closes: '20:00' }]

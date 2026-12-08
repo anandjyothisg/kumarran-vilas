@@ -17,7 +17,7 @@ const Letters = ({ line, offset }) =>
       className="letter-rise"
       style={{ '--d': `${0.05 + (offset + i) * 0.035}s` }}
     >
-      {ch === ' ' ? ' ' : ch}
+      {ch === ' ' ? ' ' : ch}
     </span>
   ));
 
