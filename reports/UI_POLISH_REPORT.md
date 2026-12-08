@@ -1,0 +1,93 @@
+# UI polish report
+
+Branch `ui-polish` (from `seo-demo-ready`), local only; nothing deployed or pushed, no API called.
+
+## Summary for the owner
+
+The site looks the same, but it is now more consistent and easier to use. The main work is invisible: colours now come from one list (changing the brand colour is a one-file edit), buttons share one definition, every link and button has a clear keyboard focus ring, touch targets are large enough, and a few real bugs are fixed (a counter that caused a page error for visitors who prefer less motion, sideways scrolling on very small phones and at 200% text size, and a label that read "More other products products"). The chat shows a WhatsApp link when the assistant is offline, product pages print cleanly, and speed scores did not drop (all 100 on phones for the pages tested).
+
+**Not done on purpose (needs your approval):** anything visitors would notice as a different look. See "Tier 3" below. The biggest real upgrade is still new product photography: `docs/PHOTO_SPEC.md`.
+
+To flip through before and after on a phone or laptop: the git-ignored folder `reports/visual/` (contact sheets showing before | after | difference are in `reports/visual/compare-before-after/sheets/`; raw shots in `reports/visual/before/` and `reports/visual/after/`). It stays on this computer; copy the folder to your phone if you want to look at it there.
+
+## Before and after
+
+| Measure | Before | After |
+|---|---|---|
+| Lighthouse mobile, home | 100 / 100 / 100 / 100, LCP 1.7 s, TBT 0 ms | 99 to 100 / 100 / 100 / 100, LCP 1.8 s, TBT 20 ms, CLS 0 |
+| `/viboothi` | 100 across, LCP 1.0 s | 100 across, LCP 1.0 s, TBT 0 ms |
+| Product (special viboothi) | 100 across, LCP 1.3 s | 100 across, LCP 1.2 s, TBT 10 ms |
+| Product (Panchamirtham) | 100 across, LCP 1.3 s | 100 across, LCP 1.2 s, TBT 60 ms (run-to-run noise; the target was under 50) |
+| `/faq` | 100 across, LCP 1.0 s | 100 across, LCP 1.1 s, TBT 0 ms |
+| Home first-visit transfer | 666 KiB | 667 KiB (limit 700) |
+| CSS (brotli) | about 11 KB | 10.8 KB |
+| JS | unchanged: same chunks (entry 58 KB, chunk 44 KB, root 8 KB, gzip), no new dependency in the product bundle | same |
+| Horizontal overflow cases in the matrix | 6 | 1 (200% text zoom on one product page at 375 px, 39 px) |
+| Tap targets under 44 px, summed over shots | 1,308 over 224 shots (5.8 per shot) | 270 over 136 shots (2.0 per shot): what remains are the narrow hero dots (44 px tall, 24 to 40 px wide, spaced apart) and text links in the FAQ table on mouse devices (enlarged only for touch) |
+| Images without width/height | 192 occurrences (6 images) | 0 |
+| Console errors (Chromium) | 1 (hydration error with reduced motion) | 0. WebKit logs a third-party Google Maps message on `/contact` only |
+| `npm audit`, lint, build, `verify:seo` | pass | pass (29 pages, 15 legacy redirects) |
+
+Lighthouse is a lab run with simulated slow 4G and 4x CPU slowdown; TBT varies by 20 to 60 ms between runs on this laptop.
+
+## What changed and why, by workstream
+
+**A. Tokens.** 14 source files, the chat stylesheet and the plain CSS now use named theme colours (`ink`, `muted`, `paper`, `paper-deep`, `gold-line`, `whatsapp` and others). The sweep is pixel-identical: the top of the product page at 1440 px shows zero difference in the three-way comparison, and whole-page desktop differences are 0.2 to 0.5 percent, from the intentional refinements below. Unused tokens (`gold-*`, `shadow-gold-glow`, `ease-fluid`, `breakpoint-3xl`), 3 unused type classes and the unused `.media-contain` rule were removed. `docs/DESIGN_TOKENS.md` documents the set and what is still not tokenised (shadows, radii, a few one-off tints).
+
+**B. Primitives.** `components/ui.jsx`: `Button` (whatsapp, outline, ghost, primary; sizes; loading and disabled states), `Badge`, `Eyebrow`. The product page and footer use them; the look is unchanged. Wider adoption (cards, chat, 404 buttons) is left: it would be churn with no visible gain.
+
+**C. Typography.** `.t-h2` and `.t-body` became fluid. Tabular numerals for tables. A Tamil, Devanagari and Telugu capable fallback stack was added (no download, no effect on Latin text). `text-wrap: balance` and `pretty` were implemented and then **removed**: on the slow-CPU run they cost up to 410 ms of blocking time and caused a 0.128 layout shift when the web font swapped in. Reading line length was already within 60 to 75 characters on content pages (`max-w-4xl`, `max-w-3xl`).
+
+**D. Layout and responsiveness.** Fixed: overflow at 280 and 320 px (long email address), 200% zoom (logo sized in rem, quantity stepper, FAQ table), product-page header wrap, `dvh` on full-height blocks. Reviewed with no change: hero crops (fixed aspect box, `object-cover`), name-band fit from 280 to 2560 px (it is a pure CSS fit), product grid columns, centred 1280 px max width on very wide screens. Foldable and landscape sizes show no overflow after the fixes. Not examined at all: real iOS Safari behaviour of `dvh` and safe-area insets (Playwright WebKit is not iOS).
+
+**E. States and motion.** One focus ring for every control (components with their own ring win); focus ring forced-colors support; touch targets raised to 44 px (navbar links, "Back to top", hero dots, the "More in this range" link; footer and table links grow only on coarse pointers). Hover effects already used `hover:hover`. No change to motion durations, no new animations (nothing animated beyond transform and opacity). A hydration bug in the "85+" counter for reduced-motion visitors was fixed.
+
+**F. Product experience.** The mobile bar's "Enquire" now opens WhatsApp with a message naming the product being viewed. Pack selector and quantity already had 44 to 52 px targets; the quantity row now wraps at large text sizes. "Price on request" display and related products were already graceful. Lightbox, sticky order bar and image zoom are Tier 3.
+
+**G. Images.** Filter chips got real dimensions. Nothing upscaled. `docs/PHOTO_SPEC.md` lists the exact shots, sizes and naming the owner needs to commission, and the weakest current images.
+
+**H. Chat.** The emoji used as interface icons were replaced by the brand's own symbol; when the assistant is offline the panel shows a message with a WhatsApp link; chat open is tracked when analytics is on. Chat colours use the theme tokens. The chat API was not called.
+
+**I. Microcopy.** Fixed "More other products products", now "More in this range". No other wording changed; no new claims.
+
+**J. Print and edge cases.** Print stylesheet (navigation, buttons, maps hidden; product name, pack table and contact remain), `forced-colors` focus, `dvh`, 200% text zoom and reduced-motion captures. Not done: `prefers-reduced-data`, RTL logical properties (the site has no RTL content).
+
+**K. Guardrails.** After each change the lint, build, `verify:seo` and Lighthouse were rerun; the text-wrap regression was caught and reverted this way.
+
+## Visual changes made on purpose
+
+Chat header and welcome panel show the brand symbol instead of emoji. Footer and navbar spacing grows slightly on touch devices (tap targets). The "More" link on product pages is taller. Fluid type scale between 768 and 1200 px (up to about 1 px per step). Focus rings are now ink-coloured and consistent. Product-page whole-page differences at 1440 px are 2.0 percent and 1.2 percent, all from the taller "More" row and footer spacing shifting content by 28 px.
+
+## Verification and its limits
+
+- Visual matrix (`client/scripts/visual-matrix.mjs`): `before` has 224 shots (Chromium at 20 viewports, Firefox and WebKit at 3, plus menu, chat, 200% zoom, reduced motion, 4x CPU). `after` was run with `--quick` (136 shots: 9 Chromium viewports, Firefox and WebKit at 3). The comparison (`visual-compare.mjs`) covers the overlap. Sizes not in the quick run (for example 280x653, 667x375) were compared only in the "before" run and fixed from its metrics; they were not re-captured.
+- I looked at a sample of the screenshots and one contact sheet; I did not review all 360. Mostly the automated metrics and the pixel diff carried the check.
+- Not verifiable here: physical devices, real iOS Safari and Samsung Internet, screen readers, foldable hinge behaviour, real-world network.
+- Not added: automated checks in CI. The matrix script reports overflow, tap targets, missing image dimensions and console errors on every run, and `verify:seo` still guards overflow at 375 and 1440 px; a stricter gate (zero overflow at all matrix widths) can be added by failing the matrix script on `overflowPx > 0`.
+
+## Remaining open items
+
+- One overflow case remains (200% text zoom, product page at 375 px, 39 px).
+- The sky-blue navbar and menu accents are a leftover from an older palette (Tier 3).
+- Hero indicator dots are 44 px tall but narrow.
+
+## Tier 3, awaiting approval
+
+| Item | Effort |
+|---|---|
+| Image lightbox / zoom (after new photos) | 0.5 day |
+| 5-column grid above 1536 px | 1 hour |
+| Sticky "Order on WhatsApp" bar appearing as the main button scrolls away | 0.5 day |
+| Skeleton shimmer and image fade-in | 0.5 day |
+| Replace sky-blue accents with maroon | 1 hour |
+| Move shadows and radii into tokens | 0.5 day |
+| Art-directed hero banners without baked-in text | needs a designer or photographer |
+| Real device test pass (iOS, Samsung, foldables) | 0.5 day |
+
+## Five most valuable next steps for the owner
+
+1. Commission new product photography following `docs/PHOTO_SPEC.md`.
+2. Approve or reject the Tier 3 list (especially the sticky order bar and the blue-to-maroon accent change).
+3. Test the preview deployment on a real iPhone and a Samsung phone and send screenshots of anything odd.
+4. Answer the open content questions in `CONTENT_TO_VERIFY.md` (delivery, returns, hours), so the placeholder policy pages can be finished.
+5. Provide banners without baked-in text so alt text and translation can carry the message.
