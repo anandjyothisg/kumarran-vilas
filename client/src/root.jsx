@@ -9,7 +9,7 @@ import MobileNav from './components/MobileNav';
 import AIAssistant from './components/AIChat.jsx';
 import ScrollToTop from './components/ScrollToTop';
 import PageCurtain from './components/PageCurtain';
-import SplashGuard from './components/SplashGuard';
+import Splash from './components/Splash';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
@@ -27,7 +27,7 @@ export const links = () => [
 // it flags <html> so a short pure-CSS brand curtain plays (index.css). The
 // curtain removes itself by CSS animation even if JavaScript never loads, so
 // it can not trap anyone. Server-rendered HTML contains no curtain.
-const SPLASH_SCRIPT = `try{if(location.pathname==='/'&&!sessionStorage.getItem('pkv-splash')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)){sessionStorage.setItem('pkv-splash','1');document.documentElement.classList.add('splash')}}catch(e){}`;
+const SPLASH_SCRIPT = `try{var f=/[?&]__splash=1/.test(location.search);if(location.pathname==='/'&&(f||(!sessionStorage.getItem('pkv-splash')&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('pkv-splash','1');document.documentElement.classList.add('splash')}}catch(e){}`;
 
 // If scripts are blocked, entrance animations that start hidden must still show.
 const NOSCRIPT_CSS = '[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}';
@@ -64,7 +64,8 @@ function Shell({ children, location }) {
         Skip to main content
       </a>
       <ScrollToTop />
-      <SplashGuard />
+      <Splash />
+      <div className="site-slide">
       <Navbar />
       {/* Moving to another page plays the curtain: the old page is covered, the
           window jumps to the top unseen, then the new page is revealed. The
@@ -84,6 +85,7 @@ function Shell({ children, location }) {
           <PageCurtain arrival={location.key !== 'default'} />
         </m.div>
       </AnimatePresence>
+      </div>
       <MobileNav />
       <AIAssistant />
     </>

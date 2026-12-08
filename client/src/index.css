@@ -210,21 +210,30 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ------------------------------------------------------------------
-   Brand curtain: at most once per session, home page only, ~600 ms.
-   `html.splash` is set by a tiny inline script before first paint
-   (root.jsx) and never exists in the server-rendered HTML. It fades out
-   by CSS alone, so it cannot block content if scripts fail.
+   Original loading animation (components/Splash.jsx). `html.splash` is set
+   by a tiny inline script before first paint (root.jsx) and never exists in the
+   server-rendered HTML. Until the React overlay mounts, a cover in the same gold
+   as the loading screen avoids a flash of page. It removes itself by CSS after
+   4.5 s even if JavaScript never loads, so it can not trap anyone.
    ------------------------------------------------------------------ */
+html.splash { overflow: hidden; }
 html.splash body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: var(--color-ink) url("/images/logo_foot.webp") center / min(70vw, 260px) auto no-repeat;
-  animation: splash-out 0.2s ease 0.4s forwards;
+  z-index: 90;
+  background: radial-gradient(circle at center, #ece0c4 0%, #ece0c4 50%, #b59e56 100%);
+  animation: splash-out 0.3s ease 4.5s forwards;
 }
 @keyframes splash-out {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+/* The site slides in from the right as the loading screen slides out. */
+html.splash-slide .site-slide { animation: site-in 0.8s ease-in-out backwards; }
+html.splash-slide body { overflow-x: clip; }
+@keyframes site-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
 }
 
 /* The shop's name rises letter by letter. Pure CSS, so it plays on the
