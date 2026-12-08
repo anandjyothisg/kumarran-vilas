@@ -75,7 +75,7 @@ export default function Contact() {
       <iframe
         title={`${SITE.brandName} location`}
         src={SITE.mapsEmbedUrl}
-        className="block h-72 w-full rounded-[4px] border-0 ring-1 ring-[#4a1610]/15"
+        className="block h-72 w-full rounded-[4px] border-0 ring-1 ring-ink/15"
         loading="lazy"
         referrerPolicy="no-referrer-when-downgrade"
       />

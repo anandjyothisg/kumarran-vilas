@@ -1,7 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { SendHorizonal, Loader2, Sparkles, ChevronDown, X, AlertTriangle } from 'lucide-react';
 import { checkHealth, sendChatMessage } from '../lib/api';
-import { IconStatusDot } from './Icons';
+import { IconStatusDot, IconWhatsApp } from './Icons';
+import { whatsappLink } from '../config/site.js';
 import './ChatPanel.css';
 
 const MAX_MESSAGE_LENGTH = 1000; // mirrors the server-side limit
@@ -149,7 +150,10 @@ const ChatPanel = ({ onClose }) => {
         <div className="chat-header text-white relative overflow-hidden px-4 py-4 md:py-4 shrink-0" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
           <div className="relative flex justify-center items-center">
             <div className="text-center">
-              <h2 id="chat-title" className="font-bold text-lg md:text-lg">🛕 Rani AI</h2>
+              <h2 id="chat-title" className="font-bold text-lg md:text-lg inline-flex items-center gap-2">
+                <img src="/images/om_symbol.webp" alt="" width={405} height={512} className="h-6 w-auto" />
+                Rani AI
+              </h2>
               <p className="text-xs opacity-90 font-light">Royal Assistant</p>
               <p className="text-[11px] opacity-85 mt-1 inline-flex items-center gap-1.5">
                 <IconStatusDot className="w-2 h-2" tone={connectionStatus} />
@@ -178,7 +182,7 @@ const ChatPanel = ({ onClose }) => {
           <div className="space-y-3">
             {messages.length === 0 && (
               <div className="text-center py-8">
-                <div className="text-6xl mb-3" aria-hidden="true">👑</div>
+                <img src="/images/om_symbol.webp" alt="" width={405} height={512} className="mx-auto mb-3 h-16 w-auto" />
                 <p className="text-gray-700 font-medium">Welcome to Rani AI</p>
                 <p className="text-xs text-gray-500 mt-1">Ask about our Viboothi, sandal, Dasangam and other pooja products.</p>
               </div>
@@ -213,6 +217,15 @@ const ChatPanel = ({ onClose }) => {
             )}
           </div>
         </div>
+
+        {connectionStatus === 'error' && (
+          <p className="shrink-0 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-yellow-200 bg-paper px-4 py-2.5 text-center text-[13px] text-ink" role="status">
+            The assistant seems to be offline.
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-whatsapp underline underline-offset-4">
+              <IconWhatsApp className="h-4 w-4" /> Message us on WhatsApp
+            </a>
+          </p>
+        )}
 
         {/* Input — never disabled by connection state; the send itself reports problems */}
         <form

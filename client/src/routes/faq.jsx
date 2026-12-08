@@ -82,6 +82,7 @@ export default function Faq() {
         <Link to={productPath(grade('plain-viboothi-unscented'))}>Plain Viboothi without scent</Link>.
       </p>
       <h3>What are the pack sizes and MRP of each product?</h3>
+      <div className="overflow-x-auto">
       <table>
         <caption>Printed MRP in Indian rupees. Products without a printed MRP: price on request.</caption>
         <thead>
@@ -105,6 +106,7 @@ export default function Faq() {
           ))}
         </tbody>
       </table>
+      </div>
 
       <h2>The shop</h2>
       <h3>Where is the shop?</h3>

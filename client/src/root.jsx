@@ -59,7 +59,7 @@ function Shell({ children, location }) {
     <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:rounded-[3px] focus:bg-[#4a1610] focus:px-4 focus:py-3 focus:font-semibold focus:text-[#fbf7ee] focus:outline-none focus:ring-2 focus:ring-[#f3dfa6]"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[120] focus:rounded-[3px] focus:bg-ink focus:px-4 focus:py-3 focus:font-semibold focus:text-paper focus:outline-none focus:ring-2 focus:ring-gold-pale"
       >
         Skip to main content
       </a>

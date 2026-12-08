@@ -8,7 +8,7 @@ import { EASE_OUT, EASE_IN_OUT, VIEWPORT } from './motion-tokens';
   mark beside it. Everything shown is real and verifiable.
 */
 
-const INK = '#4a1610';
+const INK = 'var(--color-ink)';
 
 const Legacy = () => (
   <section id="legacy" className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-amber-50 to-amber-100 relative overflow-hidden">
@@ -114,7 +114,7 @@ const barIn = (delay) => ({
 });
 
 const cardSurface =
-  'group relative h-full overflow-hidden rounded-[4px] ring-1 ring-[#4a1610]/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_1px_0_rgba(74,22,16,0.05),0_28px_50px_-26px_rgba(74,22,16,0.5)]';
+  'group relative h-full overflow-hidden rounded-[4px] ring-1 ring-ink/10 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:shadow-[0_1px_0_rgba(74,22,16,0.05),0_28px_50px_-26px_rgba(74,22,16,0.5)]';
 
 // Digits roll up like an odometer to their value; words simply rise in.
 const Figure = ({ value, size, delay = 0.3 }) => {
@@ -150,13 +150,13 @@ const Figure = ({ value, size, delay = 0.3 }) => {
 };
 
 const Bar = ({ delay }) => (
-  <m.span variants={barIn(delay)} aria-hidden="true" className="block h-[3px] w-12 origin-left bg-[#c9a24b]" />
+  <m.span variants={barIn(delay)} aria-hidden="true" className="block h-[3px] w-12 origin-left bg-gold-line" />
 );
 
 const Proof = ({ proof, tagline, delay }) => (
   <m.div variants={textIn(delay)} className="mt-6">
     <p className="text-[13px] leading-snug font-semibold" style={{ color: INK }}>{proof}</p>
-    <p className="mt-1 text-[13px] text-[#6f5240]">{tagline}</p>
+    <p className="mt-1 text-[13px] text-muted">{tagline}</p>
   </m.div>
 );
 
@@ -171,11 +171,11 @@ const FeatureCard = () => (
       whileInView="show"
       viewport={VIEWPORT}
     >
-      <article className={`${cardSurface} grid sm:grid-cols-2 bg-[#fbf7ee]`}>
+      <article className={`${cardSurface} grid sm:grid-cols-2 bg-paper`}>
         {/* The founder's photograph, kept modest: an oval cameo on a cream plate */}
-        <m.div variants={unveil} className="relative flex flex-col items-center justify-center bg-[#f1e5ca] px-6 py-8 sm:py-10">
+        <m.div variants={unveil} className="relative flex flex-col items-center justify-center bg-paper-deep px-6 py-8 sm:py-10">
           <div className="relative w-[50%] max-w-[200px] sm:w-[62%] sm:max-w-[260px] aspect-[4/5]">
-            <div aria-hidden="true" className="absolute -inset-[7px] rounded-[50%] border border-[#c9a24b]" />
+            <div aria-hidden="true" className="absolute -inset-[7px] rounded-[50%] border border-gold-line" />
             <m.img
               src="/images/founder.webp"
               alt="Thiru. K. Sivagnana Nadar, founder of Palani Kumarran Vilas, in a studio portrait"
@@ -189,14 +189,14 @@ const FeatureCard = () => (
           </div>
           <m.p variants={textIn(0.6)} className="mt-6 text-center text-[12.5px] font-semibold leading-snug" style={{ color: INK }}>
             Thiru. K. Sivagnana Nadar
-            <span className="block font-normal text-[#6f5240]">Founder, 1940</span>
+            <span className="block font-normal text-muted">Founder, 1940</span>
           </m.p>
         </m.div>
 
         {/* The chapter */}
         <div className="flex flex-col sm:justify-center p-6 sm:p-8 lg:p-12">
           <Figure value="1940" size="text-[clamp(3.75rem,13vw,6.25rem)] sm:text-[clamp(4rem,7vw,6.25rem)]" delay={0.35} />
-          <m.p variants={textIn(0.45)} className="mt-2 text-[13px] font-semibold text-[#6f5240]">The year it all began</m.p>
+          <m.p variants={textIn(0.45)} className="mt-2 text-[13px] font-semibold text-muted">The year it all began</m.p>
           <div className="mt-6"><Bar delay={0.6} /></div>
           <m.h3 variants={textIn(0.55)} className="mt-5 text-[1.5rem] sm:text-[1.75rem] font-bold leading-tight" style={{ color: INK }}>
             Founded in 1940
@@ -219,11 +219,11 @@ const SideCard = ({ className = '', tone, figure, figureNote, title, description
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 pt-1">
           <Figure value={figure} size="text-[clamp(2.75rem,11vw,3.75rem)] lg:text-[3.5rem]" />
-          <m.p variants={textIn(0.4)} className="mt-2 text-[13px] font-semibold text-[#6f5240]">{figureNote}</m.p>
+          <m.p variants={textIn(0.4)} className="mt-2 text-[13px] font-semibold text-muted">{figureNote}</m.p>
         </div>
         <m.div
           variants={unveil}
-          className="relative shrink-0 w-28 sm:w-32 lg:w-36 aspect-square rounded-[3px] overflow-hidden ring-1 ring-[#4a1610]/10"
+          className="relative shrink-0 w-28 sm:w-32 lg:w-36 aspect-square rounded-[3px] overflow-hidden ring-1 ring-ink/10"
         >
           {plate}
         </m.div>
@@ -239,7 +239,7 @@ const SideCard = ({ className = '', tone, figure, figureNote, title, description
 
 /* ---------- Plate: the real pack, still printed with his portrait ---------- */
 const HeritagePack = () => (
-  <div className="absolute inset-0 grid place-items-center bg-[#f1e5ca]">
+  <div className="absolute inset-0 grid place-items-center bg-paper-deep">
     <img
       src="/images/specialvibuthi/01.webp"
       alt="The Special Quality Javvathu Scented Viboothi pack, printed with the founder's portrait"
@@ -261,7 +261,7 @@ const TrademarkSeal = () => {
   const ringText = 'PALANI KUMARRAN VILAS · REGD. TRADE MARK No. 254739 · ';
 
   return (
-    <div ref={ref} className="absolute inset-0 grid place-items-center bg-[#f1e5ca]">
+    <div ref={ref} className="absolute inset-0 grid place-items-center bg-paper-deep">
       <svg viewBox="0 0 200 200" className="h-[86%] w-auto" role="img" aria-label="Seal: Palani Kumarran Vilas, registered trade mark number 254739, since 1940">
         <defs>
           <path id="seal-ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />

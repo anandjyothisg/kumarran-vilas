@@ -25,8 +25,8 @@
   /* One family for everything. The old "Clarkson" display font was never loaded
      (no font file, unknown licence), so headings were silently rendering in
      Helvetica/Arial. */
-  --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
   --font-sans: var(--font-body);
 
   /* Heritage maroon — anchored on the established brand color #791603.
@@ -108,6 +108,23 @@
   --color-accent-600: #E0A916;
   --color-accent-metal: #C9A24B;
 
+  /* ---- Brand roles actually used by the pages (single source of truth) ----
+     Change a value here and every page follows. Documented in docs/DESIGN_TOKENS.md. */
+  --color-ink: #4a1610;            /* headings, primary text, dark surfaces */
+  --color-ink-hover: #8f1d16;      /* link hover on ink text */
+  --color-muted: #6f5240;          /* secondary text (AA on every paper tone) */
+  --color-gold-line: #c9a24b;      /* hairlines, underlines, accents */
+  --color-gold-pale: #f3dfa6;      /* text/figures on ink surfaces */
+  --color-gold-deep: #a3741f;      /* small icons on paper */
+  --color-paper: #fbf7ee;          /* cards, plates */
+  --color-paper-deep: #f1e5ca;     /* section grounds, footer-like surfaces */
+  --color-paper-sand: #f3ead6;     /* image placeholder ground */
+  --color-paper-pale: #fffcf5;     /* product listing ground */
+  --color-chat: #742d20;           /* chat launcher / header */
+  --color-chat-hover: #823729;
+  --color-whatsapp: #167a40;       /* 5.4:1 with white text */
+  --color-whatsapp-dark: #126633;
+
   /* Sharper corners site-wide — every rounded-md/lg/xl/2xl/3xl class
      automatically shrinks, no className changes needed. */
   --radius-md: 0.25rem;
@@ -162,19 +179,15 @@ body {
   text-transform: uppercase;
 }
 .t-h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.45rem + 0.9vw, 2.125rem); /* 28px at 320 to 34px at 1200+ */
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 .t-body {
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
   line-height: 1.65;
   font-weight: 400;
-}
-@media (min-width: 768px) {
-  .t-h2 { font-size: 2.125rem; }
-  .t-body { font-size: 1rem; }
 }
 
 /* Primary action button — flat, solid and calm. No gradient or glow: the
@@ -207,7 +220,7 @@ html.splash body::before {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: #4a1610 url("/images/logo_foot.webp") center / min(70vw, 260px) auto no-repeat;
+  background: var(--color-ink) url("/images/logo_foot.webp") center / min(70vw, 260px) auto no-repeat;
   animation: splash-out 0.2s ease 0.4s forwards;
 }
 @keyframes splash-out {
@@ -236,29 +249,65 @@ html.splash body::before {
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #4a1610;
+  color: var(--color-ink);
 }
 .prose-page h3 {
   margin-top: 1.75rem;
   font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 700;
-  color: #4a1610;
+  color: var(--color-ink);
 }
 .prose-page h3 + p { margin-top: 0.5rem; }
 .prose-page a:not(.btn-plain) {
+  overflow-wrap: anywhere;
   font-weight: 600;
-  color: #4a1610;
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: #c9a24b;
+  text-decoration-color: var(--color-gold-line);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.prose-page a:not(.btn-plain):hover { color: #8f1d16; }
+.prose-page a:not(.btn-plain):hover { color: var(--color-ink-hover); }
+/* Comfortable touch size for links inside tables. */
+@media (pointer: coarse) {
+  .prose-page td a, .prose-page th a { display: inline-block; padding-block: 0.55rem; }
+}
 .prose-page ul { list-style: disc; padding-left: 1.25rem; }
 .prose-page ul > li + li { margin-top: 0.4rem; }
 .prose-page table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
-.prose-page caption { text-align: left; padding-bottom: 0.5rem; color: #6f5240; font-size: 0.875rem; }
+.prose-page caption { text-align: left; padding-bottom: 0.5rem; color: var(--color-muted); font-size: 0.875rem; }
 .prose-page th, .prose-page td { padding: 0.55rem 0.75rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px dashed rgb(74 22 16 / 0.2); }
-.prose-page thead th { color: #6f5240; font-weight: 600; border-bottom-style: solid; }
+.prose-page thead th { color: var(--color-muted); font-weight: 600; border-bottom-style: solid; }
 .prose-page td.num, .prose-page th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+
+/* ------------------------------------------------------------------
+   Polish layer: consistent focus, text wrapping, print.
+   ------------------------------------------------------------------ */
+/* One focus ring for anything that does not draw its own (zero specificity,
+   so any component's own focus style still wins). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+/* Balanced headings and no one-word last lines in paragraphs. */
+h1, h2, h3 { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+/* Prices and quantities line up in columns. */
+table, output { font-variant-numeric: tabular-nums; }
+
+@media print {
+  header, footer, nav[aria-label="Quick navigation"], iframe, button, .no-print, a[href="#main"] { display: none !important; }
+  html, body { background: #fff !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  main { padding: 0 !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  /* Show where a link goes only for external contact links. */
+  a[href^="tel:"]::after, a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+  img { max-width: 100% !important; break-inside: avoid; }
+  table, tr { break-inside: avoid; }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: Highlight; }
+}

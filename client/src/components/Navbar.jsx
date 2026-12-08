@@ -19,7 +19,7 @@ const Logo = () => (
       alt={`${SITE.brandName} logo`}
       width={400}
       height={143}
-      className="h-12 w-auto"
+      className="h-[48px] w-auto"
     />
   </Link>
 );
@@ -155,7 +155,7 @@ const NavItem = ({ to, end, children }) => (
   <RouterNavLink
     to={to}
     end={end}
-    className="group px-4 py-2 rounded-md text-sm font-medium text-red-900 transition-colors duration-300 ease-in-out relative hover:bg-amber-100/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+    className="group inline-flex min-h-11 items-center px-4 py-2 rounded-md text-sm font-medium text-red-900 transition-colors duration-300 ease-in-out relative hover:bg-amber-100/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
   >
     {({ isActive }) => (
       <>

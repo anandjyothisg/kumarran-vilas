@@ -28,3 +28,6 @@ client/public/images/Untitled.zip
 
 # Price-list catalogues must never be committed or deployed
 *.pdf
+
+# visual regression output (large)
+reports/visual/

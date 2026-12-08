@@ -6,6 +6,7 @@ import { EASE_OUT, VIEWPORT } from './motion-tokens';
 import ProductCard from './ProductCard';
 import { categories as categoryPages } from '../data/categories.js';
 import { track } from '../lib/analytics.js';
+import { imgSize } from '../lib/img.js';
 
 // Each filter carries a small picture of what it holds.
 const categories = [
@@ -29,7 +30,7 @@ const ProductGallery = () => {
   const products = useMemo(() => filterProducts(activeCategory), [activeCategory]);
 
   return (
-    <section id="products" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#fffcf5]">
+    <section id="products" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-paper-pale">
       <div className="max-w-6xl mx-auto">
         <m.div
           className="text-center mb-8 sm:mb-12"
@@ -45,11 +46,11 @@ const ProductGallery = () => {
             {categoryPages.map((c, i) => (
               <span key={c.key}>
                 {i > 0 && ' · '}
-                <Link to={c.path} className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4">{c.shortName}</Link>
+                <Link to={c.path} className="font-semibold text-ink underline decoration-gold-line decoration-2 underline-offset-4">{c.shortName}</Link>
               </span>
             ))}
             {' · '}
-            <Link to="/products" className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4">All products</Link>
+            <Link to="/products" className="font-semibold text-ink underline decoration-gold-line decoration-2 underline-offset-4">All products</Link>
           </p>
         </m.div>
 
@@ -68,21 +69,22 @@ const ProductGallery = () => {
                   }}
                   aria-pressed={active}
                   className={`relative shrink-0 flex items-center gap-2 pl-1.5 pr-3 py-2.5 text-sm font-semibold transition-colors duration-200 ${
-                    active ? 'text-[#4a1610]' : 'text-[#6f5240] hover:text-[#4a1610]'
+                    active ? 'text-ink' : 'text-muted hover:text-ink'
                   }`}
                 >
                   <img
                     src={category.thumb}
                     alt=""
+                    {...imgSize(category.thumb)}
                     loading="lazy"
                     decoding="async"
-                    className={`w-7 h-7 rounded-[3px] object-cover bg-[#f1e5ca] transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-70'}`}
+                    className={`w-7 h-7 rounded-[3px] object-cover bg-paper-deep transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-70'}`}
                   />
                   {category.name}
                   {active && (
                     <m.span
                       layoutId="filter-underline"
-                      className="absolute left-1.5 right-3 -bottom-px h-[2px] bg-[#4a1610]"
+                      className="absolute left-1.5 right-3 -bottom-px h-[2px] bg-ink"
                       transition={{ type: 'spring', stiffness: 420, damping: 36 }}
                     />
                   )}
@@ -90,7 +92,7 @@ const ProductGallery = () => {
               );
             })}
           </div>
-          <p className="hidden sm:block shrink-0 pb-3 text-sm text-[#6f5240] tabular-nums" aria-live="polite">
+          <p className="hidden sm:block shrink-0 pb-3 text-sm text-muted tabular-nums" aria-live="polite">
             {products.length} {products.length === 1 ? 'product' : 'products'}
           </p>
         </div>

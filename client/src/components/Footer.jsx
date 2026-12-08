@@ -5,6 +5,7 @@ import {
   IconFacebook, IconInstagram, IconYouTube,
 } from './Icons';
 import FitText from './FitText';
+import { Button } from './ui';
 import { EASE_OUT, VIEWPORT } from './motion-tokens';
 import { SITE, addressLines, whatsappLink } from '../config/site.js';
 import { categories } from '../data/categories.js';
@@ -37,40 +38,30 @@ const rise = {
 const group = { hidden: {}, show: { transition: { staggerChildren: 0.08 } } };
 
 const linkClass =
-  'inline-block py-1.5 text-[0.9375rem] text-[#4a1610]/85 underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:text-[#4a1610] hover:decoration-[#c9a24b]';
+  'inline-block py-1.5 [@media(pointer:coarse)]:py-3 text-[0.9375rem] text-ink/85 underline decoration-transparent decoration-[1.5px] underline-offset-[5px] transition-colors duration-200 hover:text-ink hover:decoration-gold-line';
 
 /*
   The close of every page: one clear way to order, the ways to reach the shop,
   the links, the shop on the map, and the name at full width.
 */
 const Footer = () => (
-  <footer id="contact" className="relative bg-[#f0e3c6] text-[#4a1610] overflow-hidden">
+  <footer id="contact" className="relative bg-[#f0e3c6] text-ink overflow-hidden">
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-16 lg:pt-24">
       {/* ---------- Order ---------- */}
       <m.div className="grid lg:grid-cols-12 gap-8 lg:items-end" initial="hidden" whileInView="show" viewport={VIEWPORT} variants={group}>
-        <m.p variants={rise} className="lg:col-span-7 font-[family-name:var(--font-display)] font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,6vw,3.75rem)] text-[#4a1610]">
+        <m.p variants={rise} className="lg:col-span-7 font-[family-name:var(--font-display)] font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,6vw,3.75rem)] text-ink">
           Order by WhatsApp or phone.
           <span className="block text-[#9a6b1c]">We deliver across India.</span>
         </m.p>
         <m.div variants={rise} className="lg:col-span-5 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-3">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => track('order_whatsapp', { place: 'footer' })}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-[3px] whitespace-nowrap bg-[#167a40] text-white font-bold transition-colors hover:bg-[#126633] active:scale-[0.98]"
-          >
+          <Button variant="whatsapp" size="lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer" onClick={() => track('order_whatsapp', { place: 'footer' })}>
             <IconWhatsApp className="w-5 h-5" />
             Enquire on WhatsApp
-          </a>
-          <a
-            href={`tel:${SITE.primaryPhone.tel}`}
-            onClick={() => track('call', { place: 'footer' })}
-            className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-[3px] whitespace-nowrap ring-1 ring-[#4a1610]/30 text-[#4a1610] font-semibold transition-colors hover:bg-[#4a1610]/5 hover:ring-[#4a1610]/60 active:scale-[0.98]"
-          >
+          </Button>
+          <Button variant="ghost" size="lg" href={`tel:${SITE.primaryPhone.tel}`} onClick={() => track('call', { place: 'footer' })}>
             <IconPhone className="w-5 h-5" />
             Call {SITE.primaryPhone.label}
-          </a>
+          </Button>
         </m.div>
       </m.div>
 
@@ -99,7 +90,7 @@ const Footer = () => (
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="w-11 h-11 grid place-items-center rounded-[3px] ring-1 ring-[#4a1610]/20 text-[#4a1610] transition-colors hover:bg-[#4a1610] hover:text-[#fbf7ee] hover:ring-[#4a1610]"
+                className="w-11 h-11 grid place-items-center rounded-[3px] ring-1 ring-ink/20 text-ink transition-colors hover:bg-ink hover:text-paper hover:ring-ink"
               >
                 <Icon className="w-[18px] h-[18px]" />
               </a>
@@ -115,14 +106,14 @@ const Footer = () => (
             {SITE.phones.map((p) => (
               <li key={p.tel}>
                 <a href={`tel:${p.tel}`} onClick={() => track('call', { place: 'footer_list' })} className={`${linkClass} inline-flex items-center gap-2.5 tabular-nums`}>
-                  <IconPhone className="w-4 h-4 text-[#a3741f] shrink-0" />
+                  <IconPhone className="w-4 h-4 text-gold-deep shrink-0" />
                   {p.label}
                 </a>
               </li>
             ))}
             <li>
               <a href={`mailto:${SITE.email}`} className={`${linkClass} inline-flex items-center gap-2.5 [overflow-wrap:anywhere]`}>
-                <IconMail className="w-4 h-4 text-[#a3741f] shrink-0" />
+                <IconMail className="w-4 h-4 text-gold-deep shrink-0" />
                 {SITE.email}
               </a>
             </li>
@@ -176,8 +167,8 @@ const Footer = () => (
       >
         <m.div variants={rise} className="lg:col-span-4 flex flex-col">
           <FooterHeading>Visit Us</FooterHeading>
-          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2.5 text-[1.0625rem] leading-relaxed text-[#4a1610]">
-            <IconPin className="w-5 h-5 mt-1 text-[#a3741f] shrink-0" />
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2.5 text-[1.0625rem] leading-relaxed text-ink">
+            <IconPin className="w-5 h-5 mt-1 text-gold-deep shrink-0" />
             <address className="not-italic">
               {addressLines().map((line, i) => (
                 <span key={line}>
@@ -192,13 +183,13 @@ const Footer = () => (
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => track('directions', { place: 'footer' })}
-            className="mt-5 lg:mt-auto self-start inline-flex items-center gap-2 min-h-11 px-4 rounded-[3px] ring-1 ring-[#4a1610]/25 text-sm font-semibold text-[#4a1610] transition-colors hover:bg-[#4a1610]/5"
+            className="mt-5 lg:mt-auto self-start inline-flex items-center gap-2 min-h-11 px-4 rounded-[3px] ring-1 ring-ink/25 text-sm font-semibold text-ink transition-colors hover:bg-ink/5"
           >
             Get directions
             <IconArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </a>
         </m.div>
-        <m.div variants={rise} className="lg:col-span-8 overflow-hidden rounded-[4px] ring-1 ring-[#4a1610]/15 bg-[#e8d8b6]">
+        <m.div variants={rise} className="lg:col-span-8 overflow-hidden rounded-[4px] ring-1 ring-ink/15 bg-[#e8d8b6]">
           <iframe
             title={`${SITE.brandName} location`}
             src={SITE.mapsEmbedUrl}
@@ -254,7 +245,7 @@ const Footer = () => (
             href="https://anand-jyothis-portfolio.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] underline-offset-4 hover:text-[#8f1d16]"
+            className="font-semibold text-ink underline decoration-gold-line underline-offset-4 hover:text-ink-hover"
           >
             Anand Jyothis
           </a>
@@ -262,7 +253,7 @@ const Footer = () => (
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="font-semibold text-[#4a1610] hover:text-[#8f1d16] transition-colors"
+          className="min-h-11 px-2 font-semibold text-ink hover:text-ink-hover transition-colors"
         >
           Back to top ↑
         </button>
@@ -272,7 +263,7 @@ const Footer = () => (
 );
 
 const FooterHeading = ({ children }) => (
-  <h2 className="mb-3 text-[0.9375rem] font-bold text-[#4a1610] font-[family-name:var(--font-body)] tracking-normal">
+  <h2 className="mb-3 text-[0.9375rem] font-bold text-ink font-[family-name:var(--font-body)] tracking-normal">
     {children}
   </h2>
 );

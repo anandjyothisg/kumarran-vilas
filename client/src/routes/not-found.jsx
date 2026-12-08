@@ -9,7 +9,7 @@ export function meta() {
 // host, see vercel.json) and for client-side navigation to an unknown path.
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center bg-amber-50 px-4 py-24">
+    <div className="flex min-h-[60dvh] items-center justify-center bg-amber-50 px-4 py-24">
       <div className="max-w-md text-center">
         <p className="t-eyebrow mb-3 text-maroon-600">404</p>
         <h1 className="t-h2 mb-3 text-maroon-900">This page could not be found</h1>

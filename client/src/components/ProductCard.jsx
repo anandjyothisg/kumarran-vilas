@@ -19,13 +19,13 @@ const ProductCard = ({ product, priority = false }) => {
       <m.article whileTap={{ scale: 0.98 }} className="h-full flex flex-col">
         {/* The plate */}
         <div
-          className="relative aspect-[4/5] rounded-[4px] overflow-hidden ring-1 ring-[#4a1610]/[0.06] transition-[box-shadow] duration-300 group-focus-visible:ring-2 group-focus-visible:ring-[#4a1610]"
+          className="relative aspect-[4/5] rounded-[4px] overflow-hidden ring-1 ring-ink/[0.06] transition-[box-shadow] duration-300 group-focus-visible:ring-2 group-focus-visible:ring-ink"
           style={{ background: product.tint ?? '#f3ead6' }}
         >
           {/* Soft floor shadow that shrinks as the product lifts */}
           <span
             aria-hidden="true"
-            className="absolute left-1/2 bottom-[13%] h-[5%] w-[58%] -translate-x-1/2 rounded-[50%] bg-[#4a1610]/18 blur-md transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover:scale-x-75 [@media(hover:hover)]:group-hover:opacity-60"
+            className="absolute left-1/2 bottom-[13%] h-[5%] w-[58%] -translate-x-1/2 rounded-[50%] bg-ink/18 blur-md transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover:scale-x-75 [@media(hover:hover)]:group-hover:opacity-60"
           />
           <img
             src={image}
@@ -38,7 +38,7 @@ const ProductCard = ({ product, priority = false }) => {
             }`}
           />
           {product.featured && (
-            <span className="absolute top-2.5 left-2.5 rounded-[2px] bg-[#fbf7ee]/85 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[#4a1610]">
+            <span className="absolute top-2.5 left-2.5 rounded-[2px] bg-paper/85 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.12em] text-ink">
               Premium
             </span>
           )}
@@ -46,20 +46,20 @@ const ProductCard = ({ product, priority = false }) => {
 
         {/* Name and price */}
         <div className="pt-3 flex-1 flex flex-col">
-          <p className="text-[11px] sm:text-xs font-medium text-[#6f5240]">{product.subcategory}</p>
-          <h3 className="mt-0.5 text-[0.875rem] sm:text-[0.9375rem] font-semibold leading-snug text-[#4a1610] line-clamp-2">
+          <p className="text-[11px] sm:text-xs font-medium text-muted">{product.subcategory}</p>
+          <h3 className="mt-0.5 text-[0.875rem] sm:text-[0.9375rem] font-semibold leading-snug text-ink line-clamp-2">
             {name}
           </h3>
           <p className="mt-auto pt-2 flex items-baseline justify-between gap-2">
             {lowest !== null ? (
-              <span className="flex items-baseline gap-1 text-[#4a1610]">
-                {product.mrp.length > 1 && <span className="text-[11px] text-[#6f5240]">from</span>}
+              <span className="flex items-baseline gap-1 text-ink">
+                {product.mrp.length > 1 && <span className="text-[11px] text-muted">from</span>}
                 <span className="text-base sm:text-lg font-bold tabular-nums tracking-[-0.01em]">{formatInr(lowest)}</span>
               </span>
             ) : (
-              <span className="text-[13px] font-medium text-[#6f5240]">Price on request</span>
+              <span className="text-[13px] font-medium text-muted">Price on request</span>
             )}
-            <span aria-hidden="true" className="text-[#4a1610] transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" className="text-ink transition-transform duration-300 group-hover:translate-x-1">→</span>
           </p>
         </div>
       </m.article>
