@@ -96,7 +96,7 @@ const ProductDetailPage = ({ product }) => {
           ]}
         />
 
-        <div className="grid lg:grid-cols-12 gap-7 lg:gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-7 lg:gap-12">
           {/* ---------------- Gallery ---------------- */}
           <div className="lg:col-span-7 lg:sticky lg:top-24 lg:self-start">
             <div className="relative bg-[#fbf7ee] p-2 rounded-[4px] ring-1 ring-[#4a1610]/10 shadow-[0_1px_0_rgba(74,22,16,0.05),0_14px_34px_-22px_rgba(74,22,16,0.4)]">
@@ -315,7 +315,7 @@ const ProductDetailPage = ({ product }) => {
         </div>
 
         {/* ---------------- About and specifications ---------------- */}
-        <div className="mt-14 lg:mt-20 grid lg:grid-cols-12 gap-4 lg:gap-6">
+        <div className="mt-14 lg:mt-20 grid grid-cols-[minmax(0,1fr)] lg:grid-cols-12 gap-4 lg:gap-6">
           <m.section
             aria-labelledby="about-title"
             className="lg:col-span-7 rounded-[4px] bg-[#fbf7ee] ring-1 ring-[#4a1610]/10 p-5 sm:p-8"

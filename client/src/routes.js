@@ -13,6 +13,5 @@ export default [
   route('returns', 'routes/returns.jsx'),
   route('privacy', 'routes/privacy.jsx'),
   route('terms', 'routes/terms.jsx'),
-  route('404', 'routes/not-found.jsx', { id: 'not-found-page' }),
-  route('*', 'routes/not-found.jsx', { id: 'not-found-any' }),
+  route('*', 'routes/not-found.jsx'),
 ];
