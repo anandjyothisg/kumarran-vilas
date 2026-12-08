@@ -1,9 +1,7 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router';
 import { IconHome, IconGrid, IconWhatsApp, IconPhone, IconPin } from './Icons';
-
-const WHATSAPP_NUMBER = '919443060703';
-const PHONE_NUMBER = '+919443060703';
-const MAPS_URL = 'https://maps.app.goo.gl/KmhuoCn2KzfwA7DG7';
+import { SITE, whatsappLink } from '../config/site.js';
+import { track } from '../lib/analytics.js';
 
 /**
  * Fixed bottom navigation for small screens only. Every item is a real
@@ -12,6 +10,7 @@ const MAPS_URL = 'https://maps.app.goo.gl/KmhuoCn2KzfwA7DG7';
 const MobileNav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
+  const onProducts = pathname === '/products';
 
   const itemClass =
     'flex flex-1 flex-col items-center justify-center gap-1 min-h-14 py-2 text-xs font-medium transition-[color,transform] duration-150 active:scale-90';
@@ -23,36 +22,38 @@ const MobileNav = () => {
       aria-label="Quick navigation"
     >
       <div className="flex items-stretch">
-        <Link to="/" className={`${itemClass} ${onHome ? 'text-sky-700' : 'text-stone-500'}`}>
+        <Link to="/" className={`${itemClass} ${onHome ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onHome ? 'page' : undefined}>
           <IconHome className="w-[22px] h-[22px]" />
           <span>Home</span>
         </Link>
 
-        <Link to="/#products" className={`${itemClass} text-stone-500`}>
+        <Link to="/products" className={`${itemClass} ${onProducts ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onProducts ? 'page' : undefined}>
           <IconGrid className="w-[22px] h-[22px]" />
           <span>Products</span>
         </Link>
 
         <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}`}
+          href={whatsappLink()}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${itemClass} text-stone-500`}
+          onClick={() => track('order_whatsapp', { place: 'mobile_nav' })}
+          className={`${itemClass} text-stone-600`}
         >
           <IconWhatsApp className="w-[22px] h-[22px]" />
           <span>Enquire</span>
         </a>
 
-        <a href={`tel:${PHONE_NUMBER}`} className={`${itemClass} text-stone-500`}>
+        <a href={`tel:${SITE.primaryPhone.tel}`} onClick={() => track('call', { place: 'mobile_nav' })} className={`${itemClass} text-stone-600`}>
           <IconPhone className="w-[22px] h-[22px]" />
           <span>Call</span>
         </a>
 
         <a
-          href={MAPS_URL}
+          href={SITE.mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${itemClass} text-stone-500`}
+          onClick={() => track('directions', { place: 'mobile_nav' })}
+          className={`${itemClass} text-stone-600`}
         >
           <IconPin className="w-[22px] h-[22px]" />
           <span>Visit</span>

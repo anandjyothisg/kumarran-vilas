@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router';
 
 // The site manages scroll itself, so the browser must not restore an old
 // scroll position on refresh.
@@ -16,16 +16,12 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
  * A fresh page load always opens at the top, even if the address still ends
  * in #products from an earlier visit; the stale hash is dropped from the URL.
  */
-const ScrollToTop = ({ ready = true }) => {
+const ScrollToTop = () => {
   const { pathname, hash, key } = useLocation();
   const firstLoad = useRef(true);
   const prevPath = useRef(pathname);
 
   useEffect(() => {
-    // While the loading screen is up the page sits in a fixed box; scrolling
-    // then would move that box instead of the window.
-    if (!ready) return undefined;
-
     const pathChanged = prevPath.current !== pathname;
     prevPath.current = pathname;
 
@@ -60,7 +56,7 @@ const ScrollToTop = ({ ready = true }) => {
       clearTimeout(timer);
       cancelAnimationFrame(frame);
     };
-  }, [pathname, hash, key, ready]);
+  }, [pathname, hash, key]);
 
   return null;
 };

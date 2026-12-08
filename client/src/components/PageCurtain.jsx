@@ -7,9 +7,9 @@ const DURATION = 0.6;
  * The curtain between pages. When a page leaves, a maroon panel rises from the
  * bottom to cover it, with the logo in the middle; when the next page arrives,
  * the same panel lifts away upwards. Rendered inside each page's presence
- * wrapper (App.jsx), so AnimatePresence waits for the cover before swapping.
+ * wrapper (root.jsx), so AnimatePresence waits for the cover before swapping.
  */
-const PageCurtain = () => (
+const PageCurtain = ({ arrival = true }) => (
   <>
     {/* Covers the page as it leaves */}
     <m.div
@@ -32,7 +32,9 @@ const PageCurtain = () => (
       />
     </m.div>
 
-    {/* Lifts off the page as it arrives */}
+    {/* Lifts off the page as it arrives (not rendered on the first load, so the
+        server-rendered page is never covered) */}
+    {arrival && (
     <m.div
       aria-hidden="true"
       className="fixed inset-0 z-[95] grid place-items-center bg-[#4a1610] pointer-events-none"
@@ -50,6 +52,7 @@ const PageCurtain = () => (
         animate={{ opacity: 0, y: -12, transition: { duration: 0.3 } }}
       />
     </m.div>
+    )}
   </>
 );
 

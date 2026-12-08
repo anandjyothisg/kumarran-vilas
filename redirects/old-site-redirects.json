@@ -1,0 +1,18 @@
+{
+  "_readme": "Redirects from the OLD PHP site (live on palanikumaranvilas.com today, see FIRST_MEASUREMENTS.md section 1.1) to the new routes. Every target is a final page (single hop). client/scripts/generate-vercel-config.mjs turns this file into the 301 rules in client/vercel.json; run `npm run vercel-config` after editing. Rows with needsOwnerConfirmation must be confirmed by the owner before launch.",
+  "statusCode": 301,
+  "redirects": [
+    { "from": "/index.php", "to": "/", "confidence": "high" },
+    { "from": "/about.php", "to": "/about", "confidence": "high" },
+    { "from": "/contact.php", "to": "/contact", "confidence": "high" },
+    { "from": "/gallery.php", "to": "/products", "confidence": "medium", "note": "No gallery page exists; the product listing is the closest match." },
+    { "from": "/viboothi.php", "to": "/viboothi", "confidence": "medium", "note": "Old page was about viboothi; new category page covers all grades." },
+    { "from": "/dasangam.php", "to": "/products/dasangam-dhoop-powder", "confidence": "high" },
+    { "from": "/javvathupowder.php", "to": "/products/javvathu-powder", "confidence": "high" },
+    { "from": "/panchamirtham.php", "to": "/products/special-panchamirtham", "confidence": "high" },
+    { "from": "/poojapowder.php", "to": "/products/special-sandal-scented-powder", "confidence": "medium", "note": "Sandal scented pooja powder. Special or Regular quality is not known; Special chosen." },
+    { "from": "/poojatablet.php", "to": "/products/sandal-scented-tablets", "confidence": "medium" },
+    { "from": "/poojaballs.php", "to": "/products/sandal-scented-balls-idly-villai", "confidence": "uncertain", "needsOwnerConfirmation": true, "note": "The new catalogue has one product for balls / Idly Villai / Thattu Villai; the old site had two pages." },
+    { "from": "/thattuvillai.php", "to": "/products/sandal-scented-balls-idly-villai", "confidence": "uncertain", "needsOwnerConfirmation": true, "note": "Same target as poojaballs.php." }
+  ]
+}

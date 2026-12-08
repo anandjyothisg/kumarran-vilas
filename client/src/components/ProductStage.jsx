@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router';
 import { m, AnimatePresence, useReducedMotion } from 'motion/react';
-import { products, titleCase } from '../data/products';
+import { products, productName, productPath } from '../data/products';
 import { EASE_OUT } from './motion-tokens';
 
 const AUTOPLAY_MS = 3600;
@@ -25,10 +25,10 @@ const BEAMS = [
  */
 const ProductStage = () => {
   const reduce = useReducedMotion();
-  const navigate = useNavigate();
   const [index, setIndex] = useState(0);
   const [inView, setInView] = useState(false);
   const [lightsOn, setLightsOn] = useState(false);
+  const [paused, setPaused] = useState(false);
   const stageRef = useRef(null);
 
   const product = STAGED[index];
@@ -49,13 +49,13 @@ const ProductStage = () => {
   }, []);
 
   useEffect(() => {
-    if (!inView || reduce) return undefined;
+    if (!inView || reduce || paused) return undefined;
     const t = setInterval(() => {
       if (document.hidden) return;
       setIndex((i) => (i + 1) % STAGED.length);
     }, AUTOPLAY_MS);
     return () => clearInterval(t);
-  }, [inView, reduce]);
+  }, [inView, reduce, paused]);
 
   return (
     <section aria-labelledby="stage-title" className="relative bg-[#140604] overflow-hidden">
@@ -122,18 +122,22 @@ const ProductStage = () => {
           <div className="absolute top-1/2 left-[50.5%] w-[17.8%] -translate-x-1/2 -translate-y-[34%]">
             <div className="relative w-full aspect-square flex items-end justify-center pb-[9%]">
               <AnimatePresence mode="wait" initial={false}>
-                <m.img
-                  key={product.id}
-                  onClick={() => navigate(`/product/${product.id}`)}
-                  src={product.stage}
-                  alt={titleCase(product.name)}
-                  decoding="async"
-                  className="w-[81%] aspect-square object-contain object-bottom drop-shadow-[0_14px_16px_rgba(0,0,0,0.5)] cursor-pointer"
-                  initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={reduce ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.95 }}
-                  transition={{ duration: 0.55, ease: EASE_OUT }}
-                />
+                {/* A real link, so the product on stage works by mouse, touch and keyboard */}
+                <Link key={product.id} to={productPath(product)} className="block w-[81%] aspect-square rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7c22e]">
+                  <m.img
+                    src={product.stage}
+                    alt={productName(product)}
+                    width={350}
+                    height={350}
+                    decoding="async"
+                    loading="lazy"
+                    className="h-full w-full object-contain object-bottom drop-shadow-[0_14px_16px_rgba(0,0,0,0.5)]"
+                    initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={reduce ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.95 }}
+                    transition={{ duration: 0.55, ease: EASE_OUT }}
+                  />
+                </Link>
               </AnimatePresence>
             </div>
           </div>
@@ -149,10 +153,18 @@ const ProductStage = () => {
         </div>
       </div>
 
-      {/* Keyboard and screen-reader access to the product on stage */}
-      <Link to={`/product/${product.id}`} className="sr-only focus:not-sr-only focus:absolute focus:bottom-3 focus:left-1/2 focus:-translate-x-1/2 focus:bg-[#f7c22e] focus:text-[#2a0c07] focus:px-4 focus:py-2 focus:rounded-[3px] focus:font-semibold">
-        View {titleCase(product.name)}
-      </Link>
+      <button
+        type="button"
+        onClick={() => setPaused((p) => !p)}
+        className="absolute top-3 right-3 z-10 grid h-11 w-11 place-items-center rounded-md bg-black/55 text-white hover:bg-black/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7c22e]"
+        aria-label={paused ? 'Play product spotlight' : 'Pause product spotlight'}
+      >
+        {paused ? (
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+        ) : (
+          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+        )}
+      </button>
     </section>
   );
 };

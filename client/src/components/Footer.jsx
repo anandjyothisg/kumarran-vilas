@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { m } from 'motion/react';
 import {
   IconPhone, IconMail, IconPin, IconWhatsApp, IconArrowRight,
@@ -6,39 +6,28 @@ import {
 } from './Icons';
 import FitText from './FitText';
 import { EASE_OUT, VIEWPORT } from './motion-tokens';
-
-const WHATSAPP_NUMBER = '919443060703';
-const MAPS_URL = 'https://maps.app.goo.gl/KmhuoCn2KzfwA7DG7';
+import { SITE, addressLines, whatsappLink } from '../config/site.js';
+import { categories } from '../data/categories.js';
+import { track } from '../lib/analytics.js';
 
 const aboutLinks = [
-  { label: 'Our Legacy', href: '/#legacy' },
-  { label: 'Our Story', href: '/#story' },
-  { label: 'Collections', href: '/#products' },
-  { label: 'Contact Us', href: '/#contact' },
+  { label: 'Our Story', to: '/about' },
+  { label: 'Contact Us', to: '/contact' },
+  { label: 'Questions & Answers', to: '/faq' },
+  { label: 'All Products', to: '/products' },
 ];
 
-// Real catalogue entries, linking to their actual product pages.
-const productLinks = [
-  { label: 'Viboothi', to: '/product/1' },
-  { label: 'Sandal Scented Powder', to: '/product/6' },
-  { label: 'Sandal Scented Tablets', to: '/product/8' },
-  { label: 'Dasangam Dhoop Powder', to: '/product/11' },
-  { label: 'Javvathu Powder', to: '/product/12' },
-  { label: 'Panchamirtham', to: '/product/13' },
+const policyLinks = [
+  { label: 'Shipping', to: '/shipping' },
+  { label: 'Returns', to: '/returns' },
+  { label: 'Privacy', to: '/privacy' },
+  { label: 'Terms', to: '/terms' },
 ];
 
-const PHONES = [
-  { label: '+91 94430 60703', tel: '+919443060703' },
-  { label: '+91 99944 65006', tel: '+919994465006' },
-  { label: '04545-240302', tel: '+914545240302' },
-  { label: '04545-240320', tel: '+914545240320' },
-];
-
+const socialIcons = { Facebook: IconFacebook, Instagram: IconInstagram, YouTube: IconYouTube };
 const socials = [
-  { href: 'https://facebook.com/kumarranvilas', label: 'Facebook', icon: IconFacebook },
-  { href: 'https://instagram.com/kumarranvilas', label: 'Instagram', icon: IconInstagram },
-  { href: `https://wa.me/${WHATSAPP_NUMBER}`, label: 'WhatsApp', icon: IconWhatsApp },
-  { href: 'https://youtube.com/@kumarranvilas', label: 'YouTube', icon: IconYouTube },
+  ...SITE.socials.map((s) => ({ href: s.url, label: s.label, icon: socialIcons[s.label] })),
+  { href: whatsappLink(), label: 'WhatsApp', icon: IconWhatsApp },
 ];
 
 const rise = {
@@ -65,20 +54,22 @@ const Footer = () => (
         </m.p>
         <m.div variants={rise} className="lg:col-span-5 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-3">
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}`}
+            href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-[3px] whitespace-nowrap bg-[#1f8f4e] text-white font-bold transition-colors hover:bg-[#187a42] active:scale-[0.98]"
+            onClick={() => track('order_whatsapp', { place: 'footer' })}
+            className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-[3px] whitespace-nowrap bg-[#167a40] text-white font-bold transition-colors hover:bg-[#126633] active:scale-[0.98]"
           >
             <IconWhatsApp className="w-5 h-5" />
             Enquire on WhatsApp
           </a>
           <a
-            href="tel:+919443060703"
+            href={`tel:${SITE.primaryPhone.tel}`}
+            onClick={() => track('call', { place: 'footer' })}
             className="inline-flex items-center justify-center gap-2.5 min-h-[54px] px-6 rounded-[3px] whitespace-nowrap ring-1 ring-[#4a1610]/30 text-[#4a1610] font-semibold transition-colors hover:bg-[#4a1610]/5 hover:ring-[#4a1610]/60 active:scale-[0.98]"
           >
             <IconPhone className="w-5 h-5" />
-            Call +91 94430 60703
+            Call {SITE.primaryPhone.label}
           </a>
         </m.div>
       </m.div>
@@ -93,9 +84,9 @@ const Footer = () => (
       >
         {/* Brand */}
         <m.div variants={rise} className="col-span-2 lg:col-span-3">
-          <img src="/images/logo_foot.webp" alt="Palani Kumarran Vilas" width={400} height={143} loading="lazy" decoding="async" className="h-12 w-auto" />
+          <img src={SITE.logo} alt={SITE.brandName} width={400} height={143} loading="lazy" decoding="async" className="h-12 w-auto" />
           <p className="mt-5 text-[0.9375rem] leading-relaxed text-[#5a3a2c] max-w-[34ch]">
-            Preserving traditional spiritual values since 1940 — pure Viboothi, sandalwood
+            Preserving traditional spiritual values since {SITE.foundingYear} — pure Viboothi, sandalwood
             and pooja products for devotees across India.
           </p>
           <div className="mt-6 flex gap-2">
@@ -118,21 +109,21 @@ const Footer = () => (
         </m.div>
 
         {/* Contact */}
-        <m.div variants={rise} className="col-span-2 sm:col-span-1 lg:col-span-4">
+        <m.div variants={rise} className="col-span-2 sm:col-span-1 lg:col-span-3">
           <FooterHeading>Contact</FooterHeading>
           <ul>
-            {PHONES.map((p) => (
+            {SITE.phones.map((p) => (
               <li key={p.tel}>
-                <a href={`tel:${p.tel}`} className={`${linkClass} inline-flex items-center gap-2.5 tabular-nums`}>
+                <a href={`tel:${p.tel}`} onClick={() => track('call', { place: 'footer_list' })} className={`${linkClass} inline-flex items-center gap-2.5 tabular-nums`}>
                   <IconPhone className="w-4 h-4 text-[#a3741f] shrink-0" />
                   {p.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href="mailto:palanikumaranvilas1940@gmail.com" className={`${linkClass} inline-flex items-center gap-2.5 [overflow-wrap:anywhere]`}>
+              <a href={`mailto:${SITE.email}`} className={`${linkClass} inline-flex items-center gap-2.5 [overflow-wrap:anywhere]`}>
                 <IconMail className="w-4 h-4 text-[#a3741f] shrink-0" />
-                palanikumaranvilas1940@gmail.com
+                {SITE.email}
               </a>
             </li>
           </ul>
@@ -144,17 +135,29 @@ const Footer = () => (
           <ul>
             {aboutLinks.map((l) => (
               <li key={l.label}>
-                <Link to={l.href} className={linkClass}>{l.label}</Link>
+                <Link to={l.to} className={linkClass}>{l.label}</Link>
               </li>
             ))}
           </ul>
         </m.div>
 
         {/* Products */}
-        <m.div variants={rise} className="lg:col-span-3">
+        <m.div variants={rise} className="lg:col-span-2">
           <FooterHeading>Products</FooterHeading>
           <ul>
-            {productLinks.map((l) => (
+            {categories.map((c) => (
+              <li key={c.key}>
+                <Link to={c.path} className={linkClass}>{c.name}</Link>
+              </li>
+            ))}
+          </ul>
+        </m.div>
+
+        {/* Policies */}
+        <m.div variants={rise} className="lg:col-span-2">
+          <FooterHeading>Policies</FooterHeading>
+          <ul>
+            {policyLinks.map((l) => (
               <li key={l.label}>
                 <Link to={l.to} className={linkClass}>{l.label}</Link>
               </li>
@@ -173,18 +176,22 @@ const Footer = () => (
       >
         <m.div variants={rise} className="lg:col-span-4 flex flex-col">
           <FooterHeading>Visit Us</FooterHeading>
-          <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2.5 text-[1.0625rem] leading-relaxed text-[#4a1610]">
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-start gap-2.5 text-[1.0625rem] leading-relaxed text-[#4a1610]">
             <IconPin className="w-5 h-5 mt-1 text-[#a3741f] shrink-0" />
-            <span>
-              No. 105, Sannathi Street, Adivaram,
-              <br />
-              Palani – 624601, Tamil Nadu
-            </span>
+            <address className="not-italic">
+              {addressLines().map((line, i) => (
+                <span key={line}>
+                  {i > 0 && <br />}
+                  {line}
+                </span>
+              ))}
+            </address>
           </a>
           <a
-            href={MAPS_URL}
+            href={SITE.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => track('directions', { place: 'footer' })}
             className="mt-5 lg:mt-auto self-start inline-flex items-center gap-2 min-h-11 px-4 rounded-[3px] ring-1 ring-[#4a1610]/25 text-sm font-semibold text-[#4a1610] transition-colors hover:bg-[#4a1610]/5"
           >
             Get directions
@@ -193,8 +200,8 @@ const Footer = () => (
         </m.div>
         <m.div variants={rise} className="lg:col-span-8 overflow-hidden rounded-[4px] ring-1 ring-[#4a1610]/15 bg-[#e8d8b6]">
           <iframe
-            title="Palani Kumarran Vilas location"
-            src="https://www.google.com/maps?q=No.105,+Sannathi+Street,+Adivaram,+Palani,+Tamil+Nadu+624601&output=embed"
+            title={`${SITE.brandName} location`}
+            src={SITE.mapsEmbedUrl}
             className="block w-full h-56 lg:h-64 border-0 [filter:sepia(0.35)_saturate(0.85)_contrast(0.95)]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -238,7 +245,7 @@ const Footer = () => (
     {/* ---------- Legal ---------- */}
     <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-8 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-[13px] text-[#7a5a45]">
       <p>
-        © {new Date().getFullYear()} Palani Kumarran Vilas. All rights reserved. · Regd. trade mark No. 254739
+        © {new Date().getFullYear()} {SITE.brandName}. All rights reserved. · Regd. trade mark No. {SITE.trademarkNo}
       </p>
       <div className="flex items-center gap-6">
         <p>

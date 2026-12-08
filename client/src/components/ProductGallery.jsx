@@ -1,8 +1,11 @@
 import { useState, useMemo } from 'react';
+import { Link } from 'react-router';
 import { m, AnimatePresence } from 'motion/react';
 import { products as allProducts } from '../data/products';
 import { EASE_OUT, VIEWPORT } from './motion-tokens';
 import ProductCard from './ProductCard';
+import { categories as categoryPages } from '../data/categories.js';
+import { track } from '../lib/analytics.js';
 
 // Each filter carries a small picture of what it holds.
 const categories = [
@@ -37,6 +40,17 @@ const ProductGallery = () => {
         >
           <h2 className="t-h2 text-maroon-800 mb-4">Our Authentic Collection of Products</h2>
           <div className="w-16 h-0.5 bg-accent-500 mx-auto"></div>
+          <p className="mt-5 text-sm text-[#6b4a35]">
+            Browse by range:{' '}
+            {categoryPages.map((c, i) => (
+              <span key={c.key}>
+                {i > 0 && ' · '}
+                <Link to={c.path} className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4">{c.shortName}</Link>
+              </span>
+            ))}
+            {' · '}
+            <Link to="/products" className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4">All products</Link>
+          </p>
         </m.div>
 
         {/* Filters: a small picture and a word each, with a sliding underline */}
@@ -48,7 +62,10 @@ const ProductGallery = () => {
                 <button
                   key={category.id}
                   type="button"
-                  onClick={() => setActiveCategory(category.id)}
+                  onClick={() => {
+                    setActiveCategory(category.id);
+                    track('category_filter', { value: category.id });
+                  }}
                   aria-pressed={active}
                   className={`relative shrink-0 flex items-center gap-2 pl-1.5 pr-3 py-2.5 text-sm font-semibold transition-colors duration-200 ${
                     active ? 'text-[#4a1610]' : 'text-[#8a6a52] hover:text-[#4a1610]'

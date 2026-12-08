@@ -54,6 +54,9 @@ const categoryContent = {
 export const products = [
   {
     id: 1,
+    slug: 'special-javvathu-scented-viboothi',
+    sku: 'PKV-VIB-001', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'The Special Quality grade of our Javvathu-scented Viboothi (sacred ash), packed in a gold-foil pack. The Regular Quality grade is listed separately.',
     name: 'SPECIAL QUALITY JAVVATHU SCENTED VIBOOTHI',
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
@@ -73,6 +76,9 @@ export const products = [
   },
   {
     id: 2,
+    slug: 'regular-javvathu-scented-viboothi',
+    sku: 'PKV-VIB-002', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'The Regular Quality grade of our Javvathu-scented Viboothi (sacred ash). The Special Quality grade, in a gold-foil pack, is listed separately.',
     name: 'REGULAR QUALITY JAVVATHU SCENTED VIBOOTHI',
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
@@ -93,6 +99,9 @@ export const products = [
   },
   {
     id: 3,
+    slug: 'pouch-packing-viboothi',
+    sku: 'PKV-VIB-003', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Viboothi (sacred ash) in small pouch packs, suited for daily prayers, temple rituals and pilgrimage kits.',
     name: 'POUCH PACKING VIBOOTHI',
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
@@ -113,6 +122,9 @@ export const products = [
   },
   {
     id: 4,
+    slug: 'hand-made-paper-packets',
+    sku: 'PKV-PKG-004', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Hand-made paper packets in four sizes, used to pack our Viboothi and suited to both individual devotee use and bulk orders for temples and resellers.',
     name: 'HAND MADE PAPER PACKETS',
     category: 'packaging',
     subcategory: 'Packaging',
@@ -133,6 +145,9 @@ export const products = [
   },
   {
     id: 5,
+    slug: 'plain-viboothi-unscented',
+    sku: 'PKV-VIB-005', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Our Viboothi (sacred ash) without added scent. The other grades in the range are Javvathu-scented.',
     name: 'PLAIN VIBOOTHI WITHOUT SCENTED',
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
@@ -147,6 +162,9 @@ export const products = [
   },
   {
     id: 6,
+    slug: 'special-sandal-scented-powder',
+    sku: 'PKV-SND-006', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'The Special Quality grade of our sandal-scented pooja powder, used in daily pooja, temple offerings and as a traditional fragrance. The Regular Quality grade is listed separately.',
     name: 'SPECIAL QUALITY SANDAL SCENTED POWDER',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -166,6 +184,9 @@ export const products = [
   },
   {
     id: 7,
+    slug: 'regular-sandal-scented-powder',
+    sku: 'PKV-SND-007', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'The Regular Quality grade of our sandal-scented pooja powder, used in daily pooja, temple offerings and as a traditional fragrance.',
     name: 'REGULAR QUALITY SANDAL SCENTED POWDER',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -185,6 +206,9 @@ export const products = [
   },
   {
     id: 8,
+    slug: 'sandal-scented-tablets',
+    sku: 'PKV-SND-008', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Sandal-scented pooja tablets supplied in a 150 g jar, used in daily pooja and temple offerings.',
     name: 'SANDAL SCENTED TABLETS',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -201,6 +225,9 @@ export const products = [
   },
   {
     id: 9,
+    slug: 'sandal-scented-powder-tin',
+    sku: 'PKV-SND-009', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Sandal-scented powder in tins, available as a standard tin and a special quality tin.',
     name: 'SANDAL SCENTED POWDER TIN',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -221,6 +248,9 @@ export const products = [
   },
   {
     id: 10,
+    slug: 'sandal-scented-balls-idly-villai',
+    sku: 'PKV-SND-010', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Sandal-scented balls, also known as Idly Villai or Thattu Villai, used in pooja.',
     name: 'SANDAL SCENTED BALLS, IDLY VILLAI',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -237,6 +267,9 @@ export const products = [
   },
   {
     id: 11,
+    slug: 'dasangam-dhoop-powder',
+    sku: 'PKV-DHP-011', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'A traditional Dasangam dhoop (incense) powder for temple and home rituals, made to the recipe the shop has used for over eight decades.',
     name: 'DASANGAM DHOOP POWDER',
     category: 'dhoop',
     subcategory: 'Cup & Dhoops',
@@ -254,6 +287,8 @@ export const products = [
   },
   {
     id: 12,
+    slug: 'javvathu-powder',
+    sku: 'PKV-OTH-012', // internal, stable; one SKU per pack is derived as <sku>-<size>
     name: 'JAVVATHU POWDER',
     category: 'other',
     subcategory: 'Incense & Viboothi',
@@ -271,6 +306,8 @@ export const products = [
   },
   {
     id: 13,
+    slug: 'special-panchamirtham',
+    sku: 'PKV-OTH-013', // internal, stable; one SKU per pack is derived as <sku>-<size>
     name: 'Special Panchamirtham',
     category: 'other',
     subcategory: 'Special Products',
@@ -285,6 +322,9 @@ export const products = [
   },
   {
     id: 14,
+    slug: 'stand-up-pouch-javvathu-scented-viboothi',
+    sku: 'PKV-VIB-014', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Javvathu-scented Viboothi (sacred ash) in a stand-up pouch.',
     name: 'STAND UP POUCH JAVVATHU SCENTED VIBOOTHI',
     category: 'viboothi',
     subcategory: 'Incense & Viboothi',
@@ -299,6 +339,9 @@ export const products = [
   },
   {
     id: 15,
+    slug: 'sandal-scented-powder-pouch',
+    sku: 'PKV-SND-015', // internal, stable; one SKU per pack is derived as <sku>-<size>
+    summary: 'Sandal-scented pooja powder in a small pouch pack.',
     name: 'SANDAL SCENTED POWDER POUCH',
     category: 'sandal',
     subcategory: 'Cup & Dhoops',
@@ -316,18 +359,45 @@ export function getLowestMrp(product) {
   return Math.min(...product.mrp.map((m) => m.price));
 }
 
+export function getHighestMrp(product) {
+  if (!product?.mrp?.length) return null;
+  return Math.max(...product.mrp.map((m) => m.price));
+}
+
 export const titleCase = (s) => s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
 
 export function formatInr(amount) {
   return `₹${amount.toLocaleString('en-IN')}`;
 }
 
-export function getProductById(id) {
-  // Only plain integer ids are valid, so /product/01 or /product/1.0 don't
-  // create duplicate URLs for the same product.
+/** Product display name, e.g. "Special Quality Javvathu Scented Viboothi". */
+export const productName = (product) => titleCase(product.name);
+
+/** Public URL path of a product page. */
+export const productPath = (product) => `/products/${product.slug}`;
+
+/** Stable internal SKU of one pack: "<product sku>-<size>", e.g. PKV-VIB-001-1KG. */
+export function packSku(product, pack) {
+  const size = (pack.size ?? 'STD').toUpperCase().replace(/[^A-Z0-9]+/g, '');
+  return `${product.sku}-${size}`;
+}
+
+export function getProductBySlug(slug) {
+  return products.find((product) => product.slug === slug);
+}
+
+// Old numeric URLs (/product/N) keep working through a 301 in vercel.json.
+// Only plain integer ids are valid, so /product/01 or /product/1.0 can't
+// create duplicate URLs for the same product.
+export function getProductByLegacyId(id) {
   if (!/^[1-9]\d*$/.test(String(id))) return undefined;
   const numericId = Number(id);
   return products.find((product) => product.id === numericId);
+}
+export const legacyIdMap = Object.fromEntries(products.map((p) => [p.id, p.slug]));
+
+export function getProductsByCategory(categoryKey) {
+  return products.filter((product) => product.category === categoryKey);
 }
 
 export function getRelatedProducts(product, limit = 4) {
@@ -339,4 +409,9 @@ export function getRelatedProducts(product, limit = 4) {
 
 export function getProductContent(product) {
   return categoryContent[product.category] || categoryContent.other;
+}
+
+/** Plain-language description: the product's own text, else the category text. */
+export function getProductDescription(product) {
+  return product.description || product.summary || getProductContent(product).description;
 }

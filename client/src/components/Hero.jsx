@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { m, AnimatePresence } from 'motion/react';
-import { EASE_OUT, EASE_SOFT } from './motion-tokens';
-import { useSiteReady } from '../lib/ready';
+import { EASE_SOFT } from './motion-tokens';
+import { SITE } from '../config/site.js';
 
 const SLIDE_COUNT = 5;
 const AUTOPLAY_MS = 6000;
@@ -14,7 +14,7 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
 const Hero = () => {
-  const ready = useSiteReady();
+  const [paused, setPaused] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -24,8 +24,9 @@ const Hero = () => {
   };
 
   // Restarting the timeout on every slide change also resets it after a manual click.
+  // Autoplay stops for visitors who prefer reduced motion and whenever paused (WCAG 2.2.2).
   useEffect(() => {
-    if (prefersReducedMotion()) return undefined;
+    if (paused || prefersReducedMotion()) return undefined;
     const timer = setTimeout(() => {
       if (!document.hidden) {
         setDirection(1);
@@ -33,17 +34,13 @@ const Hero = () => {
       }
     }, AUTOPLAY_MS);
     return () => clearTimeout(timer);
-  }, [currentSlide]);
+  }, [currentSlide, paused]);
 
   return (
     <section id="home" className="relative w-full h-auto lg:px-8 lg:pt-8" aria-roledescription="carousel" aria-label="Featured banners">
-      <h1 className="sr-only">Palani Kumarran Vilas — Viboothi, Sandalwood & Pooja Products Since 1940</h1>
-      <m.div
+      <div
         className="relative w-full overflow-hidden lg:rounded-lg lg:max-w-7xl lg:mx-auto bg-amber-100"
         style={{ aspectRatio: '1920 / 900' }}
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={ready ? { opacity: 1, scale: 1 } : undefined}
-        transition={{ duration: 0.9, ease: EASE_OUT }}
       >
         {/* Slides glide in from the side they come from and settle from a slight zoom. */}
         <AnimatePresence initial={false} custom={direction}>
@@ -53,7 +50,7 @@ const Hero = () => {
             src={slideSrc(currentSlide)}
             srcSet={slideSrcSet(currentSlide)}
             sizes={SLIDE_SIZES}
-            alt={`Palani Kumarran Vilas — banner ${currentSlide + 1}`}
+            alt={`${SITE.brandName} — banner ${currentSlide + 1}`}
             width={1920}
             height={900}
             className="absolute inset-0 w-full h-full object-cover"
@@ -104,6 +101,19 @@ const Hero = () => {
           </svg>
         </m.button>
 
+        <button
+          type="button"
+          onClick={() => setPaused((p) => !p)}
+          className="absolute top-2 right-2 md:top-3 md:right-3 z-20 grid h-11 w-11 place-items-center rounded-md bg-black/45 text-white hover:bg-black/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          aria-label={paused ? 'Play banner slideshow' : 'Pause banner slideshow'}
+        >
+          {paused ? (
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" /></svg>
+          ) : (
+            <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></svg>
+          )}
+        </button>
+
         {/* Indicators: the visible bar is small, the tap target is not */}
         <div className="absolute bottom-0.5 md:bottom-3 left-0 right-0 flex justify-center z-20">
           {Array.from({ length: SLIDE_COUNT }, (_, index) => (
@@ -123,7 +133,7 @@ const Hero = () => {
             </button>
           ))}
         </div>
-      </m.div>
+      </div>
     </section>
   );
 };

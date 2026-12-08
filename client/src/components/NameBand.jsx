@@ -1,59 +1,64 @@
-import { m } from 'motion/react';
 import FitText from './FitText';
-import { EASE_OUT } from './motion-tokens';
-import { useSiteReady } from '../lib/ready';
+import { SITE } from '../config/site.js';
 
 const NAME = 'KUMARRAN VILAS';
 
-// Each letter rises out of its own line's mask when the site appears.
-const Letters = ({ line, offset, ready }) =>
+// Widest-line width / font size for the self-hosted Plus Jakarta Sans at weight
+// 700 with -0.045em tracking (measured by scripts/measure-fit-ratios.mjs).
+const RATIO_ONE_LINE = 8.2;
+const RATIO_TWO_LINE = 4.6;
+
+// Each letter rises out of its own line's mask. Pure CSS (index.css), so it
+// plays on the server-rendered page without waiting for JavaScript.
+const Letters = ({ line, offset }) =>
   line.split('').map((ch, i) => (
-    <m.span
+    <span
       key={`${ch}-${i}`}
-      className="inline-block"
-      initial={{ y: '105%' }}
-      animate={ready ? { y: '0%' } : undefined}
-      transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.05 + (offset + i) * 0.035 }}
+      className="letter-rise"
+      style={{ '--d': `${0.05 + (offset + i) * 0.035}s` }}
     >
-      {ch === ' ' ? ' ' : ch}
-    </m.span>
+      {ch === ' ' ? ' ' : ch}
+    </span>
   ));
 
 /**
  * The shop's name set as wide as the screen: one line on desktop, two stacked
- * lines on phones so the letters stay large.
+ * lines on phones so the letters stay large. It is the page's one <h1>; the
+ * full descriptive heading is available to assistive tech and search engines.
  */
 const NameBand = () => {
-  const ready = useSiteReady();
   const [first, second] = NAME.split(' ');
   const typeClass = 'font-[family-name:var(--font-display)] font-bold leading-[0.86] tracking-[-0.045em] text-maroon-800';
   const lineClass = 'overflow-hidden pb-[0.05em]';
 
   return (
-    <div aria-hidden="true" className="px-4 sm:px-6 lg:px-8 pt-5 pb-4 lg:pt-6 lg:pb-6 select-none">
-      <div className="lg:max-w-7xl lg:mx-auto">
+    <h1 className="px-4 sm:px-6 lg:px-8 pt-5 pb-4 lg:pt-6 lg:pb-6 select-none">
+      <span className="sr-only">{SITE.brandName} — Viboothi, Sandal and Pooja Products from Palani Since {SITE.foundingYear}</span>
+      <span aria-hidden="true" className="block lg:max-w-7xl lg:mx-auto">
         {/* Phones and tablets: two lines */}
-        <div className="lg:hidden">
+        <span className="block lg:hidden">
           <FitText
             lines={[first, second]}
             fallback="22vw"
+            ratio={RATIO_TWO_LINE}
             className={typeClass}
             lineClassName={lineClass}
-            renderLine={(line, i) => <Letters line={line} offset={i === 0 ? 0 : first.length} ready={ready} />}
+            renderLine={(line, i) => <Letters line={line} offset={i === 0 ? 0 : first.length} />}
           />
-        </div>
+        </span>
         {/* Desktop: one line */}
-        <div className="hidden lg:block">
+        <span className="hidden lg:block">
           <FitText
             lines={[NAME]}
             fallback="12vw"
+            ratio={RATIO_ONE_LINE}
             className={typeClass}
             lineClassName={lineClass}
-            renderLine={(line) => <Letters line={line} offset={0} ready={ready} />}
+            renderLine={(line) => <Letters line={line} offset={0} />}
           />
-        </div>
-      </div>
-    </div>
+        </span>
+      </span>
+    </h1>
   );
 };
 

@@ -1,20 +1,21 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { m } from 'motion/react';
-import { getLowestMrp, formatInr, titleCase } from '../data/products';
+import { getLowestMrp, formatInr, productName, productPath } from '../data/products';
+import { imgSize } from '../lib/img.js';
 
 /**
  * One product, kept minimal: the product on a soft plate tinted from its own
  * photograph, its name and its printed MRP. The whole card opens the product.
  * On hover the product lifts off the plate and its shadow softens beneath it.
  */
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, priority = false }) => {
   const lowest = getLowestMrp(product);
-  const name = titleCase(product.name);
+  const name = productName(product);
   const image = product.stage ?? product.images[0];
   const isCutout = Boolean(product.stage);
 
   return (
-    <Link to={`/product/${product.id}`} className="group block h-full focus:outline-none">
+    <Link to={productPath(product)} className="group block h-full focus:outline-none">
       <m.article whileTap={{ scale: 0.98 }} className="h-full flex flex-col">
         {/* The plate */}
         <div
@@ -29,7 +30,8 @@ const ProductCard = ({ product }) => {
           <img
             src={image}
             alt={name}
-            loading="lazy"
+            {...imgSize(image)}
+            loading={priority ? 'eager' : 'lazy'}
             decoding="async"
             className={`absolute inset-0 h-full w-full object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)]:group-hover:-translate-y-[5%] [@media(hover:hover)]:group-hover:scale-[1.04] ${
               isCutout ? 'px-[14%] pt-[12%] pb-[18%]' : 'px-[10%] pt-[10%] pb-[16%]'

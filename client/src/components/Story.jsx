@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { m, animate, useInView, useReducedMotion } from 'motion/react';
 import { EASE_OUT, VIEWPORT } from './motion-tokens';
 
@@ -74,16 +74,17 @@ const Story = () => (
         >
           <m.p variants={para} className="text-[1.1875rem] sm:text-[1.3125rem] leading-[1.65] text-stone-900">
             &ldquo;Palani Kumaran Vilas Viboothi Store&rdquo; was established in 1940 by (late) Thiru. K. Sivagnana Nadar. The pooja products we manufacture —{' '}
-            <P to="/product/1">Viboothi</P>, <P to="/product/6">Sandal Scented Pooja Powder</P>,{' '}
-            <P to="/product/8">Sandal Scented Pooja Tablets</P>, <P to="/product/10">Thattu Villai (Idly Kalabam)</P>,{' '}
-            <P to="/product/12">Javvathu Powder</P>, <P to="/product/11">Dasangam</P>, Instant Benzoin Sambirani, and{' '}
-            <P to="/product/13">Panchamirtham</P> — have been sent to states across India for over eight decades at a reasonable price and good quality.
+            <P to="/viboothi">Viboothi</P>, <P to="/products/special-sandal-scented-powder">Sandal Scented Pooja Powder</P>,{' '}
+            <P to="/products/sandal-scented-tablets">Sandal Scented Pooja Tablets</P>, <P to="/products/sandal-scented-balls-idly-villai">Thattu Villai (Idly Kalabam)</P>,{' '}
+            <P to="/products/javvathu-powder">Javvathu Powder</P>, <P to="/products/dasangam-dhoop-powder">Dasangam</P>, Instant Benzoin Sambirani, and{' '}
+            <P to="/products/special-panchamirtham">Panchamirtham</P> — have been sent to states across India for over eight decades at a reasonable price and good quality.
           </m.p>
           <m.p variants={para} className="text-[1.0625rem] leading-[1.75]">
             Our products are suited for pooja and religious purposes. At every production and quality-testing stage, our personnel follow quality norms to ensure our goods are pure and consistent.
           </m.p>
           <m.p variants={para} className="text-[1.0625rem] leading-[1.75]">
-            Today, under the leadership of the third generation of the founding family, we continue to honor our heritage while serving devotees, temples, and pooja item sellers across the country.
+            Today, under the leadership of the third generation of the founding family, we continue to honor our heritage while serving devotees, temples, and pooja item sellers across the country.{' '}
+            <P to="/about">Read the full story</P>.
           </m.p>
         </m.div>
       </div>
