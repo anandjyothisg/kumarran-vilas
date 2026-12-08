@@ -183,7 +183,7 @@ const ProductDetailPage = ({ product }) => {
             >
               {name}
             </m.h1>
-            <m.span variants={rise} aria-hidden="true" className="mt-5 block h-px w-full bg-gradient-to-r from-gold-line via-[#e8cf86] to-gold-line/0" />
+            <m.span variants={rise} aria-hidden="true" className="mt-5 block h-px w-full bg-gradient-to-r from-gold-line via-gold-pale to-gold-line/0" />
 
             {/* Price and packs */}
             {pack ? (
@@ -294,7 +294,7 @@ const ProductDetailPage = ({ product }) => {
                 const Icon = item.icon;
                 return (
                   <li key={item.title} className="flex items-start gap-3 bg-paper p-3.5">
-                    <Icon className="w-5 h-5 mt-0.5 shrink-0 text-[#a77b2b]" />
+                    <Icon className="w-5 h-5 mt-0.5 shrink-0 text-proof-icon" />
                     <span>
                       <span className="block text-sm font-bold" style={{ color: INK }}>{item.title}</span>
                       <span className="block text-[12.5px] leading-snug text-muted">{item.note}</span>

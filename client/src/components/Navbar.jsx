@@ -51,7 +51,7 @@ const Navbar = () => {
 
   return (
     <header
-      className={`sticky top-0 w-full z-50 transition-[background-color,box-shadow] duration-500 ease-in-out border-b border-red-900/20 ${
+      className={`sticky top-0 w-full z-50 transition-[background-color,box-shadow] duration-500 ease-in-out border-b border-ink/15 ${
         isScrolled
           ? 'bg-white/90 shadow-[0_4px_30px_rgba(118,42,42,0.15),0_0_10px_rgba(118,42,42,0.05)]'
           : 'bg-white/60'
@@ -84,24 +84,24 @@ const Navbar = () => {
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={() => setIsMenuOpen((open) => !open)}
-              className="inline-flex items-center justify-center p-2.5 rounded-md bg-white border border-sky-300 text-sky-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 transition-colors duration-200 hover:bg-sky-50"
+              className="inline-flex items-center justify-center p-2.5 rounded-md bg-white border border-accent/60 text-accent-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-200 hover:bg-accent-soft/40"
               aria-expanded={isMenuOpen}
               aria-controls="mobile-menu"
             >
               <span className="sr-only">{isMenuOpen ? 'Close main menu' : 'Open main menu'}</span>
               <div className="relative w-6 h-6" aria-hidden="true">
                 <span
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
+                  className={`absolute block w-6 h-0.5 bg-accent-strong transition-all duration-300 ease-in-out ${
                     isMenuOpen ? 'rotate-45 top-3' : 'top-2'
                   }`}
                 ></span>
                 <span
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out top-3 ${
+                  className={`absolute block w-6 h-0.5 bg-accent-strong transition-all duration-300 ease-in-out top-3 ${
                     isMenuOpen ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'
                   }`}
                 ></span>
                 <span
-                  className={`absolute block w-6 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out ${
+                  className={`absolute block w-6 h-0.5 bg-accent-strong transition-all duration-300 ease-in-out ${
                     isMenuOpen ? '-rotate-45 top-3' : 'top-4'
                   }`}
                 ></span>
@@ -136,7 +136,7 @@ const Navbar = () => {
                     <Link
                       to={link.to}
                       onClick={closeMenu}
-                      className="block px-3 py-3 rounded-md text-base font-medium text-red-900 hover:text-red-800 hover:bg-amber-200/40 transition-colors duration-300 ease-in-out"
+                      className="block px-3 py-3 rounded-md text-base font-medium text-ink hover:text-ink-hover hover:bg-amber-200/40 transition-colors duration-300 ease-in-out"
                     >
                       {link.label}
                     </Link>
@@ -155,13 +155,13 @@ const NavItem = ({ to, end, children }) => (
   <RouterNavLink
     to={to}
     end={end}
-    className="group inline-flex min-h-11 items-center px-4 py-2 rounded-md text-sm font-medium text-red-900 transition-colors duration-300 ease-in-out relative hover:bg-amber-100/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+    className="group inline-flex min-h-11 items-center px-4 py-2 rounded-md text-sm font-medium text-ink transition-colors duration-300 ease-in-out relative hover:bg-amber-100/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
   >
     {({ isActive }) => (
       <>
         {children}
         <span
-          className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-sky-700 transition-all duration-300 ease-in-out group-hover:w-4/5 group-focus-visible:w-4/5 ${isActive ? 'w-4/5' : 'w-0'}`}
+          className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-0.5 bg-accent-strong transition-all duration-300 ease-in-out group-hover:w-4/5 group-focus-visible:w-4/5 ${isActive ? 'w-4/5' : 'w-0'}`}
           aria-hidden="true"
         ></span>
       </>

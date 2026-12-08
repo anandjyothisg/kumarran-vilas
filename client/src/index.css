@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./palette.css";
 
 /* Plus Jakarta Sans, variable weight, Latin subset, self-hosted (SIL OFL, see
    assets/fonts/OFL-LICENSE.txt). Preloaded in root.jsx. */
@@ -108,22 +109,6 @@
   --color-accent-600: #E0A916;
   --color-accent-metal: #C9A24B;
 
-  /* ---- Brand roles actually used by the pages (single source of truth) ----
-     Change a value here and every page follows. Documented in docs/DESIGN_TOKENS.md. */
-  --color-ink: #4a1610;            /* headings, primary text, dark surfaces */
-  --color-ink-hover: #8f1d16;      /* link hover on ink text */
-  --color-muted: #6f5240;          /* secondary text (AA on every paper tone) */
-  --color-gold-line: #c9a24b;      /* hairlines, underlines, accents */
-  --color-gold-pale: #f3dfa6;      /* text/figures on ink surfaces */
-  --color-gold-deep: #a3741f;      /* small icons on paper */
-  --color-paper: #fbf7ee;          /* cards, plates */
-  --color-paper-deep: #f1e5ca;     /* section grounds, footer-like surfaces */
-  --color-paper-sand: #f3ead6;     /* image placeholder ground */
-  --color-paper-pale: #fffcf5;     /* product listing ground */
-  --color-chat: #742d20;           /* chat launcher / header */
-  --color-chat-hover: #823729;
-  --color-whatsapp: #167a40;       /* 5.4:1 with white text */
-  --color-whatsapp-dark: #126633;
 
   /* Sharper corners site-wide — every rounded-md/lg/xl/2xl/3xl class
      automatically shrinks, no className changes needed. */
@@ -193,15 +178,15 @@ body {
 /* Primary action button — flat, solid and calm. No gradient or glow: the
    colour alone carries it, which reads cleaner and more professional. */
 .btn-sky {
-  background-color: var(--color-sky-600);
+  background-color: var(--color-accent-strong);
   color: #fff;
   transition: background-color 160ms var(--ease-snappy);
 }
 .btn-sky:hover {
-  background-color: var(--color-sky-700);
+  background-color: color-mix(in srgb, var(--color-accent-strong) 82%, black);
 }
 .btn-sky:focus-visible {
-  outline: 2px solid var(--color-sky-700);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -296,13 +281,15 @@ html.splash-slide body { overflow-x: clip; }
 /* One focus ring for anything that does not draw its own (zero specificity,
    so any component's own focus style still wins). */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 /* text-wrap: balance (headings) and pretty (paragraphs) were tried and REMOVED:
    on the throttled mobile run they added 100 to 400 ms of layout work and a
    0.128 layout shift when the web font swaps in. Revisit when the fonts are
    preloaded with a zero-shift fallback on every page and re-measure. */
+/* Selected text uses the soft accent. */
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
 /* Prices and quantities line up in columns. */
 table, output { font-variant-numeric: tabular-nums; }
 

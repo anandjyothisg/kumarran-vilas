@@ -1,0 +1,6 @@
+/* THE ONE SWITCH. Pick the palette by changing the second import to one of:
+     ./palettes/minimal.css          A  minimal tune
+     ./palettes/turmeric.css         B  turmeric-led (recommended)
+     ./palettes/marigold-tulsi.css   C  marigold plus tulsi            */
+@import "./palettes/base.css";
+@import "./palettes/turmeric.css";

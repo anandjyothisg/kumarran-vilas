@@ -7,7 +7,7 @@
   background:
     radial-gradient(circle at 20% 50%, rgba(204, 180, 51, 0.12) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), #69291D);
+    linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), var(--color-chat));
 }
 
 .chat-messages {
@@ -39,7 +39,7 @@
 }
 
 .chat-bubble-error {
-  background: linear-gradient(135deg, #B84A4A, #9A3B3B);
+  background: linear-gradient(135deg, var(--color-danger), var(--color-danger-strong));
 }
 
 .chat-typing {

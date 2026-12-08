@@ -19,7 +19,7 @@ const ProductCard = ({ product, priority = false }) => {
       <m.article whileTap={{ scale: 0.98 }} className="h-full flex flex-col">
         {/* The plate */}
         <div
-          className="relative aspect-[4/5] rounded-[4px] overflow-hidden ring-1 ring-ink/[0.06] transition-[box-shadow] duration-300 group-focus-visible:ring-2 group-focus-visible:ring-ink"
+          className="relative aspect-[4/5] rounded-[4px] overflow-hidden ring-1 ring-ink/[0.06] transition-[box-shadow] duration-300 [@media(hover:hover)]:group-hover:ring-highlight/70 group-focus-visible:ring-2 group-focus-visible:ring-ink"
           style={{ background: product.tint ?? '#f3ead6' }}
         >
           {/* Soft floor shadow that shrinks as the product lifts */}

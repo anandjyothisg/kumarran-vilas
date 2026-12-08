@@ -121,9 +121,9 @@ export const IconYouTube = (p) => (
 /** Small connection-status dot used by the chat widget. */
 export const IconStatusDot = ({ className = '', tone = 'idle' }) => {
   const fill = {
-    connected: 'var(--color-sky-500)',
-    error: '#C0554F',
-    testing: 'var(--color-accent-500)',
+    connected: 'var(--color-success)',
+    error: 'var(--color-danger)',
+    testing: 'var(--color-accent)',
     idle: '#B9B4AE',
   }[tone];
   return (

@@ -21,17 +21,17 @@ const MobileNav = () => {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-sky-200/70 bg-white/95"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-accent-soft bg-white/95"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Quick navigation"
     >
       <div className="flex items-stretch">
-        <Link to="/" className={`${itemClass} ${onHome ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onHome ? 'page' : undefined}>
+        <Link to="/" className={`${itemClass} ${onHome ? 'text-accent-strong' : 'text-stone-600'}`} aria-current={onHome ? 'page' : undefined}>
           <IconHome className="w-[22px] h-[22px]" />
           <span>Home</span>
         </Link>
 
-        <Link to="/products" className={`${itemClass} ${onProducts ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onProducts ? 'page' : undefined}>
+        <Link to="/products" className={`${itemClass} ${onProducts ? 'text-accent-strong' : 'text-stone-600'}`} aria-current={onProducts ? 'page' : undefined}>
           <IconGrid className="w-[22px] h-[22px]" />
           <span>Products</span>
         </Link>

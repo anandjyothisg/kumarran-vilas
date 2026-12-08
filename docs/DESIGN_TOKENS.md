@@ -6,6 +6,10 @@ All values live in `client/src/index.css`, inside `@theme`. They equal what the 
 
 Edit the value of `--color-ink` (and the roles below it) in `index.css`. Every component, the chat panel (`ChatPanel.css`), the print sheet and the content pages read these variables. Remaining non-token colours are listed at the end.
 
+## Palette switch
+
+Colour roles now live in `client/src/palettes/` (`base.css` shared, plus one of `minimal.css`, `turmeric.css`, `marigold-tulsi.css`). `client/src/palette.css` is the single switch (change the second `@import`). New roles: `accent`, `accent-strong`, `accent-soft`, `highlight`, `proof-icon`, `success`, `danger`, `danger-strong`, `focus`. Values and contrast: `docs/COLOUR_AUDIT.md`. The table below shows the original (variant A) values.
+
 ## Colour roles
 
 | Token | Value | Role |

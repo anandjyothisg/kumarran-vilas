@@ -51,7 +51,7 @@ const Footer = () => (
       <m.div className="grid lg:grid-cols-12 gap-8 lg:items-end" initial="hidden" whileInView="show" viewport={VIEWPORT} variants={group}>
         <m.p variants={rise} className="lg:col-span-7 font-[family-name:var(--font-display)] font-bold leading-[1.02] tracking-[-0.035em] text-[clamp(2rem,6vw,3.75rem)] text-ink">
           Order by WhatsApp or phone.
-          <span className="block text-[#9a6b1c]">We deliver across India.</span>
+          <span className="block text-accent-strong">We deliver across India.</span>
         </m.p>
         <m.div variants={rise} className="lg:col-span-5 flex flex-col sm:flex-row sm:flex-wrap lg:justify-end gap-3">
           <Button variant="whatsapp" size="lg" href={whatsappLink()} target="_blank" rel="noopener noreferrer" onClick={() => track('order_whatsapp', { place: 'footer' })}>
@@ -234,7 +234,7 @@ const Footer = () => (
     </m.div>
 
     {/* ---------- Legal ---------- */}
-    <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-8 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-[13px] text-[#7a5a45]">
+    <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-8 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-[13px] text-muted">
       <p>
         © {new Date().getFullYear()} {SITE.brandName}. All rights reserved. · Regd. trade mark No. {SITE.trademarkNo}
       </p>

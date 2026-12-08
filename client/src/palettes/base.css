@@ -1,0 +1,14 @@
+/* Colour roles shared by every palette variant: the heritage anchors.
+   Variants (minimal.css, turmeric.css, marigold-tulsi.css) add and override
+   the accent roles. Documented in docs/COLOUR_AUDIT.md and docs/DESIGN_TOKENS.md. */
+@theme {
+  --color-ink: #4a1610;            /* headings, primary text, dark surfaces: the deep maroon, brand anchor */
+  --color-muted: #6f5240;          /* secondary text */
+  --color-gold-pale: #f3dfa6;      /* text and figures on ink surfaces */
+  --color-paper: #fbf7ee;          /* cards, plates */
+  --color-paper-deep: #f1e5ca;     /* section grounds */
+  --color-paper-sand: #f3ead6;     /* image placeholder ground */
+  --color-paper-pale: #fffcf5;     /* listing ground */
+  --color-whatsapp: #167a40;       /* WhatsApp actions only */
+  --color-whatsapp-dark: #126633;
+}

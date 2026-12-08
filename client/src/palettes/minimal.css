@@ -1,0 +1,17 @@
+/* Variant A, minimal tune: the same look, red hovers and rose text replaced by warm gold-brown. */
+@theme {
+  --color-accent: #c9a24b;         /* lamp-gold */
+  --color-accent-strong: #8a5d12;  /* text-safe warm brown-gold: link hover, tagline */
+  --color-accent-soft: #f3e3b8;    /* highlight tint (text selection) */
+  --color-highlight: #c9a24b;      /* card hover ring */
+  --color-gold-line: #c9a24b;      /* hairlines */
+  --color-gold-deep: #a3741f;      /* small icons */
+  --color-proof-icon: #a3741f;
+  --color-success: #2f6b3a;        /* tulsi green: online dot */
+  --color-danger: #b3503f;         /* gentle brick, errors only */
+  --color-danger-strong: #8f3d30;
+  --color-ink-hover: #8a5d12;
+  --color-focus: #4a1610;
+  --color-chat: #742d20;
+  --color-chat-hover: #823729;
+}
