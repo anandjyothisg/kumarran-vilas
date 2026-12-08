@@ -28,7 +28,7 @@ Older scales still defined and used by some pages: `maroon-*`, `amber-*` (soften
 ## Typography
 
 - Families: `--font-display` and `--font-body` are both Plus Jakarta Sans (self-hosted, variable), then a metric-matched fallback, then system fonts, then Nirmala UI and Noto Sans Tamil/Devanagari/Telugu so replies in those scripts render without extra downloads.
-- Scale classes: `.t-eyebrow`, `.t-h2` (fluid, 28 px at 320 wide to 34 px at 1200+), `.t-body` (fluid 15 to 16 px). Headings use `text-wrap: balance`, paragraphs `text-wrap: pretty`. Tables and `<output>` use tabular numerals.
+- Scale classes: `.t-eyebrow`, `.t-h2` (fluid, 28 px at 320 wide to 34 px at 1200+), `.t-body` (fluid 15 to 16 px). `text-wrap: balance/pretty` were tried and dropped (they cost layout time and caused a layout shift in measurement). Tables and `<output>` use tabular numerals.
 - `.prose-page` styles headings, links, lists and tables of the content pages (About, Contact, FAQ, policies).
 
 ## Motion

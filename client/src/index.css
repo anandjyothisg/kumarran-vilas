@@ -290,9 +290,10 @@ html.splash body::before {
   outline: 2px solid var(--color-ink);
   outline-offset: 3px;
 }
-/* Balanced headings and no one-word last lines in paragraphs. */
-h1, h2, h3 { text-wrap: balance; }
-p, li, dd { text-wrap: pretty; }
+/* text-wrap: balance (headings) and pretty (paragraphs) were tried and REMOVED:
+   on the throttled mobile run they added 100 to 400 ms of layout work and a
+   0.128 layout shift when the web font swaps in. Revisit when the fonts are
+   preloaded with a zero-shift fallback on every page and re-measure. */
 /* Prices and quantities line up in columns. */
 table, output { font-variant-numeric: tabular-nums; }
 

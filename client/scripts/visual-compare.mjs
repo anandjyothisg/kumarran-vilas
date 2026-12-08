@@ -42,7 +42,11 @@ for (const ra of metricsA) {
 const sheetViews = new Set(['375x812', '768x1024', '1440x900']);
 for (const r of rows.filter((x) => x.engine === 'chromium' && x.tag === 'base' && sheetViews.has(x.viewport))) {
   const maxH = 2400;
-  const read = async (f, resizeW) => sharp(f).resize({ width: resizeW }).extract({ left: 0, top: 0, width: resizeW, height: Math.min(maxH, (await sharp(f).resize({ width: resizeW }).metadata()).height) }).png().toBuffer();
+  const read = async (f, resizeW) => {
+    const resized = await sharp(f).resize({ width: resizeW }).png().toBuffer();
+    const meta = await sharp(resized).metadata();
+    return sharp(resized).extract({ left: 0, top: 0, width: resizeW, height: Math.min(maxH, meta.height) }).png().toBuffer();
+  };
   const [vw] = r.viewport.split('x').map(Number);
   const tw = vw > 1000 ? 640 : 360;
   const fa = path.join(root, a, r.engine, r.file), fb = path.join(root, b, r.engine, r.file);

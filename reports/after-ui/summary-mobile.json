@@ -1,0 +1,72 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "form": "mobile",
+    "perf": 99,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "1.1 s",
+    "lcp": "1.8 s",
+    "tbt": "20 ms",
+    "cls": "0",
+    "bytes": "667 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/viboothi",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "1.0 s",
+    "lcp": "1.0 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "812 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/products/special-javvathu-scented-viboothi",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "1.0 s",
+    "lcp": "1.2 s",
+    "tbt": "10 ms",
+    "cls": "0",
+    "bytes": "883 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/products/special-panchamirtham",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.9 s",
+    "lcp": "1.2 s",
+    "tbt": "60 ms",
+    "cls": "0",
+    "bytes": "779 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/faq",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "1.1 s",
+    "lcp": "1.1 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "238 KiB",
+    "status": 1
+  }
+]
