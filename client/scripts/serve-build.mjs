@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import zlib from 'node:zlib';
 
 const root = path.resolve('build/client');
 const port = Number(process.env.PORT || process.argv[2] || 4173);
@@ -45,7 +46,7 @@ function headersFor(pathname) {
   const out = {};
   for (const rule of config.headers ?? []) {
     // header sources use regex groups such as /(images|og)/(.*)
-    const pattern = new RegExp(`^${rule.source.replace(/[.+?^${}[\]\\]/g, '\\$&')}$`);
+    const pattern = new RegExp(`^${rule.source}$`);
     if (pattern.test(pathname)) for (const h of rule.headers) out[h.key] = h.value;
   }
   return out;
@@ -91,7 +92,22 @@ http
       res.writeHead(404, { ...baseHeaders, 'Content-Type': TYPES['.html'] });
       return res.end(req.method === 'HEAD' ? undefined : body);
     }
-    res.writeHead(200, { ...baseHeaders, 'Content-Type': TYPES[path.extname(found.file)] ?? 'application/octet-stream' });
-    res.end(req.method === 'HEAD' ? undefined : fs.readFileSync(found.file));
+    const type = TYPES[path.extname(found.file)] ?? 'application/octet-stream';
+    let body = fs.readFileSync(found.file);
+    const headers = { ...baseHeaders, 'Content-Type': type };
+    // Vercel compresses text responses (brotli, else gzip); do the same so lab numbers are realistic.
+    if (/text|json|xml|manifest|javascript|svg/.test(type)) {
+      const accept = req.headers['accept-encoding'] || '';
+      if (/\bbr\b/.test(accept)) {
+        body = zlib.brotliCompressSync(body);
+        headers['Content-Encoding'] = 'br';
+      } else if (/\bgzip\b/.test(accept)) {
+        body = zlib.gzipSync(body);
+        headers['Content-Encoding'] = 'gzip';
+      }
+      headers.Vary = 'Accept-Encoding';
+    }
+    res.writeHead(200, headers);
+    res.end(req.method === 'HEAD' ? undefined : body);
   })
   .listen(port, () => console.log(`serving build/client on http://localhost:${port} (Vercel rules from vercel.json)`));
