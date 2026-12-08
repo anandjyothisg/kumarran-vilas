@@ -64,6 +64,7 @@ export const products = [
       '/images/specialvibuthi/05.webp',
     ],
     featured: true,
+    tint: '#f0e7cc', // soft plate colour taken from the product photo
     stage: '/images/specialvibuthi/01.webp', // cut-out for the spotlight stage
     mrp: [
       { size: '1 kg', price: 300 },
@@ -83,6 +84,7 @@ export const products = [
       '/images/regularvibuthi/05.webp',
     ],
     featured: false,
+    tint: '#f3e8ca', // soft plate colour taken from the product photo
     stage: '/images/regularvibuthi/01.webp', // cut-out for the spotlight stage
     mrp: [
       { size: '1 kg', price: 200 },
@@ -100,6 +102,7 @@ export const products = [
       '/images/ppvibuthi/03.webp',
     ],
     featured: false,
+    tint: '#f3e6cc', // soft plate colour taken from the product photo
     stage: '/images/ppvibuthi/03trans.webp', // cut-out for the spotlight stage
     mrp: [
       { size: '10 g', price: 4 },
@@ -119,6 +122,7 @@ export const products = [
       '/images/handmadevibuthi/03.webp',
     ],
     featured: false,
+    tint: '#f7dac5', // soft plate colour taken from the product photo
     stage: '/images/handmadetranscopy.webp', // cut-out for the spotlight stage
     mrp: [
       { size: '40 g', price: 15 },
@@ -138,6 +142,7 @@ export const products = [
       '/images/plainvibuthi/03.webp',
     ],
     featured: false,
+    tint: '#f6ead3', // soft plate colour taken from the product photo
     stage: '/images/plainvibuthi/04.webp', // cut-out for the spotlight stage
   },
   {
@@ -153,6 +158,7 @@ export const products = [
       '/images/specialsandal/05.webp',
     ],
     featured: true,
+    tint: '#f6d9c8', // soft plate colour taken from the product photo
     mrp: [
       { size: '250 g', price: 100 },
       { size: '500 g', price: 160 },
@@ -171,6 +177,7 @@ export const products = [
       '/images/regularsandal/05.webp',
     ],
     featured: false,
+    tint: '#f6ddc7', // soft plate colour taken from the product photo
     mrp: [
       { size: '250 g', price: 75 },
       { size: '500 g', price: 120 },
@@ -189,6 +196,7 @@ export const products = [
       '/images/tabletsandal/05.webp',
     ],
     featured: true,
+    tint: '#f7dec5', // soft plate colour taken from the product photo
     mrp: [{ size: '150 g jar', price: 30 }],
   },
   {
@@ -205,6 +213,7 @@ export const products = [
       '/images/tinsandal/06.webp',
     ],
     featured: false,
+    tint: '#f5ddc8', // soft plate colour taken from the product photo
     mrp: [
       { size: '15 g tin', price: 10 },
       { size: '20 g special quality tin', price: 20 },
@@ -223,6 +232,7 @@ export const products = [
       '/images/villaisandal/05.webp',
     ],
     featured: false,
+    tint: '#f3d6c9', // soft plate colour taken from the product photo
     stage: '/images/villaisandal/06.webp', // cut-out for the spotlight stage
   },
   {
@@ -239,6 +249,7 @@ export const products = [
       '/images/dasangam/06.webp',
     ],
     featured: true,
+    tint: '#e7dad0', // soft plate colour taken from the product photo
     mrp: [{ size: null, price: 50 }],
   },
   {
@@ -252,6 +263,7 @@ export const products = [
       '/images/javvadhu/03.webp',
     ],
     featured: false,
+    tint: '#f7dad3', // soft plate colour taken from the product photo
     stage: '/images/javvadhu/01trans.webp', // cut-out for the spotlight stage
     mrp: [{ size: 'Per piece', price: 40 }],
     description:
@@ -267,6 +279,7 @@ export const products = [
       '/images/panchamirtham/02.webp',
     ],
     featured: true,
+    tint: '#ebd9c7', // soft plate colour taken from the product photo
     description:
       'A traditional Panchamirtham mix prepared for temple rituals and personal pooja use, made with the same care and purity Palani Kumarran Vilas has been known for since 1940.',
   },
@@ -280,6 +293,7 @@ export const products = [
       '/images/standupvibuthi/02.webp',
     ],
     featured: false,
+    tint: '#f3eac9', // soft plate colour taken from the product photo
     stage: '/images/standupvibuthi/01.webp', // cut-out for the spotlight stage
     mrp: [{ size: '250 g', price: 60 }],
   },
@@ -290,6 +304,7 @@ export const products = [
     subcategory: 'Cup & Dhoops',
     images: ['/images/sandalpouch/01.webp'],
     featured: false,
+    tint: '#f4d6c6', // soft plate colour taken from the product photo
     mrp: [{ size: '40 g', price: 30 }],
   },
 ];

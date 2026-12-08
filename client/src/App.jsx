@@ -1,8 +1,9 @@
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { LazyMotion, MotionConfig } from 'motion/react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { LazyMotion, MotionConfig, AnimatePresence, m } from 'motion/react';
 import LoadingPage from './components/LoadingPage';
 import ScrollToTop from './components/ScrollToTop';
+import PageCurtain from './components/PageCurtain';
 import HomePage from './pages/HomePage';
 import { preloadSiteAssets } from './lib/preloadAssets';
 import { SiteReadyContext } from './lib/ready';
@@ -25,6 +26,7 @@ function AppContent() {
   const [isLoading, setIsLoading] = useState(true);
   const [showTransition, setShowTransition] = useState(false);
   const [progress, setProgress] = useState(0);
+  const location = useLocation();
 
   useEffect(() => {
     if (!isLoading) return undefined;
@@ -80,14 +82,28 @@ function AppContent() {
         aria-hidden={isLoading || undefined}
       >
         <SiteReadyContext.Provider value={!isLoading || showTransition}>
-        <Suspense fallback={<div className="min-h-[100dvh] bg-bg" />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/product" element={<Navigate to="/#products" replace />} />
-            <Route path="/product/:id" element={<ProductPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
+        {/* Moving to another page plays the curtain: the old page is covered,
+            the window jumps to the top unseen, then the new page is revealed.
+            Links within the same page (#products etc.) don't change the key. */}
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() => {
+            if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' });
+          }}
+        >
+          <m.div key={location.pathname}>
+            <Suspense fallback={<div className="min-h-[100dvh] bg-amber-50" />}>
+              <Routes location={location}>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/product" element={<Navigate to="/#products" replace />} />
+                <Route path="/product/:id" element={<ProductPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+            <PageCurtain />
+          </m.div>
+        </AnimatePresence>
         </SiteReadyContext.Provider>
       </div>
     </>

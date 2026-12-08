@@ -19,11 +19,15 @@ if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
 const ScrollToTop = ({ ready = true }) => {
   const { pathname, hash, key } = useLocation();
   const firstLoad = useRef(true);
+  const prevPath = useRef(pathname);
 
   useEffect(() => {
     // While the loading screen is up the page sits in a fixed box; scrolling
     // then would move that box instead of the window.
     if (!ready) return undefined;
+
+    const pathChanged = prevPath.current !== pathname;
+    prevPath.current = pathname;
 
     if (firstLoad.current) {
       firstLoad.current = false;
@@ -32,23 +36,30 @@ const ScrollToTop = ({ ready = true }) => {
       return undefined;
     }
 
+    // A new page is handled by the page curtain (App.jsx): the jump to the
+    // top happens while the curtain covers the screen.
     if (!hash) {
-      window.scrollTo(0, 0);
+      if (!pathChanged) window.scrollTo(0, 0);
       return undefined;
     }
 
+    // For a #section on another page, wait for the curtain to cover the old
+    // page and the new one to mount before looking for the section.
     let frame;
     let attempts = 0;
     const tryScroll = () => {
       const target = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (target) {
         target.scrollIntoView();
-      } else if (attempts++ < 60) {
+      } else if (attempts++ < 120) {
         frame = requestAnimationFrame(tryScroll);
       }
     };
-    tryScroll();
-    return () => cancelAnimationFrame(frame);
+    const timer = setTimeout(tryScroll, pathChanged ? 700 : 0);
+    return () => {
+      clearTimeout(timer);
+      cancelAnimationFrame(frame);
+    };
   }, [pathname, hash, key, ready]);
 
   return null;
