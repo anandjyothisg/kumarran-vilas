@@ -5,8 +5,8 @@ const NAME = 'KUMARRAN VILAS';
 
 // Widest-line width / font size for the self-hosted Plus Jakarta Sans at weight
 // 700 with -0.045em tracking (measured by scripts/measure-fit-ratios.mjs).
-const RATIO_ONE_LINE = 8.2;
-const RATIO_TWO_LINE = 4.6;
+const RATIO_ONE_LINE = 8.07;
+const RATIO_TWO_LINE = 5.42;
 
 // Each letter rises out of its own line's mask. Pure CSS (index.css), so it
 // plays on the server-rendered page without waiting for JavaScript.

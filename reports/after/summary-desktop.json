@@ -1,0 +1,44 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "form": "desktop",
+    "perf": 100,
+    "a11y": 93,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.4 s",
+    "lcp": "0.7 s",
+    "tbt": "0 ms",
+    "cls": "0.004",
+    "bytes": "953 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/viboothi",
+    "form": "desktop",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.3 s",
+    "lcp": "0.3 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "821 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/products/special-javvathu-scented-viboothi",
+    "form": "desktop",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.3 s",
+    "lcp": "0.4 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "893 KiB",
+    "status": 1
+  }
+]

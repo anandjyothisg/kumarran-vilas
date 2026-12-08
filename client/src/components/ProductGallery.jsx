@@ -68,7 +68,7 @@ const ProductGallery = () => {
                   }}
                   aria-pressed={active}
                   className={`relative shrink-0 flex items-center gap-2 pl-1.5 pr-3 py-2.5 text-sm font-semibold transition-colors duration-200 ${
-                    active ? 'text-[#4a1610]' : 'text-[#8a6a52] hover:text-[#4a1610]'
+                    active ? 'text-[#4a1610]' : 'text-[#6f5240] hover:text-[#4a1610]'
                   }`}
                 >
                   <img
@@ -90,7 +90,7 @@ const ProductGallery = () => {
               );
             })}
           </div>
-          <p className="hidden sm:block shrink-0 pb-3 text-sm text-[#8a6a52] tabular-nums" aria-live="polite">
+          <p className="hidden sm:block shrink-0 pb-3 text-sm text-[#6f5240] tabular-nums" aria-live="polite">
             {products.length} {products.length === 1 ? 'product' : 'products'}
           </p>
         </div>

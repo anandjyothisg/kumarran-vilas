@@ -127,7 +127,7 @@ const Figure = ({ value, label }) => (
     className="flex flex-col-reverse justify-end bg-[#f6efe0] px-4 py-6 sm:px-8 sm:py-10 min-w-0"
     variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
   >
-    <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-[#8a6a52]">{label}</dt>
+    <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-[#6f5240]">{label}</dt>
     <dd className="font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.04em] text-[clamp(1.75rem,6.6vw,3.75rem)] tabular-nums whitespace-nowrap" style={{ color: INK }}>
       {value}
     </dd>

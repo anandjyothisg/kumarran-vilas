@@ -13,7 +13,8 @@
     "icons": "node scripts/generate-icons.mjs",
     "og-images": "node scripts/generate-og-images.mjs",
     "vercel-config": "node scripts/generate-vercel-config.mjs",
-    "verify:seo": "node scripts/verify-seo.mjs"
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "feed": "node scripts/generate-merchant-feed.mjs"
   },
   "dependencies": {
     "@react-router/node": "^7.18.7",

@@ -128,7 +128,8 @@ const Figure = ({ value, size, delay = 0.3 }) => {
     );
   }
   return (
-    <p className={`${cls} leading-none flex`} style={{ color: INK }} aria-label={value}>
+    <p className={`${cls} leading-none flex`} style={{ color: INK }}>
+      <span className="sr-only">{value}</span>
       {value.split('').map((d, i) => (
         <span key={i} aria-hidden="true" className="relative inline-block h-[1em] overflow-hidden">
           <m.span
@@ -155,7 +156,7 @@ const Bar = ({ delay }) => (
 const Proof = ({ proof, tagline, delay }) => (
   <m.div variants={textIn(delay)} className="mt-6">
     <p className="text-[13px] leading-snug font-semibold" style={{ color: INK }}>{proof}</p>
-    <p className="mt-1 text-[13px] text-[#8a6a52]">{tagline}</p>
+    <p className="mt-1 text-[13px] text-[#6f5240]">{tagline}</p>
   </m.div>
 );
 
@@ -188,14 +189,14 @@ const FeatureCard = () => (
           </div>
           <m.p variants={textIn(0.6)} className="mt-6 text-center text-[12.5px] font-semibold leading-snug" style={{ color: INK }}>
             Thiru. K. Sivagnana Nadar
-            <span className="block font-normal text-[#8a6a52]">Founder, 1940</span>
+            <span className="block font-normal text-[#6f5240]">Founder, 1940</span>
           </m.p>
         </m.div>
 
         {/* The chapter */}
         <div className="flex flex-col sm:justify-center p-6 sm:p-8 lg:p-12">
           <Figure value="1940" size="text-[clamp(3.75rem,13vw,6.25rem)] sm:text-[clamp(4rem,7vw,6.25rem)]" delay={0.35} />
-          <m.p variants={textIn(0.45)} className="mt-2 text-[13px] font-semibold text-[#8a6a52]">The year it all began</m.p>
+          <m.p variants={textIn(0.45)} className="mt-2 text-[13px] font-semibold text-[#6f5240]">The year it all began</m.p>
           <div className="mt-6"><Bar delay={0.6} /></div>
           <m.h3 variants={textIn(0.55)} className="mt-5 text-[1.5rem] sm:text-[1.75rem] font-bold leading-tight" style={{ color: INK }}>
             Founded in 1940
@@ -218,7 +219,7 @@ const SideCard = ({ className = '', tone, figure, figureNote, title, description
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 pt-1">
           <Figure value={figure} size="text-[clamp(2.75rem,11vw,3.75rem)] lg:text-[3.5rem]" />
-          <m.p variants={textIn(0.4)} className="mt-2 text-[13px] font-semibold text-[#8a6a52]">{figureNote}</m.p>
+          <m.p variants={textIn(0.4)} className="mt-2 text-[13px] font-semibold text-[#6f5240]">{figureNote}</m.p>
         </div>
         <m.div
           variants={unveil}

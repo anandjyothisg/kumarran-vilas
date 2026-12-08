@@ -46,18 +46,18 @@ const ProductCard = ({ product, priority = false }) => {
 
         {/* Name and price */}
         <div className="pt-3 flex-1 flex flex-col">
-          <p className="text-[11px] sm:text-xs font-medium text-[#8a6a52]">{product.subcategory}</p>
+          <p className="text-[11px] sm:text-xs font-medium text-[#6f5240]">{product.subcategory}</p>
           <h3 className="mt-0.5 text-[0.875rem] sm:text-[0.9375rem] font-semibold leading-snug text-[#4a1610] line-clamp-2">
             {name}
           </h3>
           <p className="mt-auto pt-2 flex items-baseline justify-between gap-2">
             {lowest !== null ? (
               <span className="flex items-baseline gap-1 text-[#4a1610]">
-                {product.mrp.length > 1 && <span className="text-[11px] text-[#8a6a52]">from</span>}
+                {product.mrp.length > 1 && <span className="text-[11px] text-[#6f5240]">from</span>}
                 <span className="text-base sm:text-lg font-bold tabular-nums tracking-[-0.01em]">{formatInr(lowest)}</span>
               </span>
             ) : (
-              <span className="text-[13px] font-medium text-[#8a6a52]">Price on request</span>
+              <span className="text-[13px] font-medium text-[#6f5240]">Price on request</span>
             )}
             <span aria-hidden="true" className="text-[#4a1610] transition-transform duration-300 group-hover:translate-x-1">→</span>
           </p>

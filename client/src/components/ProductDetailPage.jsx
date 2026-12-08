@@ -191,7 +191,7 @@ const ProductDetailPage = ({ product }) => {
               <m.div variants={rise} className="mt-5">
                 <div className="flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[12px] font-semibold text-[#8a6a52]">MRP{pack.size ? ` · ${pack.size}` : ''}</p>
+                    <p className="text-[12px] font-semibold text-[#6f5240]">MRP{pack.size ? ` · ${pack.size}` : ''}</p>
                     <div className="relative h-[3.25rem] overflow-hidden">
                       <AnimatePresence mode="popLayout" initial={false}>
                         <m.p
@@ -208,7 +208,7 @@ const ProductDetailPage = ({ product }) => {
                       </AnimatePresence>
                     </div>
                   </div>
-                  <p className="pb-2 text-[12px] text-[#8a6a52] text-right">As printed on the pack</p>
+                  <p className="pb-2 text-[12px] text-[#6f5240] text-right">As printed on the pack</p>
                 </div>
 
                 {packs.length > 1 && (
@@ -230,7 +230,7 @@ const ProductDetailPage = ({ product }) => {
                             }`}
                           >
                             <span className="block text-sm font-semibold leading-tight">{p.size ?? 'Per pack'}</span>
-                            <span className={`block text-[12.5px] tabular-nums ${active ? 'text-[#f3dfa6]' : 'text-[#8a6a52]'}`}>{formatInr(p.price)}</span>
+                            <span className={`block text-[12.5px] tabular-nums ${active ? 'text-[#f3dfa6]' : 'text-[#6f5240]'}`}>{formatInr(p.price)}</span>
                           </button>
                         );
                       })}
@@ -273,7 +273,7 @@ const ProductDetailPage = ({ product }) => {
                 Order on WhatsApp
               </m.a>
               {pack && (
-                <p className="mt-2 text-center text-[13px] text-[#8a6a52] tabular-nums">
+                <p className="mt-2 text-center text-[13px] text-[#6f5240] tabular-nums">
                   {qty} × {pack.size ?? 'pack'} · {formatInr(total)} at MRP · we confirm delivery on WhatsApp
                 </p>
               )}
@@ -293,7 +293,7 @@ const ProductDetailPage = ({ product }) => {
                   <IconShare className="w-4 h-4" /> Share
                 </button>
               </div>
-              <p className="mt-2 min-h-5 text-center text-sm text-[#8a6a52]" role="status">{shareStatus}</p>
+              <p className="mt-2 min-h-5 text-center text-sm text-[#6f5240]" role="status">{shareStatus}</p>
             </m.div>
 
             {/* Proof */}
@@ -305,7 +305,7 @@ const ProductDetailPage = ({ product }) => {
                     <Icon className="w-5 h-5 mt-0.5 shrink-0 text-[#a77b2b]" />
                     <span>
                       <span className="block text-sm font-bold" style={{ color: INK }}>{item.title}</span>
-                      <span className="block text-[12.5px] leading-snug text-[#8a6a52]">{item.note}</span>
+                      <span className="block text-[12.5px] leading-snug text-[#6f5240]">{item.note}</span>
                     </span>
                   </li>
                 );
@@ -377,13 +377,13 @@ const ProductDetailPage = ({ product }) => {
             <dl className="mt-4 divide-y divide-dashed divide-[#4a1610]/15">
               {packs.length > 0 && (
                 <div className="flex justify-between gap-6 py-2.5">
-                  <dt className="text-sm text-[#8a6a52]">Pack sizes</dt>
+                  <dt className="text-sm text-[#6f5240]">Pack sizes</dt>
                   <dd className="text-sm font-semibold text-right" style={{ color: INK }}>{packs.map((p) => p.size ?? 'Per pack').join(', ')}</dd>
                 </div>
               )}
               {Object.entries(specs).map(([label, value]) => (
                 <div key={label} className="flex justify-between gap-6 py-2.5">
-                  <dt className="text-sm text-[#8a6a52]">{label}</dt>
+                  <dt className="text-sm text-[#6f5240]">{label}</dt>
                   <dd className="text-sm font-semibold text-right" style={{ color: INK }}>{value}</dd>
                 </div>
               ))}
