@@ -1,0 +1,17 @@
+/* Variant C, marigold plus tulsi: livelier orange-yellow accent with green used visibly for trust cues. */
+@theme {
+  --color-accent: #e8890c;         /* marigold */
+  --color-accent-strong: #95500a;
+  --color-accent-soft: #fde2b4;
+  --color-highlight: #f5c230;
+  --color-gold-line: #e0a424;
+  --color-gold-deep: #a8650a;
+  --color-proof-icon: #2b7a3d;     /* tulsi */
+  --color-success: #2b7a3d;
+  --color-danger: #b5523f;
+  --color-danger-strong: #8f3d30;
+  --color-ink-hover: #95500a;
+  --color-focus: #95500a;
+  --color-chat: #95500a;
+  --color-chat-hover: #ad6110;
+}

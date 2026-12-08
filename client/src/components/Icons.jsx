@@ -121,10 +121,10 @@ export const IconYouTube = (p) => (
 /** Small connection-status dot used by the chat widget. */
 export const IconStatusDot = ({ className = '', tone = 'idle' }) => {
   const fill = {
-    connected: 'var(--color-sky-500)',
-    error: '#C0554F',
-    testing: 'var(--color-accent-500)',
-    idle: '#B9B4AE',
+    connected: 'var(--color-success)',
+    error: 'var(--color-danger)',
+    testing: 'var(--color-accent)',
+    idle: 'var(--color-idle)',
   }[tone];
   return (
     <svg viewBox="0 0 8 8" className={className} aria-hidden="true">

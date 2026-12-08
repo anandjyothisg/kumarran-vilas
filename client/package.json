@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build && node scripts/postbuild.mjs",
-    "lint": "eslint .",
+    "lint": "eslint . && node scripts/check-hex.mjs",
     "preview": "node scripts/serve-build.mjs",
     "images:manifest": "node scripts/image-manifest.mjs",
     "optimize-images": "node scripts/optimize-images.mjs",
@@ -39,6 +39,9 @@
     "eslint-plugin-react-refresh": "^0.4.19",
     "globals": "^15.15.0",
     "node-html-parser": "^9.0.16",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.65.2",
+    "pngjs": "^7.0.0",
     "puppeteer-core": "^26.0.0",
     "sharp": "^0.35.5",
     "vite": "^6.2.0"

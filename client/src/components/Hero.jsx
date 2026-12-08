@@ -121,7 +121,7 @@ const Hero = () => {
               key={index}
               type="button"
               onClick={() => goTo(index)}
-              className="p-2 group focus-visible:outline-none"
+              className="flex min-h-11 items-center px-2 group focus-visible:outline-none"
               aria-label={`Show banner ${index + 1}`}
               aria-current={index === currentSlide ? 'true' : undefined}
             >

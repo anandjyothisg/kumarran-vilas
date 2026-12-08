@@ -1,20 +1,20 @@
 /* Rani chat panel — loaded with the panel chunk, not on page load. */
 .chat-maroon {
-  background: linear-gradient(135deg, #742D20, #823729);
+  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover));
 }
 
 .chat-header {
   background:
     radial-gradient(circle at 20% 50%, rgba(204, 180, 51, 0.12) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, #742D20, #823729, #69291D);
+    linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), var(--color-chat));
 }
 
 .chat-messages {
   background:
     radial-gradient(circle at 20% 80%, rgba(204, 180, 51, 0.05) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.05) 0%, transparent 50%),
-    linear-gradient(to bottom, #FDFBF4, #F9F2D8);
+    linear-gradient(to bottom, var(--color-chat-ground-top), var(--color-chat-ground-bottom));
   overscroll-behavior: contain;
 }
 
@@ -25,39 +25,39 @@
   background: rgba(204, 180, 51, 0.1);
 }
 .chat-messages::-webkit-scrollbar-thumb {
-  background: #742D20;
+  background: var(--color-chat);
   border-radius: 3px;
 }
 
 .chat-bubble-user {
-  background: linear-gradient(135deg, #742D20, #823729);
+  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover));
 }
 
 .chat-bubble-ai {
-  background: linear-gradient(135deg, #D4BE45, #D3A044);
-  color: #4A1C13;
+  background: linear-gradient(135deg, var(--color-chat-gold-from), var(--color-chat-gold-to));
+  color: var(--color-chat-on-gold);
 }
 
 .chat-bubble-error {
-  background: linear-gradient(135deg, #B84A4A, #9A3B3B);
+  background: linear-gradient(135deg, var(--color-danger), var(--color-danger-strong));
 }
 
 .chat-typing {
-  background: #E8DAA1;
-  color: #742D20;
+  background: var(--color-chat-line);
+  color: var(--color-chat);
 }
 
 .chat-input-bar {
-  background: linear-gradient(to right, #fffbeb, #fefce8);
+  background: linear-gradient(to right, var(--color-chat-note-from), var(--color-chat-note-to));
 }
 
 .chat-input {
-  border: 1px solid #d6d3d1;
-  background: #FAFAF9;
+  border: 1px solid var(--color-chat-field-border);
+  background: var(--color-chat-field-bg);
 }
 
 .chat-input:focus {
-  border-color: #742D20;
+  border-color: var(--color-chat);
   box-shadow: 0 0 0 3px rgba(116, 45, 32, 0.15);
   outline: none;
 }

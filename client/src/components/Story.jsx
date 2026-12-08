@@ -3,14 +3,14 @@ import { Link } from 'react-router';
 import { m, animate, useInView, useReducedMotion } from 'motion/react';
 import { EASE_OUT, VIEWPORT } from './motion-tokens';
 
-const INK = '#4a1610';
+const INK = 'var(--color-ink)';
 
 /*
   Our Story as an editorial chapter on ivory paper: the story set beside a
   heading that holds while you read, and the four figures that sum it up.
 */
 const Story = () => (
-  <section id="story" aria-labelledby="story-title" className="bg-[#fbf7ee] py-24 lg:py-36 px-4 sm:px-6 lg:px-8 overflow-hidden">
+  <section id="story" aria-labelledby="story-title" className="bg-paper py-24 lg:py-36 px-4 sm:px-6 lg:px-8 overflow-hidden">
     <div className="max-w-7xl mx-auto">
       {/* ---------- Heading ---------- */}
       <m.div
@@ -56,7 +56,7 @@ const Story = () => (
             </m.h3>
             <m.span
               aria-hidden="true"
-              className="mt-6 block h-[3px] w-14 origin-left bg-[#c9a24b]"
+              className="mt-6 block h-[3px] w-14 origin-left bg-gold-line"
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={VIEWPORT}
@@ -91,7 +91,7 @@ const Story = () => (
 
       {/* ---------- The figures ---------- */}
       <m.dl
-        className="mt-20 lg:mt-28 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[4px] overflow-hidden bg-[#4a1610]/10 ring-1 ring-[#4a1610]/10"
+        className="mt-20 lg:mt-28 grid grid-cols-2 lg:grid-cols-4 gap-px rounded-[4px] overflow-hidden bg-ink/10 ring-1 ring-ink/10"
         initial="hidden"
         whileInView="show"
         viewport={VIEWPORT}
@@ -115,7 +115,7 @@ const para = {
 const P = ({ to, children }) => (
   <Link
     to={to}
-    className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-[#8f1d16] hover:decoration-[#8f1d16]"
+    className="font-semibold text-ink underline decoration-gold-line decoration-[1.5px] underline-offset-[5px] transition-colors hover:text-ink-hover hover:decoration-ink-hover"
   >
     {children}
   </Link>
@@ -124,10 +124,10 @@ const P = ({ to, children }) => (
 const Figure = ({ value, label }) => (
   // label (dt) comes first in the markup; the figure is shown above it
   <m.div
-    className="flex flex-col-reverse justify-end bg-[#f6efe0] px-4 py-6 sm:px-8 sm:py-10 min-w-0"
+    className="flex flex-col-reverse justify-end bg-paper-cream px-4 py-6 sm:px-8 sm:py-10 min-w-0"
     variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_OUT } } }}
   >
-    <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-[#6f5240]">{label}</dt>
+    <dt className="mt-3 text-sm sm:text-[0.9375rem] font-semibold text-muted">{label}</dt>
     <dd className="font-[family-name:var(--font-display)] font-bold leading-none tracking-[-0.04em] text-[clamp(1.75rem,6.6vw,3.75rem)] tabular-nums whitespace-nowrap" style={{ color: INK }}>
       {value}
     </dd>
@@ -139,10 +139,16 @@ const CountUp = ({ to, suffix = '' }) => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -10% 0px' });
   const reduce = useReducedMotion();
-  const [n, setN] = useState(reduce ? to : 0);
+  // Always starts at 0 so the server HTML and the first client render agree;
+  // visitors who prefer reduced motion jump straight to the final value.
+  const [n, setN] = useState(0);
 
   useEffect(() => {
-    if (!inView || reduce) return undefined;
+    if (reduce) {
+      setN(to);
+      return undefined;
+    }
+    if (!inView) return undefined;
     const controls = animate(0, to, { duration: 1.6, ease: EASE_OUT, onUpdate: (v) => setN(Math.round(v)) });
     return () => controls.stop();
   }, [inView, reduce, to]);

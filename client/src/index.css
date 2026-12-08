@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./palette.css";
 
 /* Plus Jakarta Sans, variable weight, Latin subset, self-hosted (SIL OFL, see
    assets/fonts/OFL-LICENSE.txt). Preloaded in root.jsx. */
@@ -25,8 +26,8 @@
   /* One family for everything. The old "Clarkson" display font was never loaded
      (no font file, unknown licence), so headings were silently rendering in
      Helvetica/Arial. */
-  --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  --font-body: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+  --font-body: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Nirmala UI", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
   --font-sans: var(--font-body);
 
   /* Heritage maroon — anchored on the established brand color #791603.
@@ -108,6 +109,7 @@
   --color-accent-600: #E0A916;
   --color-accent-metal: #C9A24B;
 
+
   /* Sharper corners site-wide — every rounded-md/lg/xl/2xl/3xl class
      automatically shrinks, no className changes needed. */
   --radius-md: 0.25rem;
@@ -162,33 +164,29 @@ body {
   text-transform: uppercase;
 }
 .t-h2 {
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.45rem + 0.9vw, 2.125rem); /* 28px at 320 to 34px at 1200+ */
   line-height: 1.2;
   font-weight: 600;
   letter-spacing: -0.015em;
 }
 .t-body {
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
   line-height: 1.65;
   font-weight: 400;
-}
-@media (min-width: 768px) {
-  .t-h2 { font-size: 2.125rem; }
-  .t-body { font-size: 1rem; }
 }
 
 /* Primary action button — flat, solid and calm. No gradient or glow: the
    colour alone carries it, which reads cleaner and more professional. */
 .btn-sky {
-  background-color: var(--color-sky-600);
+  background-color: var(--color-accent-strong);
   color: #fff;
   transition: background-color 160ms var(--ease-snappy);
 }
 .btn-sky:hover {
-  background-color: var(--color-sky-700);
+  background-color: color-mix(in srgb, var(--color-accent-strong) 82%, black);
 }
 .btn-sky:focus-visible {
-  outline: 2px solid var(--color-sky-700);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -197,21 +195,30 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ------------------------------------------------------------------
-   Brand curtain: at most once per session, home page only, ~600 ms.
-   `html.splash` is set by a tiny inline script before first paint
-   (root.jsx) and never exists in the server-rendered HTML. It fades out
-   by CSS alone, so it cannot block content if scripts fail.
+   Original loading animation (components/Splash.jsx). `html.splash` is set
+   by a tiny inline script before first paint (root.jsx) and never exists in the
+   server-rendered HTML. Until the React overlay mounts, a cover in the same gold
+   as the loading screen avoids a flash of page. It removes itself by CSS after
+   4.5 s even if JavaScript never loads, so it can not trap anyone.
    ------------------------------------------------------------------ */
+html.splash { overflow: hidden; }
 html.splash body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 200;
-  background: #4a1610 url("/images/logo_foot.webp") center / min(70vw, 260px) auto no-repeat;
-  animation: splash-out 0.2s ease 0.4s forwards;
+  z-index: 90;
+  background: radial-gradient(circle at center, #ece0c4 0%, #ece0c4 50%, #b59e56 100%);
+  animation: splash-out 0.3s ease 4.5s forwards;
 }
 @keyframes splash-out {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+/* The site slides in from the right as the loading screen slides out. */
+html.splash-slide .site-slide { animation: site-in 0.8s ease-in-out backwards; }
+html.splash-slide body { overflow-x: clip; }
+@keyframes site-in {
+  from { transform: translateX(100%); }
+  to { transform: none; }
 }
 
 /* The shop's name rises letter by letter. Pure CSS, so it plays on the
@@ -236,29 +243,68 @@ html.splash body::before {
   line-height: 1.2;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #4a1610;
+  color: var(--color-ink);
 }
 .prose-page h3 {
   margin-top: 1.75rem;
   font-size: 1.125rem;
   line-height: 1.35;
   font-weight: 700;
-  color: #4a1610;
+  color: var(--color-ink);
 }
 .prose-page h3 + p { margin-top: 0.5rem; }
 .prose-page a:not(.btn-plain) {
+  overflow-wrap: anywhere;
   font-weight: 600;
-  color: #4a1610;
+  color: var(--color-ink);
   text-decoration: underline;
-  text-decoration-color: #c9a24b;
+  text-decoration-color: var(--color-gold-line);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
-.prose-page a:not(.btn-plain):hover { color: #8f1d16; }
+.prose-page a:not(.btn-plain):hover { color: var(--color-ink-hover); }
+/* Comfortable touch size for links inside tables. */
+@media (pointer: coarse) {
+  .prose-page td a, .prose-page th a { display: inline-block; padding-block: 0.55rem; }
+}
 .prose-page ul { list-style: disc; padding-left: 1.25rem; }
 .prose-page ul > li + li { margin-top: 0.4rem; }
 .prose-page table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
-.prose-page caption { text-align: left; padding-bottom: 0.5rem; color: #6f5240; font-size: 0.875rem; }
+.prose-page caption { text-align: left; padding-bottom: 0.5rem; color: var(--color-muted); font-size: 0.875rem; }
 .prose-page th, .prose-page td { padding: 0.55rem 0.75rem 0.55rem 0; text-align: left; vertical-align: top; border-bottom: 1px dashed rgb(74 22 16 / 0.2); }
-.prose-page thead th { color: #6f5240; font-weight: 600; border-bottom-style: solid; }
+.prose-page thead th { color: var(--color-muted); font-weight: 600; border-bottom-style: solid; }
 .prose-page td.num, .prose-page th.num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; }
+
+/* ------------------------------------------------------------------
+   Polish layer: consistent focus, text wrapping, print.
+   ------------------------------------------------------------------ */
+/* One focus ring for anything that does not draw its own (zero specificity,
+   so any component's own focus style still wins). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+/* text-wrap: balance (headings) and pretty (paragraphs) were tried and REMOVED:
+   on the throttled mobile run they added 100 to 400 ms of layout work and a
+   0.128 layout shift when the web font swaps in. Revisit when the fonts are
+   preloaded with a zero-shift fallback on every page and re-measure. */
+/* Selected text uses the soft accent. */
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+/* Prices and quantities line up in columns. */
+table, output { font-variant-numeric: tabular-nums; }
+
+@media print {
+  header, footer, nav[aria-label="Quick navigation"], iframe, button, .no-print, a[href="#main"] { display: none !important; }
+  html, body { background: #fff !important; }
+  * { animation: none !important; transition: none !important; box-shadow: none !important; }
+  main { padding: 0 !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  /* Show where a link goes only for external contact links. */
+  a[href^="tel:"]::after, a[href^="mailto:"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+  img { max-width: 100% !important; break-inside: avoid; }
+  table, tr { break-inside: avoid; }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,18 @@
+/* Variant B, turmeric-led (recommended): turmeric/saffron lead accent, tulsi for trust and status,
+   maroon kept only as ink, headings and the brand surfaces. */
+@theme {
+  --color-accent: #d9961a;         /* turmeric */
+  --color-accent-strong: #8a5a00;  /* text-safe turmeric-brown */
+  --color-accent-soft: #fbe7b0;
+  --color-highlight: #f2b134;      /* saffron: card hover ring, selection */
+  --color-gold-line: #d4a22a;
+  --color-gold-deep: #b07a10;
+  --color-proof-icon: #2e6b3b;     /* tulsi: trust cues */
+  --color-success: #2e6b3b;
+  --color-danger: #b5523f;
+  --color-danger-strong: #8f3d30;
+  --color-ink-hover: #8a5a00;
+  --color-focus: #8a5a00;
+  --color-chat: #8a5a00;          /* turmeric-brown launcher and header (white text, 6.4:1) */
+  --color-chat-hover: #a56a00;
+}

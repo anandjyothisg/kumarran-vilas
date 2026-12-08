@@ -33,10 +33,10 @@ export default function Category() {
   const others = categories.filter((c) => c.key !== category.key);
 
   return (
-    <div className="bg-[#fffcf5]">
+    <div className="bg-paper-pale">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-16 lg:pt-8 lg:pb-24">
         <Breadcrumbs trail={trailFor(category)} className="mb-6" />
-        <h1 className="font-[family-name:var(--font-display)] text-[1.875rem] sm:text-[2.5rem] font-bold leading-[1.1] tracking-[-0.025em] text-[#4a1610]">
+        <h1 className="font-[family-name:var(--font-display)] text-[1.875rem] sm:text-[2.5rem] font-bold leading-[1.1] tracking-[-0.025em] text-ink">
           {category.h1}
         </h1>
         <div className="mt-5 max-w-3xl space-y-4 text-[1.0625rem] leading-relaxed text-stone-700">
@@ -45,7 +45,7 @@ export default function Category() {
           ))}
         </div>
 
-        <h2 className="mt-12 text-xl font-bold text-[#4a1610]">
+        <h2 className="mt-12 text-xl font-bold text-ink">
           {items.length} {items.length === 1 ? 'product' : 'products'} in this range
         </h2>
         <ul className="mt-6 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-12">
@@ -56,17 +56,17 @@ export default function Category() {
           ))}
         </ul>
 
-        <h2 className="mt-16 text-xl font-bold text-[#4a1610]">More from Palani Kumarran Vilas</h2>
+        <h2 className="mt-16 text-xl font-bold text-ink">More from Palani Kumarran Vilas</h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
           {others.map((c) => (
             <li key={c.key}>
-              <Link to={c.path} className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4 hover:text-[#8f1d16]">
+              <Link to={c.path} className="font-semibold text-ink underline decoration-gold-line decoration-2 underline-offset-4 hover:text-ink-hover">
                 {c.name}
               </Link>
             </li>
           ))}
           <li>
-            <Link to="/products" className="font-semibold text-[#4a1610] underline decoration-[#c9a24b] decoration-2 underline-offset-4 hover:text-[#8f1d16]">
+            <Link to="/products" className="font-semibold text-ink underline decoration-gold-line decoration-2 underline-offset-4 hover:text-ink-hover">
               All products
             </Link>
           </li>

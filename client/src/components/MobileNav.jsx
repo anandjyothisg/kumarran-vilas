@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router';
 import { IconHome, IconGrid, IconWhatsApp, IconPhone, IconPin } from './Icons';
 import { SITE, whatsappLink } from '../config/site.js';
+import { getProductBySlug, productName } from '../data/products.js';
 import { track } from '../lib/analytics.js';
 
 /**
@@ -11,29 +12,32 @@ const MobileNav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
   const onProducts = pathname === '/products';
+  // On a product page the Enquire button opens WhatsApp already naming that product.
+  const product = pathname.startsWith('/products/') ? getProductBySlug(pathname.slice('/products/'.length)) : undefined;
+  const enquiry = whatsappLink(product ? `Hello ${SITE.shortName}, I would like to ask about ${productName(product)}.` : undefined);
 
   const itemClass =
     'flex flex-1 flex-col items-center justify-center gap-1 min-h-14 py-2 text-xs font-medium transition-[color,transform] duration-150 active:scale-90';
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-sky-200/70 bg-white/95"
+      className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-accent-soft bg-white/95"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       aria-label="Quick navigation"
     >
       <div className="flex items-stretch">
-        <Link to="/" className={`${itemClass} ${onHome ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onHome ? 'page' : undefined}>
+        <Link to="/" className={`${itemClass} ${onHome ? 'text-accent-strong' : 'text-stone-600'}`} aria-current={onHome ? 'page' : undefined}>
           <IconHome className="w-[22px] h-[22px]" />
           <span>Home</span>
         </Link>
 
-        <Link to="/products" className={`${itemClass} ${onProducts ? 'text-sky-700' : 'text-stone-600'}`} aria-current={onProducts ? 'page' : undefined}>
+        <Link to="/products" className={`${itemClass} ${onProducts ? 'text-accent-strong' : 'text-stone-600'}`} aria-current={onProducts ? 'page' : undefined}>
           <IconGrid className="w-[22px] h-[22px]" />
           <span>Products</span>
         </Link>
 
         <a
-          href={whatsappLink()}
+          href={enquiry}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('order_whatsapp', { place: 'mobile_nav' })}
