@@ -1,0 +1,4 @@
+ -> HTTP/1.1 200 OK | title: <title>Palani Kumarran Vilas — Viboothi Stores | h1: 0 | bytes: 3162 | JSON-LD: 0
+product/1 -> HTTP/1.1 200 OK | title: <title>Palani Kumarran Vilas — Viboothi Stores | h1: 0 | bytes: 3162 | JSON-LD: 0
+product/99 -> HTTP/1.1 200 OK | title: <title>Palani Kumarran Vilas — Viboothi Stores | h1: 0 | bytes: 3162 | JSON-LD: 0
+does-not-exist -> HTTP/1.1 200 OK | title: <title>Palani Kumarran Vilas — Viboothi Stores | h1: 0 | bytes: 3162 | JSON-LD: 0

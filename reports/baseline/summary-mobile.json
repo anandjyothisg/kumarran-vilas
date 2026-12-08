@@ -1,0 +1,58 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "form": "mobile",
+    "perf": 83,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "2.2 s",
+    "lcp": "4.0 s",
+    "tbt": "110 ms",
+    "cls": "0.001",
+    "bytes": "2402 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/product/1",
+    "form": "mobile",
+    "perf": 63,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "2.0 s",
+    "lcp": "11.7 s",
+    "tbt": "230 ms",
+    "cls": "0.001",
+    "bytes": "2735 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/product/13",
+    "form": "mobile",
+    "perf": 82,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "2.4 s",
+    "lcp": "2.5 s",
+    "tbt": "260 ms",
+    "cls": "0.001",
+    "bytes": "2735 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/does-not-exist",
+    "form": "mobile",
+    "perf": 85,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 69,
+    "fcp": "2.1 s",
+    "lcp": "2.8 s",
+    "tbt": "150 ms",
+    "cls": "0.001",
+    "bytes": "2800 KiB",
+    "status": 1
+  }
+]

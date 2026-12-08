@@ -1,0 +1,30 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "form": "desktop",
+    "perf": 90,
+    "a11y": 93,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.9 s",
+    "lcp": "1.1 s",
+    "tbt": "70 ms",
+    "cls": "0.008",
+    "bytes": "3033 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4173/product/1",
+    "form": "desktop",
+    "perf": 80,
+    "a11y": 96,
+    "bp": 100,
+    "seo": 100,
+    "fcp": "0.8 s",
+    "lcp": "2.4 s",
+    "tbt": "70 ms",
+    "cls": "0.005",
+    "bytes": "3173 KiB",
+    "status": 1
+  }
+]
