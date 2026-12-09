@@ -136,7 +136,22 @@ export default function Checkout() {
     }
   };
 
-  if (ready && lines.length === 0 && !state.busy) {
+  // The cart lives in the browser, so the server-rendered page cannot know whether it is empty. It shows
+  // the heading and a reserved area (no layout shift when the real content arrives).
+  if (!ready) {
+    return (
+      <div className="min-h-[70dvh] bg-gradient-to-b from-amber-50 to-amber-100">
+        <div className="mx-auto max-w-6xl px-4 pb-24 pt-5 sm:px-6 lg:px-8 lg:pb-28 lg:pt-8">
+          <Breadcrumbs trail={trail} className="mb-6" />
+          <h1 className="font-[family-name:var(--font-display)] text-[1.875rem] font-bold leading-[1.1] tracking-[-0.025em] text-ink sm:text-[2.5rem]">Checkout</h1>
+          <DemoBanner className="mt-4" />
+          <p className="mt-6 min-h-[110dvh] text-stone-700">Loading your cart…</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (lines.length === 0 && !state.busy) {
     return (
       <div className="min-h-[70dvh] bg-gradient-to-b from-amber-50 to-amber-100">
         <div className="mx-auto max-w-3xl px-4 pb-20 pt-8">

@@ -101,3 +101,13 @@ Each old URL must give exactly one 301 to a real page. The full list is in `redi
 | F9 | Run Google's Rich Results Test and PageSpeed Insights on `/` and one product page (could not be run offline). | Owner only |
 | F10 | Two weeks of clean traffic: retire the old PHP hosting. | Owner only |
 | F11 | Analytics and consent notice decision (GA4 is off by default). | Owner only (decision with lawyer) |
+
+## G. Shop decisions (added with the cart and checkout UI)
+
+| # | Step | Who |
+|---|---|---|
+| G1 | Choose `COMMERCE_MODE`: `demo` (default: the shop works but takes no orders, banner everywhere), `whatsapp` (checkout opens WhatsApp with the order written out; works today, nothing to connect), or `live` (not connected: needs an order API and payment gateway). Set it in `client/src/config/site.js` (`commerce.mode`) or as the build variable `VITE_COMMERCE_MODE` in the hosting project. Recommendation for launch day: `whatsapp`. | Owner only (decision), then Needs Claude Code |
+| G2 | Supply delivery options and charges, payment options, any prepaid discount wording and any minimum order (`commerce.shippingOptions`, `paymentOptions`, `prepaidDiscountLabel`, `minimumOrder` in `site.js`). Values: `<TODO owner>`. | Owner only (facts), then Needs Claude Code |
+| G3 | Rewrite `/faq`, `/shipping` and `/returns` so they describe how ordering really works in the chosen mode (they currently say there is no online checkout). | Owner only (facts), then Needs Claude Code |
+| G4 | Run `npm run test:e2e` in `client/` after any change to the shop. | Needs Claude Code |
+| G5 | For `live`: a developer connects an order API and Razorpay or Cashfree as described in `docs/COMMERCE_UI.md`. Never trust prices from the browser. | Owner only (accounts), Needs Claude Code (integration) |

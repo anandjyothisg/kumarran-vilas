@@ -37,7 +37,7 @@ export default function Cart() {
             <Button variant="primary" size="lg" to="/products" className="mt-5">Browse products</Button>
             <h2 className="mt-12 text-xl font-bold text-ink">You may like</h2>
             <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {suggestions.map((p) => <li key={p.id}><ProductCard product={p} /></li>)}
+              {suggestions.map((p, i) => <li key={p.id}><ProductCard product={p} priority={i < 2} /></li>)}
             </ul>
           </div>
         ) : (

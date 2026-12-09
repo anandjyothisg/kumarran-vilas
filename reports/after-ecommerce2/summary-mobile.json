@@ -1,0 +1,30 @@
+[
+  {
+    "url": "http://localhost:4411/cart",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 66,
+    "fcp": "1.3 s",
+    "lcp": "1.3 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "800 KiB",
+    "status": 1
+  },
+  {
+    "url": "http://localhost:4411/checkout",
+    "form": "mobile",
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 66,
+    "fcp": "1.1 s",
+    "lcp": "1.1 s",
+    "tbt": "0 ms",
+    "cls": "0",
+    "bytes": "710 KiB",
+    "status": 1
+  }
+]

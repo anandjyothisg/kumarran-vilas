@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { formatInr } from '../../data/products.js';
-import { setDrawerOpen, useCart } from '../../commerce/cart.js';
+import { getDrawerOpener, setDrawerOpen, useCart } from '../../commerce/cart.js';
 import { IconClose } from '../Icons';
 import { Button } from '../ui';
 import CartLines from './CartLines';
@@ -16,7 +16,6 @@ const FOCUSABLE = 'a[href],button:not([disabled]),input,select,textarea,[tabinde
 const CartDrawer = () => {
   const { lines, count, subtotal } = useCart();
   const ref = useRef(null);
-  const opener = useRef(typeof document === 'undefined' ? null : document.activeElement);
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const first = useRef(pathname);
@@ -44,9 +43,13 @@ const CartDrawer = () => {
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     };
     document.addEventListener('keydown', onKey);
-    const returnTo = opener.current;
+    // focus must not leave the dialog by any route (Safari's Tab skips links, so Tab alone is not enough)
+    const onFocusIn = (e) => { if (!el.contains(e.target)) el.querySelector('[data-autofocus]')?.focus(); };
+    document.addEventListener('focusin', onFocusIn);
+    const returnTo = getDrawerOpener();
     return () => {
       document.removeEventListener('keydown', onKey);
+      document.removeEventListener('focusin', onFocusIn);
       document.documentElement.style.overflow = prev;
       if (returnTo && document.contains(returnTo)) returnTo.focus();
     };

@@ -34,7 +34,7 @@ const MobileNav = () => {
           <span>Products</span>
         </Link>
 
-        <button type="button" onClick={() => setDrawerOpen(true)} className={`${itemClass} relative text-stone-600`} aria-haspopup="dialog" aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart, empty'}>
+        <button type="button" onClick={(e) => setDrawerOpen(true, e.currentTarget)} className={`${itemClass} relative text-stone-600`} aria-haspopup="dialog" aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart, empty'}>
           <span className="relative">
             <IconCart className="w-[22px] h-[22px]" />
             <span data-testid="cart-count-mobile" aria-hidden="true" className={`absolute -right-2 -top-1.5 grid min-w-[1.125rem] place-items-center rounded-full bg-ink px-1 text-[10px] font-bold leading-[1.125rem] text-paper tabular-nums ${count > 0 ? '' : 'hidden'}`}>{count > 99 ? '99+' : count}</span>

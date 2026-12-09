@@ -24,7 +24,7 @@ const CartButton = ({ className = '' }) => {
     return <Link to="/cart" className={cls} aria-label={label}>{badge}</Link>;
   }
   return (
-    <button type="button" className={cls} aria-label={label} aria-haspopup="dialog" onClick={() => setDrawerOpen(true)}>
+    <button type="button" className={cls} aria-label={label} aria-haspopup="dialog" onClick={(e) => setDrawerOpen(true, e.currentTarget)}>
       {badge}
     </button>
   );

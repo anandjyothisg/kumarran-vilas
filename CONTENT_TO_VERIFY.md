@@ -26,6 +26,17 @@ Nothing below has been invented. Each item is either missing from the repo, unve
 | 18 | **Analytics**: want it? Which tool? | `.env` `VITE_GA_ID`, `lib/analytics.js` | Off. |
 | 19 | **Delivery of the leaked Groq key**: confirm it was rotated | Groq console | Unknown (from PROJECT_KNOWLEDGE.md). |
 
+## Shop (cart and checkout, `docs/COMMERCE_UI.md`)
+
+| # | What | Where in code | Effect until supplied |
+|---|---|---|---|
+| S1 | **Which mode to ship**: `demo` (shows the shop, takes no orders), `whatsapp` (order message opens WhatsApp) or `live` (needs a developer, an order API and a payment provider) | `config/site.js` `commerce.mode` or env `VITE_COMMERCE_MODE` | `demo`, with a banner on every shop screen |
+| S2 | **Delivery options and charges**: names, price (0 for free), expected time, free-delivery threshold | `commerce.shippingOptions`, `commerce.minimumOrder` | Checkout says "confirmed by us after you place the order" |
+| S3 | **Payment options**: online prepaid, cash on delivery, others; any prepaid discount wording | `commerce.paymentOptions`, `commerce.prepaidDiscountLabel` | Checkout says "confirmed by us after you place the order"; no discount is promoted |
+| S4 | **Policy text** must match the shop: `/faq`, `/shipping`, `/returns` currently say there is no online checkout and orders go by WhatsApp or phone | `routes/faq.jsx`, `routes/shipping.jsx`, `routes/returns.jsx` | True for `demo` and `whatsapp`; rewrite before `live` |
+| S5 | **Order handling promise**: who confirms WhatsApp orders and how fast (not stated anywhere, so not promised) | confirmation page copy | The page says the shop confirms availability, delivery charge and payment, with no time promise |
+| S6 | Stock levels, if the shop wants "in stock" shown | none yet | Nothing about stock is shown |
+
 ## Lawyer
 
 | What | Where |

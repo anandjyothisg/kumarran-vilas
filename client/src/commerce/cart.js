@@ -87,7 +87,11 @@ export const useToast = () =>
 // ---- drawer open state ----------------------------------------------------
 let drawerOpen = false;
 const drawerListeners = new Set();
-export const setDrawerOpen = (v) => {
+let drawerOpener = null;
+/** The element that opened the drawer (Safari does not focus a clicked button, so it is passed in explicitly). */
+export const getDrawerOpener = () => drawerOpener;
+export const setDrawerOpen = (v, from) => {
+  if (v) drawerOpener = from ?? (typeof document === 'undefined' ? null : document.activeElement);
   drawerOpen = v;
   drawerListeners.forEach((l) => l());
 };

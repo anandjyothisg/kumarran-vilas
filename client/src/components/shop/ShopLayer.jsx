@@ -28,8 +28,8 @@ const ShopLayer = () => {
   return (
     <>
       <div
-        className="no-print pointer-events-none fixed inset-x-3 z-[55] flex justify-center md:inset-x-auto md:bottom-6 md:left-6 md:justify-start"
-        style={{ bottom: `calc(${stickyBar ? '8.25rem' : '4.75rem'} + env(safe-area-inset-bottom))` }}
+        className={`no-print pointer-events-none fixed inset-x-3 flex justify-center md:inset-x-auto md:left-6 md:justify-start ${open ? 'z-[95]' : 'z-[55] md:bottom-6'}`}
+        style={open ? { top: 'calc(0.75rem + env(safe-area-inset-top))' } : { bottom: `calc(${stickyBar ? '8.25rem' : '4.75rem'} + env(safe-area-inset-bottom))` }}
       >
         {/* The wrapper is always in the DOM so the announcement is read when the text changes */}
         <div role="status" aria-live="polite" className="pointer-events-auto">
