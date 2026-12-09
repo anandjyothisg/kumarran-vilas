@@ -23,6 +23,19 @@
   --color-stage: #140604;          /* product stage (dark showcase) */
   --color-stage-deep: #0b0302;
   --color-stage-focus: #f7c22e;    /* focus ring on the dark stage */
+  /* Pack colours: sampled from the Viboothi pack photos by scripts/sample-pack-colours.mjs
+     (docs/BRAND_COLOURS_FROM_PACK.md). Blue = the ribbon with the brand name; yellow = the pack field. */
+  --color-pack-blue: #068bf6;
+  --color-pack-blue-deep: #0d59d1;
+  --color-pack-blue-light: #55b9ef;
+  --color-pack-yellow: #fcc503;
+  --color-pack-yellow-soft: #f9d354;
+  --color-pack-yellow-deep: #f0a909;
+  /* Chat uses the pack yellow with maroon ink */
+  --color-chat: var(--color-pack-yellow);
+  --color-chat-hover: var(--color-pack-yellow-soft);
+  --color-chat-deep: var(--color-pack-yellow-deep);
+  --color-on-chat: var(--color-ink);
   --color-idle: #b9b4ae;           /* neutral idle status dot */
   /* Chat widget surfaces (ChatPanel.css), values unchanged */
   --color-chat-ground-top: #fdfbf4;
