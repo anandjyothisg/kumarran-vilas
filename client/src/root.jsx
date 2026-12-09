@@ -9,6 +9,7 @@ import MobileNav from './components/MobileNav';
 import AIAssistant from './components/AIChat.jsx';
 import ScrollToTop from './components/ScrollToTop';
 import PageCurtain from './components/PageCurtain';
+import ShopLayer from './components/shop/ShopLayer';
 import SplashOverlay from './components/SplashOverlay';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
@@ -89,6 +90,7 @@ function Shell({ children, location }) {
       </AnimatePresence>
       </div>
       <MobileNav />
+      <ShopLayer />
       <AIAssistant />
     </>
   );

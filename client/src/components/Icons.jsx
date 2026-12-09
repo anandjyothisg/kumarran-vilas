@@ -136,3 +136,11 @@ export const IconStatusDot = ({ className = '', tone = 'idle' }) => {
 export const IconAlert = (p) => (
   <svg {...base} {...p}><path d="M12 4.5 21 19.5H3Z" /><path d="M12 10v4M12 16.5v.5" /></svg>
 );
+
+export const IconCart = (p) => (
+  <svg {...base} {...p}><path d="M3 4h2.2l2 11h10.4l1.9-8H6.1" /><circle cx="9" cy="19.5" r="1.4" /><circle cx="17" cy="19.5" r="1.4" /></svg>
+);
+
+export const IconTrash = (p) => (
+  <svg {...base} {...p}><path d="M4.5 6.5h15M9.5 6.5V4.5h5v2M6.5 6.5l.8 13h9.4l.8-13M10 10.5v6M14 10.5v6" /></svg>
+);

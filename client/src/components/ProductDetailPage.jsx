@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate } from 'react-router';
 import { m, AnimatePresence } from 'motion/react';
 import {
   IconWhatsApp, IconPhone, IconShare, IconChevronLeft, IconChevronRight,
-  IconPlus, IconMinus, IconTruck, IconShield, IconAward,
+  IconTruck, IconShield, IconAward, IconCart,
 } from './Icons';
 import { getRelatedProducts, getProductContent, getProductDescription, formatInr, productName } from '../data/products';
 import { getCategory } from '../data/categories.js';
@@ -13,6 +13,8 @@ import { track } from '../lib/analytics.js';
 import { EASE_OUT } from './motion-tokens';
 import ProductCard from './ProductCard';
 import Breadcrumbs from './Breadcrumbs';
+import { addItem } from '../commerce/cart.js';
+import QtyStepper from './shop/QtyStepper';
 import { Badge, Button } from './ui';
 
 const INK = 'var(--color-ink)';
@@ -44,6 +46,10 @@ const ProductDetailPage = ({ product }) => {
   const [qty, setQty] = useState(1);
   const [shareStatus, setShareStatus] = useState('');
   const trackRef = useRef(null);
+  const buyRef = useRef(null);
+  const [buyVisible, setBuyVisible] = useState(true);
+  const [justAdded, setJustAdded] = useState(false);
+  const navigate = useNavigate();
 
   const pack = packs[packIndex];
   const total = pack ? pack.price * qty : null;
@@ -64,6 +70,28 @@ const ProductDetailPage = ({ product }) => {
     ? `Hello Kumarran Vilas, I would like to order:\n${qty} × ${name} (${pack.size ?? 'pack'}), MRP ${formatInr(pack.price)} each.\nTotal at MRP: ${formatInr(total)}.\nPlease confirm availability and delivery.`
     : `Hello Kumarran Vilas, I would like the price and pack sizes of ${name} (quantity: ${qty}).`;
   const whatsappHref = whatsappLink(orderText);
+  const askHref = whatsappLink(`Hello ${SITE.shortName}, I would like to ask about ${name}.`);
+
+  const onAdd = () => {
+    if (!pack) return;
+    addItem(product.slug, pack.size ?? '', qty);
+    setJustAdded(true);
+    setTimeout(() => setJustAdded(false), 1600);
+  };
+  const onBuyNow = () => {
+    if (!pack) return;
+    addItem(product.slug, pack.size ?? '', qty);
+    navigate('/checkout');
+  };
+
+  // The sticky buy bar (small screens) shows only while the main buy box is off screen.
+  useEffect(() => {
+    const el = buyRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => setBuyVisible(e.isIntersecting), { rootMargin: '0px 0px -56px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const handleShare = async () => {
     const url = window.location.href;
@@ -245,38 +273,45 @@ const ProductDetailPage = ({ product }) => {
             )}
 
             {/* Quantity */}
-            <m.div variants={rise} className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm font-semibold" style={{ color: INK }} id="qty-label">Quantity</p>
-              <div className="inline-flex items-stretch rounded-[3px] ring-1 ring-ink/20 bg-paper" role="group" aria-labelledby="qty-label">
-                <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="w-11 h-11 grid place-items-center text-ink hover:bg-paper-sand transition-colors" aria-label="Decrease quantity">
-                  <IconMinus className="w-4 h-4" />
-                </button>
-                <output className="w-12 grid place-items-center font-bold tabular-nums" style={{ color: INK }} aria-live="polite">{qty}</output>
-                <button type="button" onClick={() => setQty((q) => Math.min(999, q + 1))} className="w-11 h-11 grid place-items-center text-ink hover:bg-paper-sand transition-colors" aria-label="Increase quantity">
-                  <IconPlus className="w-4 h-4" />
-                </button>
-              </div>
-            </m.div>
+            {pack && (
+              <m.div variants={rise} className="mt-6 flex flex-wrap items-center justify-between gap-4">
+                <p className="text-sm font-semibold" style={{ color: INK }}>Quantity</p>
+                <QtyStepper value={qty} onChange={setQty} label={`${name}${pack.size ? `, ${pack.size}` : ''}`} />
+              </m.div>
+            )}
 
             {/* Order */}
-            <m.div variants={rise} className="mt-6">
-              <Button
-                variant="whatsapp"
-                size="lg"
-                block
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => track('order_whatsapp', { place: 'product' })}
-              >
-                <IconWhatsApp className="w-5 h-5" />
-                Order on WhatsApp
-              </Button>
-              {pack && (
-                <p className="mt-2 text-center text-[13px] text-muted tabular-nums">
-                  {qty} × {pack.size ?? 'pack'} · {formatInr(total)} at MRP · we confirm delivery on WhatsApp
-                </p>
+            <m.div variants={rise} className="mt-6" ref={buyRef} id="buy-box">
+              {pack ? (
+                <>
+                  <Button variant="primary" size="lg" block onClick={onAdd} data-testid="add-to-cart">
+                    <IconCart className="w-5 h-5" />
+                    {justAdded ? 'Added to cart' : `Add to cart · ${formatInr(total)}`}
+                  </Button>
+                  <Button variant="outline" size="lg" block className="mt-2" onClick={onBuyNow} data-testid="buy-now">Buy now</Button>
+                  <p className="mt-2 text-center text-[13px] text-muted tabular-nums">
+                    {qty} × {pack.size ?? 'pack'} · {formatInr(total)} at MRP
+                  </p>
+                </>
+              ) : (
+                <Button
+                  variant="whatsapp"
+                  size="lg"
+                  block
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => track('order_whatsapp', { place: 'product' })}
+                >
+                  <IconWhatsApp className="w-5 h-5" />
+                  Request price on WhatsApp
+                </Button>
               )}
+              <noscript>
+                <p className="mt-3 rounded-[3px] bg-paper p-3 text-sm text-ink ring-1 ring-ink/10">
+                  The cart needs JavaScript. To order, call <a href={`tel:${SITE.primaryPhone.tel}`} className="font-semibold underline">{SITE.primaryPhone.label}</a> or use WhatsApp below.
+                </p>
+              </noscript>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <Button href={`tel:${SITE.primaryPhone.tel}`} onClick={() => track('call', { place: 'product' })}>
                   <IconPhone className="w-4 h-4" /> Call to order
@@ -285,7 +320,20 @@ const ProductDetailPage = ({ product }) => {
                   <IconShare className="w-4 h-4" /> Share
                 </Button>
               </div>
-              <p className="mt-2 min-h-5 text-center text-sm text-muted" role="status">{shareStatus}</p>
+              {pack && (
+                <p className="mt-3 text-center">
+                  <a
+                    href={askHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => track('order_whatsapp', { place: 'product_ask' })}
+                    className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink underline decoration-gold-line decoration-2 underline-offset-4"
+                  >
+                    <IconWhatsApp className="w-4 h-4 text-whatsapp" /> Ask on WhatsApp
+                  </a>
+                </p>
+              )}
+              <p className="mt-1 min-h-5 text-center text-sm text-muted" role="status">{shareStatus}</p>
             </m.div>
 
             {/* Proof */}
@@ -409,6 +457,24 @@ const ProductDetailPage = ({ product }) => {
           </section>
         )}
       </div>
+
+      {/* Sticky buy bar: small screens, only while the main buy box is off screen. Sits above the bottom nav. */}
+      {pack && (
+        <div
+          className={`md:hidden no-print fixed inset-x-0 z-40 border-t border-ink/10 bg-paper px-3 py-2 shadow-[0_-6px_20px_-12px_rgba(74,22,16,0.5)] transition-[transform,opacity] duration-200 ${buyVisible ? 'pointer-events-none translate-y-full opacity-0' : 'translate-y-0 opacity-100'}`}
+          style={{ bottom: 'calc(3.5rem + env(safe-area-inset-bottom))' }}
+          aria-hidden={buyVisible}
+          data-testid="sticky-bar"
+        >
+          <div className="flex items-center gap-3">
+            <p className="min-w-0 flex-1 leading-tight">
+              <span className="block truncate text-[13px] font-semibold text-ink">{name}</span>
+              <span className="block text-sm tabular-nums text-muted">{qty} × {pack.size ?? 'pack'} · <b className="text-ink">{formatInr(total)}</b></span>
+            </p>
+            <Button variant="primary" size="md" onClick={onAdd} tabIndex={buyVisible ? -1 : 0} className="shrink-0">Add to cart</Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

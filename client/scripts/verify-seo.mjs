@@ -12,6 +12,7 @@ import { products } from '../src/data/products.js';
 
 const PORT = 4399;
 const BASE = `http://localhost:${PORT}`;
+const RE_BLANK_LINE = /\r?\n\s*\r?\n/; // groups in robots.txt are separated by a blank line
 const failures = [];
 const fail = (where, msg) => failures.push(`${where}: ${msg}`);
 const check = (cond, where, msg) => { if (!cond) fail(where, msg); };
@@ -30,6 +31,15 @@ try {
     const html = await res.text();
     const root = parse(html);
     docs[page.path] = { html, root };
+    if (page.kind === 'shop') {
+      // Shop screens: noindex + nofollow, no canonical, no structured data, not in sitemap (checked below), disallowed in robots.txt.
+      const r = root.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '';
+      check(/noindex/.test(r) && /nofollow/.test(r), page.path, `shop page robots meta "${r}" must be noindex, nofollow`);
+      check(root.querySelectorAll('link[rel="canonical"]').length === 0, page.path, 'shop page must have no canonical');
+      check(root.querySelectorAll('script[type="application/ld+json"]').length === 0, page.path, 'shop page must have no JSON-LD');
+      check(root.querySelectorAll('h1').length === 1, page.path, 'shop page needs exactly one h1');
+      continue;
+    }
     const title = root.querySelector('title')?.text.trim();
     const desc = root.querySelector('meta[name="description"]')?.getAttribute('content');
     const canon = root.querySelectorAll('link[rel="canonical"]');
@@ -118,12 +128,17 @@ try {
   // ---- robots.txt and sitemap ---------------------------------------------------------
   const robots = await (await get('/robots.txt')).text();
   check(/^Sitemap: /m.test(robots), 'robots.txt', 'no Sitemap line');
+  for (const sp of pages.filter((x) => x.kind === 'shop').map((x) => x.path)) {
+    const groups = robots.split(RE_BLANK_LINE).filter((g) => /^User-agent:/m.test(g));
+    check(groups.length > 0 && groups.every((g) => new RegExp(`^Disallow: ${sp}$`, 'm').test(g)), 'robots.txt', `${sp} is not disallowed in every user-agent group`);
+  }
   check(!/Disallow:\s*\/\s*$/m.test(robots), 'robots.txt', 'disallows everything');
   for (const bot of ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot']) check(robots.includes(`User-agent: ${bot}`), 'robots.txt', `${bot} missing`);
   const sitemap = await (await get('/sitemap.xml')).text();
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]).filter((u) => u.startsWith(SITE.url));
   const pageLocs = locs.filter((u) => !u.includes('/images/'));
   const expected = indexablePages.map((p) => absoluteUrl(p.path)).sort();
+  for (const sp of pages.filter((x) => x.kind === 'shop').map((x) => x.path)) check(!locs.some((u) => u.endsWith(sp)), 'sitemap.xml', `${sp} must not be in the sitemap`);
   check(JSON.stringify([...pageLocs].sort()) === JSON.stringify(expected), 'sitemap.xml', `page URLs differ from the indexable routes (${pageLocs.length} vs ${expected.length})`);
   const llms = await (await get('/llms.txt')).text();
   for (const p of products) check(llms.includes(`/products/${p.slug}`), 'llms.txt', `${p.slug} missing`);

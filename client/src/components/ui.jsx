@@ -1,6 +1,8 @@
 // Small shared primitives, so every button, badge and eyebrow has one definition.
 // Each reproduces the look the pages already had; nothing here introduces a new style.
 
+import { Link } from 'react-router';
+
 const cx = (...parts) => parts.filter(Boolean).join(' ');
 
 const BUTTON_BASE =
@@ -23,10 +25,17 @@ const BUTTON_SIZES = {
 /**
  * @param {{ variant?: keyof typeof BUTTON_VARIANTS, size?: keyof typeof BUTTON_SIZES, loading?: boolean,
  *   block?: boolean, className?: string, href?: string, children: React.ReactNode } & Record<string, unknown>} props
- * Renders an <a> when `href` is given, otherwise a <button type="button">.
+ * Renders a router <Link> when `to` is given, an <a> when `href` is given, otherwise a <button type="button">.
  */
-export function Button({ variant = 'outline', size = 'md', loading = false, block = false, className, href, children, ...rest }) {
+export function Button({ variant = 'outline', size = 'md', loading = false, block = false, className, href, to, children, ...rest }) {
   const classes = cx(BUTTON_BASE, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], block && 'w-full', className);
+  if (to) {
+    return (
+      <Link to={to} className={classes} {...rest}>
+        {children}
+      </Link>
+    );
+  }
   if (href) {
     return (
       <a href={href} className={classes} {...rest}>

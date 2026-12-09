@@ -1,4 +1,5 @@
 import { useState, useRef, lazy, Suspense } from 'react';
+import { useLocation } from 'react-router';
 import { IconChat } from './Icons';
 import { track } from '../lib/analytics.js';
 
@@ -10,6 +11,8 @@ const ChatPanel = lazy(loadPanel);
 const AIAssistant = () => {
   const [open, setOpen] = useState(false);
   const launcherRef = useRef(null);
+  // The sticky buy bar (product pages, small screens) sits above the bottom nav, so the launcher rises above it.
+  const onProduct = useLocation().pathname.startsWith('/products/');
 
   const close = () => {
     setOpen(false);
@@ -28,8 +31,8 @@ const AIAssistant = () => {
   return (
     // bottom-20 on mobile clears the fixed MobileNav bar (plus the iOS home indicator)
     <div
-      className="no-print fixed right-4 md:right-6 md:bottom-6 z-50"
-      style={{ bottom: 'max(5rem, calc(4.5rem + env(safe-area-inset-bottom)))' }}
+      className="no-print fixed right-4 md:right-6 z-50 bottom-[var(--chat-bottom)] md:bottom-20"
+      style={{ '--chat-bottom': onProduct ? 'max(9.5rem, calc(9rem + env(safe-area-inset-bottom)))' : 'max(5rem, calc(4.5rem + env(safe-area-inset-bottom)))' }}
     >
       <button
         ref={launcherRef}

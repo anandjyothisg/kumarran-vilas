@@ -81,6 +81,25 @@ export const SITE = {
   // --- API (chat) ----------------------------------------------------------
   apiOrigin: 'https://kumarran-vilas.onrender.com',
 
+  // --- Shop / checkout (UI only; docs/COMMERCE_UI.md) ------------------------------
+  // mode: 'demo'     full flow, nothing is sent; every checkout screen says so (default until the owner decides)
+  //       'whatsapp' "Place order" opens WhatsApp with the order written out (works today, no backend)
+  //       'live'     reserved for a real order API and payment gateway; not connected, the UI falls back gracefully
+  // Every fact below is null until the owner supplies it; nothing is invented. Where null, the checkout says
+  // that the shop confirms it after the order is placed. Listed in CONTENT_TO_VERIFY.md.
+  commerce: {
+    mode: import.meta.env?.VITE_COMMERCE_MODE ?? 'demo',
+    // TODO(owner): delivery options as [{ id, label, price (number, INR, 0 for free), eta (text) }]. null = "confirmed by us after you place the order".
+    shippingOptions: null,
+    // TODO(owner): payment options as [{ id, label, note }] (for example prepaid online, cash on delivery). null = "confirmed by us".
+    paymentOptions: null,
+    // TODO(owner): a discount label for prepaid orders. null = nothing is promoted.
+    prepaidDiscountLabel: null,
+    // TODO(owner): minimum order value in INR, if any. null = none stated.
+    minimumOrder: null,
+    orderRefPrefix: 'PKV',
+  },
+
   // --- Owner-confirmed facts (all false/null until the owner says so) ---------
   // Merchant listing markup and the shipping/returns pages are driven by these.
   confirmed: {

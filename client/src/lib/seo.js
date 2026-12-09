@@ -63,6 +63,15 @@ export function notFoundMeta() {
   ];
 }
 
+/** Shop screens (cart, checkout, order confirmation): never indexed, never followed, no canonical, no structured data. */
+export function shopMeta(title) {
+  return [
+    { title: `${title} | ${SITE.brandName}` },
+    { name: 'description', content: `${title} at ${SITE.brandName}. This page is for shoppers and is not listed in search.` },
+    { name: 'robots', content: 'noindex, nofollow' },
+  ];
+}
+
 const packPhrase = (product) =>
   product.mrp?.length
     ? `MRP ${product.mrp.map((p) => `${p.size ?? 'pack'} ${formatInr(p.price)}`).join(', ')}`

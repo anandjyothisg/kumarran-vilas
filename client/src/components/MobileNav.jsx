@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router';
-import { IconHome, IconGrid, IconWhatsApp, IconPhone, IconPin } from './Icons';
-import { SITE, whatsappLink } from '../config/site.js';
-import { getProductBySlug, productName } from '../data/products.js';
+import { IconHome, IconGrid, IconCart, IconPhone, IconPin } from './Icons';
+import { setDrawerOpen, useCart } from '../commerce/cart.js';
+import { SITE } from '../config/site.js';
 import { track } from '../lib/analytics.js';
 
 /**
@@ -12,9 +12,7 @@ const MobileNav = () => {
   const { pathname } = useLocation();
   const onHome = pathname === '/';
   const onProducts = pathname === '/products';
-  // On a product page the Enquire button opens WhatsApp already naming that product.
-  const product = pathname.startsWith('/products/') ? getProductBySlug(pathname.slice('/products/'.length)) : undefined;
-  const enquiry = whatsappLink(product ? `Hello ${SITE.shortName}, I would like to ask about ${productName(product)}.` : undefined);
+  const { count } = useCart();
 
   const itemClass =
     'flex flex-1 flex-col items-center justify-center gap-1 min-h-14 py-2 text-xs font-medium transition-[color,transform] duration-150 active:scale-90';
@@ -36,16 +34,13 @@ const MobileNav = () => {
           <span>Products</span>
         </Link>
 
-        <a
-          href={enquiry}
-          target="_blank"
-          rel="noopener noreferrer"
-          onClick={() => track('order_whatsapp', { place: 'mobile_nav' })}
-          className={`${itemClass} text-stone-600`}
-        >
-          <IconWhatsApp className="w-[22px] h-[22px]" />
-          <span>Enquire</span>
-        </a>
+        <button type="button" onClick={() => setDrawerOpen(true)} className={`${itemClass} relative text-stone-600`} aria-haspopup="dialog" aria-label={count > 0 ? `Cart, ${count} ${count === 1 ? 'item' : 'items'}` : 'Cart, empty'}>
+          <span className="relative">
+            <IconCart className="w-[22px] h-[22px]" />
+            <span data-testid="cart-count-mobile" aria-hidden="true" className={`absolute -right-2 -top-1.5 grid min-w-[1.125rem] place-items-center rounded-full bg-ink px-1 text-[10px] font-bold leading-[1.125rem] text-paper tabular-nums ${count > 0 ? '' : 'hidden'}`}>{count > 99 ? '99+' : count}</span>
+          </span>
+          <span>Cart</span>
+        </button>
 
         <a href={`tel:${SITE.primaryPhone.tel}`} onClick={() => track('call', { place: 'mobile_nav' })} className={`${itemClass} text-stone-600`}>
           <IconPhone className="w-[22px] h-[22px]" />
