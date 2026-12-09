@@ -21,6 +21,13 @@ export const pages = [
   { path: '/returns', kind: 'policy', source: 'src/routes/returns.jsx', indexable: policy.returnPolicy },
   { path: '/privacy', kind: 'policy', source: 'src/routes/privacy.jsx', indexable: policy.legalReviewed },
   { path: '/terms', kind: 'policy', source: 'src/routes/terms.jsx', indexable: policy.legalReviewed },
+  // Shop screens: built (so every URL has real HTML) but never indexed, never in the sitemap, disallowed in robots.txt, no JSON-LD.
+  { path: '/cart', kind: 'shop', source: 'src/routes/cart.jsx', indexable: false },
+  { path: '/checkout', kind: 'shop', source: 'src/routes/checkout.jsx', indexable: false },
+  { path: '/order/confirmed', kind: 'shop', source: 'src/routes/order-confirmed.jsx', indexable: false },
 ];
+
+/** Paths that robots.txt disallows (the shop screens). */
+export const shopPaths = pages.filter((p) => p.kind === 'shop').map((p) => p.path);
 
 export const indexablePages = pages.filter((p) => p.indexable);

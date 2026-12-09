@@ -13,5 +13,8 @@ export default [
   route('returns', 'routes/returns.jsx'),
   route('privacy', 'routes/privacy.jsx'),
   route('terms', 'routes/terms.jsx'),
+  route('cart', 'routes/cart.jsx'),
+  route('checkout', 'routes/checkout.jsx'),
+  route('order/confirmed', 'routes/order-confirmed.jsx'),
   route('*', 'routes/not-found.jsx'),
 ];

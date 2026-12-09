@@ -1,6 +1,9 @@
 import { Link } from 'react-router';
 import { m } from 'motion/react';
 import { getLowestMrp, formatInr, productName, productPath } from '../data/products';
+import { SITE, whatsappLink } from '../config/site.js';
+import { addItem } from '../commerce/cart.js';
+import { Button } from './ui';
 import { imgSize } from '../lib/img.js';
 
 /**
@@ -14,8 +17,11 @@ const ProductCard = ({ product, priority = false }) => {
   const image = product.stage ?? product.images[0];
   const isCutout = Boolean(product.stage);
 
+  const multi = (product.mrp?.length ?? 0) > 1;
+
   return (
-    <Link to={productPath(product)} className="group block h-full focus:outline-none">
+    <div className="flex h-full flex-col">
+    <Link to={productPath(product)} className="group block flex-1 focus:outline-none">
       <m.article whileTap={{ scale: 0.98 }} className="h-full flex flex-col">
         {/* The plate */}
         <div
@@ -64,6 +70,30 @@ const ProductCard = ({ product, priority = false }) => {
         </div>
       </m.article>
     </Link>
+    {/* Shop action. Not inside the link: a button must not be nested in an anchor. */}
+    <div className="pt-2.5">
+      {lowest === null ? (
+        <Button
+          size="md"
+          block
+          href={whatsappLink(`Hello ${SITE.shortName}, please share the price and pack sizes of ${name}.`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Request price of ${name} on WhatsApp`}
+        >
+          Request price on WhatsApp
+        </Button>
+      ) : multi ? (
+        <Link to={productPath(product)} className="inline-flex min-h-12 w-full items-center justify-center rounded-[3px] bg-paper px-4 text-sm font-semibold text-ink ring-1 ring-ink/20 transition-shadow hover:ring-ink/50" aria-label={`Choose a pack of ${name}`}>
+          Choose pack
+        </Link>
+      ) : (
+        <Button variant="primary" size="md" block onClick={() => addItem(product.slug, product.mrp[0].size ?? '', 1)} aria-label={`Add ${name} to cart`} data-testid="card-add">
+          Add to cart
+        </Button>
+      )}
+    </div>
+    </div>
   );
 };
 

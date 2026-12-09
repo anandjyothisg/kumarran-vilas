@@ -5,7 +5,7 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { SITE, absoluteUrl } from '../../src/config/site.js';
 import { categories } from '../../src/data/categories.js';
-import { indexablePages } from '../../src/data/pages.js';
+import { indexablePages, shopPaths } from '../../src/data/pages.js';
 import { formatInr, getLowestMrp, productName, productPath, products } from '../../src/data/products.js';
 
 const root = path.resolve(import.meta.dirname, '..', '..');
@@ -37,10 +37,13 @@ export const SEARCH_AND_ASSISTANT_BOTS = [
 export const TRAINING_BOTS = ['GPTBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'anthropic-ai', 'cohere-ai'];
 
 export function robotsTxt() {
-  const group = (bots) => bots.map((b) => `User-agent: ${b}`).join('\n') + '\nAllow: /\n';
+  // The shop screens (cart, checkout, order confirmation) are disallowed for every group.
+  const deny = shopPaths.map((p) => `Disallow: ${p}`).join('\n');
+  const group = (bots) => bots.map((b) => `User-agent: ${b}`).join('\n') + `\nAllow: /\n${deny}\n`;
   return `# ${SITE.brandName}: everything public may be crawled.
 User-agent: *
 Allow: /
+${deny}
 
 # Search engines and AI assistants / AI search
 ${group(SEARCH_AND_ASSISTANT_BOTS)}

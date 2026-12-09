@@ -3,6 +3,7 @@ import { Link, NavLink as RouterNavLink } from 'react-router';
 import { m, AnimatePresence } from 'motion/react';
 import { EASE_OUT } from './motion-tokens';
 import { SITE } from '../config/site.js';
+import CartButton from './shop/CartButton';
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -71,6 +72,7 @@ const Navbar = () => {
                   <NavItem key={link.to} to={link.to} end={link.end}>{link.label}</NavItem>
                 ))}
               </div>
+              <CartButton />
             </div>
           </div>
 
@@ -80,6 +82,8 @@ const Navbar = () => {
               <Logo />
             </div>
 
+            <div className="flex items-center gap-1.5">
+            <CartButton />
             <m.button
               type="button"
               whileTap={{ scale: 0.92 }}
@@ -107,6 +111,7 @@ const Navbar = () => {
                 ></span>
               </div>
             </m.button>
+            </div>
           </div>
         </div>
 

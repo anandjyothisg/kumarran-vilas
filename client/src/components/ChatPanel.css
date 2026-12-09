@@ -1,20 +1,17 @@
 /* Rani chat panel — loaded with the panel chunk, not on page load. */
+/* Chat uses the pack yellow with maroon ink (docs/BRAND_COLOURS_FROM_PACK.md). */
 .chat-maroon {
   background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover));
 }
+.chat-maroon:hover { background: linear-gradient(135deg, var(--color-chat-hover), var(--color-chat)); }
 
 .chat-header {
-  background:
-    radial-gradient(circle at 20% 50%, rgba(204, 180, 51, 0.12) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.1) 0%, transparent 50%),
-    linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), var(--color-chat));
+  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), var(--color-chat));
+  border-bottom: 1px solid var(--color-chat-deep);
 }
 
 .chat-messages {
-  background:
-    radial-gradient(circle at 20% 80%, rgba(204, 180, 51, 0.05) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.05) 0%, transparent 50%),
-    linear-gradient(to bottom, var(--color-chat-ground-top), var(--color-chat-ground-bottom));
+  background: linear-gradient(to bottom, var(--color-chat-ground-top), var(--color-chat-ground-bottom));
   overscroll-behavior: contain;
 }
 
@@ -25,7 +22,7 @@
   background: rgba(204, 180, 51, 0.1);
 }
 .chat-messages::-webkit-scrollbar-thumb {
-  background: var(--color-chat);
+  background: var(--color-chat-deep);
   border-radius: 3px;
 }
 
@@ -34,8 +31,9 @@
 }
 
 .chat-bubble-ai {
-  background: linear-gradient(135deg, var(--color-chat-gold-from), var(--color-chat-gold-to));
-  color: var(--color-chat-on-gold);
+  background: var(--color-paper);
+  border: 1px solid var(--color-chat-line);
+  color: var(--color-ink);
 }
 
 .chat-bubble-error {
@@ -44,7 +42,7 @@
 
 .chat-typing {
   background: var(--color-chat-line);
-  color: var(--color-chat);
+  color: var(--color-ink);
 }
 
 .chat-input-bar {
@@ -57,7 +55,8 @@
 }
 
 .chat-input:focus {
-  border-color: var(--color-chat);
+  border-color: var(--color-chat-deep);
   box-shadow: 0 0 0 3px rgba(116, 45, 32, 0.15);
   outline: none;
 }
+

@@ -9,7 +9,8 @@ import MobileNav from './components/MobileNav';
 import AIAssistant from './components/AIChat.jsx';
 import ScrollToTop from './components/ScrollToTop';
 import PageCurtain from './components/PageCurtain';
-import Splash from './components/Splash';
+import ShopLayer from './components/shop/ShopLayer';
+import SplashOverlay from './components/SplashOverlay';
 
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
@@ -22,12 +23,14 @@ export const links = () => [
   { rel: 'manifest', href: '/site.webmanifest' },
 ];
 
-// Runs before first paint. At most once per browser session, on the home page
-// only, never for crawlers/automation or visitors who prefer reduced motion,
-// it flags <html> so a short pure-CSS brand curtain plays (index.css). The
-// curtain removes itself by CSS animation even if JavaScript never loads, so
-// it can not trap anyone. Server-rendered HTML contains no curtain.
-const SPLASH_SCRIPT = `try{var f=/[?&]__splash=1/.test(location.search);if(location.pathname==='/'&&(f||(!sessionStorage.getItem('pkv-splash')&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless/i.test(navigator.userAgent)))&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('pkv-splash','1');document.documentElement.classList.add('splash')}}catch(e){}`;
+// Runs before first paint and decides whether the first-visit loading screen plays, by adding
+// `html.splash` (SplashOverlay.jsx + index.css do the rest in plain CSS). It plays on the home page
+// on a visitor's first visit in a tab (sessionStorage flag, written when it ends or is skipped).
+// Never for crawlers, automation or other pages. `?splash=1` forces it, `?splash=0` skips it. In
+// development the console says why it did or did not play. Reduced motion is handled in CSS (a short
+// static fade instead of the slide). Server-rendered HTML never has the class, so no-JS visitors
+// and bots see the page at once.
+const splashScript = (dev) => `(function(){var d=document.documentElement,play=false,why='';try{var m=location.search.match(/[?&](?:__)?splash=([01])/),ua=navigator.userAgent;if(m&&m[1]==='0')why='?splash=0';else if(m&&m[1]==='1'){play=true;why='forced by ?splash=1'}else if(location.pathname!=='/')why='not the home page';else if(sessionStorage.getItem('pkv-splash'))why='already played in this tab (sessionStorage pkv-splash; open a new tab or add ?splash=1)';else if(navigator.webdriver)why='automation (navigator.webdriver)';else if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(ua))why='crawler or headless user agent';else{play=true;why='first visit in this tab'}if(play)d.classList.add('splash')}catch(e){why='error: '+e.message}${dev ? "console.info('[splash] '+(play?'playing':'skipped')+': '+why)" : ''}})()`;
 
 // If scripts are blocked, entrance animations that start hidden must still show.
 const NOSCRIPT_CSS = '[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}';
@@ -39,7 +42,7 @@ export function Layout({ children }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content={SITE.themeColor} />
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: splashScript(import.meta.env.DEV) }} />
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: NOSCRIPT_CSS }} />
         </noscript>
@@ -47,6 +50,7 @@ export function Layout({ children }) {
         <Links />
       </head>
       <body>
+        <SplashOverlay />
         {children}
         <Scripts />
       </body>
@@ -64,7 +68,6 @@ function Shell({ children, location }) {
         Skip to main content
       </a>
       <ScrollToTop />
-      <Splash />
       <div className="site-slide">
       <Navbar />
       {/* Moving to another page plays the curtain: the old page is covered, the
@@ -87,6 +90,7 @@ function Shell({ children, location }) {
       </AnimatePresence>
       </div>
       <MobileNav />
+      <ShopLayer />
       <AIAssistant />
     </>
   );

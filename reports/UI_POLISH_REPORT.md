@@ -141,3 +141,30 @@ Lighthouse mobile (simulated slow 4G, 4x CPU), local build of this branch:
 | `/faq` | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 | 240 KiB |
 
 Home LCP is the hero banner and sits at 1.6 to 1.8 s run to run (it was 1.8 s in the earlier UI pass, before the colour and loader work), so it is marginally over the 1.7 s goal in three of four runs; performance still scores 99 to 100. Home first-paint transfer is 670 KiB (under 700); with the loader forced on and Lighthouse's longer window it was 802 KiB.
+
+## Shop, brand colours, chat and loader (branch `ecommerce-ui`)
+
+Owner-approved design changes. Everything else (layouts, fonts, content, the name-lettering band) is unchanged.
+
+- **Brand colours sampled from the Viboothi pack** (`docs/BRAND_COLOURS_FROM_PACK.md`): pack blue `#068bf6`, deep blue `#0d59d1`, light blue `#55b9ef`, pack yellow `#fcc503`, soft yellow `#f9d354`, deep yellow `#f0a909`. Added as palette tokens; every pair listed there passes its WCAG target (ink on pack yellow 9.3:1, white on deep blue 6.2:1).
+- **Chat** now uses the pack yellow with maroon ink for launcher, pulse ring (two soft pulses, none under reduced motion), panel header, send button and user bubbles; AI bubbles are paper with a gold hairline. Shape, size, position, safe areas, offline state and labels unchanged; on product pages the launcher rises above the sticky buy bar. Before and after screenshots: `reports/visual/chat/` (git-ignored).
+- **Loader diagnosis and fix** (`reports/LOADER_DIAGNOSIS.md`): the overlay was created after hydration, so on real connections it showed late or not at all; Windows "Animation effects: off" also blocked it entirely. It is now server-rendered and timed in CSS, pack-blue with three drifting wave lines (inline SVG, transform only), the brand name, and a pack-yellow progress bar; original 3 s hold and slide-out kept. `?splash=1` forces it, `?splash=0` skips it, dev console states why. Reduced motion gets a short static fade. The page curtain uses the same blue and wave motif, shorter (0.42 s). Frames in Chromium, Firefox and WebKit at 390x844 and 1440x900 are in `reports/visual/loader/`.
+- **Shop UI** (`docs/COMMERCE_UI.md`): add to cart and buy now, pack and quantity selectors, undo, header badge, mini-cart drawer, `/cart`, four-step `/checkout`, `/order/confirmed`, and an order adapter with `demo` (default), `whatsapp` and reserved `live` modes. The footer WhatsApp enquiry is byte-for-byte unchanged (`git diff seo-demo-ready -- client/src/components/Footer.jsx` is empty). Shop screens are `noindex, nofollow`, have no JSON-LD, are not in the sitemap and are disallowed in `robots.txt`; `verify:seo` asserts this.
+- **Tests**: `npm run test:e2e`, journeys in three engines at two viewports in both modes (see docs). Known flake: Firefox on a mobile viewport once timed out waiting for network idle; it passed on rerun.
+
+### Lighthouse mobile (local build, simulated slow 4G, 4x CPU)
+
+| Page | Perf | A11y | BP | SEO | LCP | TBT | CLS | Transfer |
+|---|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 1.8 s | 10 ms | 0.001 | 678 KiB (was 670) |
+| `/?splash=1` (loader forced) | 98 | 100 | 100 | 100 | 1.6 s | 140 ms | 0.003 | 678 KiB |
+| `/viboothi` | 100 | 100 | 100 | 100 | 1.1 s | 30 ms | 0 | 823 KiB (was 814) |
+| `/products/special-javvathu-scented-viboothi` | 100 | 100 | 100 | 100 | 1.3 s | 10 ms | 0 | 435 KiB (the earlier 885 included the map embed) |
+| `/products/special-panchamirtham` | 100 | 100 | 100 | 100 | 1.3 s | 0 ms | 0 | 792 KiB (was 781) |
+| `/faq` | 100 | 100 | 100 | 100 | 1.1 s | 0 ms | 0 | 247 KiB (was 240) |
+| `/cart` | 100 | 100 | 100 | 66* | 1.3 s | 0 ms | 0 | 800 KiB |
+| `/checkout` | 100 | 100 | 100 | 66* | 1.1 s | 0 ms | 0 | 710 KiB |
+
+*66 is deliberate: the shop screens are `noindex`. A first version of `/checkout` had CLS 0.139 (the server HTML showed the form, the browser then found an empty cart); it now reserves space and shows 0. A first `/cart` had LCP 2.7 s (lazy suggestion images); the first two now load eagerly.
+
+Home JavaScript transfer is 174 to 180 KiB (+6), CSS 12 to 13 KiB (+1): the cart store and header button are in the main bundle; the drawer, cart, checkout and confirmation code is split off and loads on demand. Home LCP is the hero banner and was 1.8 s before this branch too. With the loader forced on, one run showed TBT 140 ms (earlier forced runs 0 to 60 ms); not seen on normal visits.

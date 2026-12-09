@@ -9,7 +9,6 @@ const ROOT = fileURLToPath(new URL('../src/', import.meta.url));
 const ALLOW = {
   'palettes/': 'the token files themselves',
   'index.css': 'font fallbacks and the print layer use literal colours by design',
-  'components/LoadingPage.jsx': 'the original loader artwork palette (restored byte-for-byte); only its progress highlight was moved to a token',
   'data/products.js': 'per-product card tint, sampled from each product photo background (artwork, not UI chrome)',
   'config/site.js': 'themeColor goes into <meta name="theme-color">, which cannot reference CSS variables',
 };
