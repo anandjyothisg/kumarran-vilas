@@ -195,31 +195,65 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
 /* ------------------------------------------------------------------
-   Original loading animation (components/Splash.jsx). `html.splash` is set
-   by a tiny inline script before first paint (root.jsx) and never exists in the
-   server-rendered HTML. Until the React overlay mounts, a cover in the same gold
-   as the loading screen avoids a flash of page. It removes itself by CSS after
-   4.5 s even if JavaScript never loads, so it can not trap anyone.
+   First-visit loading screen (components/SplashOverlay.jsx). Server-rendered markup that is hidden
+   unless `html.splash` is set by the inline script in root.jsx before first paint. All timing is
+   CSS: --splash-hold of progress, then the screen slides out left (0.8 s) while the site slides in
+   from the right. Only transform and opacity animate. A pure-CSS failsafe hides it for good.
    ------------------------------------------------------------------ */
-html.splash { overflow: hidden; }
-html.splash body::before {
-  content: "";
+:root { --splash-hold: 3s; --splash-slide: 0.8s; }
+#splash { display: none; }
+html.splash #splash {
   position: fixed;
   inset: 0;
-  z-index: 90;
-  background: radial-gradient(circle at center, #ece0c4 0%, #ece0c4 50%, #b59e56 100%);
-  animation: splash-out 0.3s ease 4.5s forwards;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-pack-blue-deep);
+  color: #fff;
+  animation:
+    splash-leave var(--splash-slide) ease-in-out var(--splash-hold) forwards,
+    splash-hide 0s linear calc(var(--splash-hold) + 2.5s) forwards;
 }
-@keyframes splash-out {
-  to { opacity: 0; visibility: hidden; pointer-events: none; }
+html.splash body { overflow-x: clip; }
+html.splash .site-slide { animation: site-in var(--splash-slide) ease-in-out var(--splash-hold); }
+html.splash-skip #splash { animation: splash-leave-now 0.5s ease-in-out forwards; }
+html.splash-skip .site-slide { animation: site-in-now 0.5s ease-in-out; }
+@keyframes splash-leave { to { transform: translateX(-100%); } }
+@keyframes splash-leave-now { to { transform: translateX(-100%); } }
+@keyframes splash-hide { to { visibility: hidden; pointer-events: none; } }
+@keyframes site-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes site-in-now { from { transform: translateX(100%); } to { transform: none; } }
+
+.splash-brand { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.4rem; text-align: center; padding-inline: 1rem; }
+.splash-palani { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5em; padding-left: 0.5em; opacity: 0.85; }
+.splash-name { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; line-height: 1; font-size: clamp(2rem, 9.5vw, 4.5rem); }
+.splash-since { margin-top: 0.4rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.4em; padding-left: 0.4em; color: var(--color-pack-yellow); }
+.splash-bar { position: absolute; bottom: 14%; left: 50%; width: min(16rem, 70vw); height: 0.375rem; margin-left: calc(min(16rem, 70vw) / -2); border-radius: 9999px; background: rgb(255 255 255 / 0.25); overflow: hidden; }
+.splash-bar i { display: block; height: 100%; border-radius: inherit; background: var(--color-pack-yellow); transform-origin: left; transform: scaleX(0); animation: splash-fill var(--splash-hold) linear forwards; }
+html.splash-skip .splash-bar i { animation-duration: 0.3s; }
+@keyframes splash-fill { to { transform: scaleX(1); } }
+.splash-waves { position: absolute; left: 0; top: 50%; width: 200%; height: 38%; margin-top: -4%; }
+
+/* Wave lines, shared with the page curtain (components/Waves.jsx). Transform-only drift. */
+.waves { overflow: visible; }
+.wave { fill: none; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.wave-a { stroke: var(--color-pack-blue-light); stroke-width: 1.5; opacity: 0.5; }
+.wave-b { stroke: var(--color-pack-blue-light); stroke-width: 1; opacity: 0.35; }
+.wave-c { stroke: var(--color-pack-yellow); stroke-width: 1; opacity: 0.4; }
+.splash-waves, .curtain-waves { animation: wave-drift 16s linear infinite; will-change: transform; }
+@keyframes wave-drift { to { transform: translateX(-50%); } }
+.curtain-waves { position: absolute; left: 0; bottom: 8%; width: 200%; height: 22%; animation-duration: 9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* Static blue, no waves, no slide: a short fade after a brief hold. */
+  html.splash #splash { animation: splash-fade 0.4s ease 1.2s forwards, splash-hide 0s linear 2.5s forwards; }
+  html.splash-skip #splash { animation: splash-fade 0.2s ease forwards; }
+  html.splash .site-slide, html.splash-skip .site-slide { animation: none; }
+  .splash-waves, .curtain-waves { display: none; }
+  .splash-bar { display: none; }
 }
-/* The site slides in from the right as the loading screen slides out. */
-html.splash-slide .site-slide { animation: site-in 0.8s ease-in-out backwards; }
-html.splash-slide body { overflow-x: clip; }
-@keyframes site-in {
-  from { transform: translateX(100%); }
-  to { transform: none; }
-}
+@keyframes splash-fade { to { opacity: 0; } }
 
 /* The shop's name rises letter by letter. Pure CSS, so it plays on the
    server-rendered page without waiting for JavaScript. */

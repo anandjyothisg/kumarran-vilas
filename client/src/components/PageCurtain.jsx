@@ -1,59 +1,53 @@
-import { m } from 'motion/react';
+import { m, useReducedMotion } from 'motion/react';
 import { EASE_IN_OUT } from './motion-tokens';
+import Waves from './Waves';
 
-const DURATION = 0.6;
+// Shorter than the loading screen's slide: the page curtain is on screen for well under half a second.
+const DURATION = 0.42;
 
-/**
- * The curtain between pages. When a page leaves, a maroon panel rises from the
- * bottom to cover it, with the logo in the middle; when the next page arrives,
- * the same panel lifts away upwards. Rendered inside each page's presence
- * wrapper (root.jsx), so AnimatePresence waits for the cover before swapping.
- */
-const PageCurtain = ({ arrival = true }) => (
+const Face = () => (
   <>
-    {/* Covers the page as it leaves */}
-    <m.div
-      aria-hidden="true"
-      className="fixed inset-0 z-[95] grid place-items-center bg-ink pointer-events-none"
-      initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-      animate={{ clipPath: 'inset(100% 0% 0% 0%)' }}
-      exit={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      transition={{ duration: DURATION, ease: EASE_IN_OUT }}
-    >
-      <m.img
-        src="/images/logo_foot.webp"
-        alt=""
-        width={400}
-        height={143}
-        className="h-12 sm:h-14 w-auto"
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 0, y: 12 }}
-        exit={{ opacity: 1, y: 0, transition: { duration: 0.35, delay: DURATION * 0.55 } }}
-      />
-    </m.div>
-
-    {/* Lifts off the page as it arrives (not rendered on the first load, so the
-        server-rendered page is never covered) */}
-    {arrival && (
-    <m.div
-      aria-hidden="true"
-      className="fixed inset-0 z-[95] grid place-items-center bg-ink pointer-events-none"
-      initial={{ clipPath: 'inset(0% 0% 0% 0%)' }}
-      animate={{ clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: DURATION, ease: EASE_IN_OUT, delay: 0.1 } }}
-      exit={{ clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0 } }}
-    >
-      <m.img
-        src="/images/logo_foot.webp"
-        alt=""
-        width={400}
-        height={143}
-        className="h-12 sm:h-14 w-auto"
-        initial={{ opacity: 1, y: 0 }}
-        animate={{ opacity: 0, y: -12, transition: { duration: 0.3 } }}
-      />
-    </m.div>
-    )}
+    <Waves className="curtain-waves" />
+    <span className="relative font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight text-white sm:text-2xl">KUMARRAN VILAS</span>
   </>
 );
+
+/**
+ * The curtain between pages, in the pack blue with the same wave motif as the loading screen.
+ * When a page leaves, a blue panel rises from the bottom to cover it; when the next page arrives,
+ * the panel lifts away upwards. Rendered inside each page's presence wrapper (root.jsx), so
+ * AnimatePresence waits for the cover before swapping. With reduced motion there is no wipe and no
+ * waves: a short fade of a static blue panel.
+ */
+const PageCurtain = ({ arrival = true }) => {
+  const reduce = useReducedMotion();
+  const cover = reduce
+    ? { initial: { opacity: 0 }, animate: { opacity: 0 }, exit: { opacity: 1, transition: { duration: 0.15 } } }
+    : {
+        initial: { clipPath: 'inset(100% 0% 0% 0%)' },
+        animate: { clipPath: 'inset(100% 0% 0% 0%)' },
+        exit: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: DURATION, ease: EASE_IN_OUT } },
+      };
+  const lift = reduce
+    ? { initial: { opacity: 1 }, animate: { opacity: 0, transition: { duration: 0.15 } }, exit: { opacity: 0, transition: { duration: 0 } } }
+    : {
+        initial: { clipPath: 'inset(0% 0% 0% 0%)' },
+        animate: { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: DURATION, ease: EASE_IN_OUT, delay: 0.05 } },
+        exit: { clipPath: 'inset(0% 0% 100% 0%)', transition: { duration: 0 } },
+      };
+  return (
+    <>
+      <m.div aria-hidden="true" className="fixed inset-0 z-[95] grid place-items-center overflow-hidden bg-pack-blue-deep pointer-events-none" {...cover}>
+        <Face />
+      </m.div>
+      {/* Lifts off the page as it arrives (not rendered on the first load, so the server-rendered page is never covered) */}
+      {arrival && (
+        <m.div aria-hidden="true" className="fixed inset-0 z-[95] grid place-items-center overflow-hidden bg-pack-blue-deep pointer-events-none" {...lift}>
+          <Face />
+        </m.div>
+      )}
+    </>
+  );
+};
 
 export default PageCurtain;
