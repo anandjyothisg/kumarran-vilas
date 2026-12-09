@@ -25,7 +25,7 @@ const FAMILIES = {
 };
 const pool = Object.fromEntries(Object.keys(FAMILIES).map((k) => [k, []]));
 for (const f of PACKS) {
-  const { data, info } = await sharp(`public/images/${f}.webp`).resize(300, 300, { fit: 'inside' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const data = await sharp(`public/images/${f}.webp`).resize(300, 300, { fit: 'inside' }).removeAlpha().raw().toBuffer();
   for (let i = 0; i < data.length; i += 3) {
     const px = [data[i], data[i + 1], data[i + 2]];
     const hsl = toHsl(...px);

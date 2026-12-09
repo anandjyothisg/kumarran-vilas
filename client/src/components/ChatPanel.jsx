@@ -131,7 +131,7 @@ const ChatPanel = ({ onClose }) => {
       <button
         type="button"
         onClick={onClose}
-        className="hidden md:flex chat-maroon w-12 h-12 mb-2 rounded-md items-center justify-center text-white hover:scale-110 transition-transform duration-300 shadow-lg"
+        className="hidden md:flex chat-maroon w-12 h-12 mb-2 rounded-md items-center justify-center text-on-chat ring-1 ring-ink/25 hover:scale-110 transition-transform duration-300 shadow-lg"
         aria-label="Close chat"
       >
         <ChevronDown className="w-6 h-6" />
@@ -147,7 +147,7 @@ const ChatPanel = ({ onClose }) => {
         style={viewportHeight ? { height: `${viewportHeight}px` } : undefined}
       >
         {/* Header */}
-        <div className="chat-header text-white relative overflow-hidden px-4 py-4 md:py-4 shrink-0" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
+        <div className="chat-header text-on-chat relative overflow-hidden px-4 py-4 md:py-4 shrink-0" style={{ paddingTop: 'max(1rem, env(safe-area-inset-top))' }}>
           <div className="relative flex justify-center items-center">
             <div className="text-center">
               <h2 id="chat-title" className="font-bold text-lg md:text-lg inline-flex items-center gap-2">
@@ -165,7 +165,7 @@ const ChatPanel = ({ onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="md:hidden absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-md flex items-center justify-center text-white bg-white/10 hover:bg-white/20 transition-colors"
+            className="md:hidden absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-md flex items-center justify-center text-on-chat bg-ink/10 hover:bg-ink/20 transition-colors"
             aria-label="Close chat"
           >
             <X className="w-5 h-5" />
@@ -192,7 +192,7 @@ const ChatPanel = ({ onClose }) => {
               <div key={msg.id} className={`flex ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
                 <div
                   className={`rounded-2xl px-4 py-3 max-w-[85%] md:max-w-[80%] font-medium shadow-md whitespace-pre-wrap break-words ${
-                    msg.sender === 'user' ? 'chat-bubble-user text-white' : msg.isError ? 'chat-bubble-error text-white' : 'chat-bubble-ai'
+                    msg.sender === 'user' ? 'chat-bubble-user text-on-chat' : msg.isError ? 'chat-bubble-error text-white' : 'chat-bubble-ai'
                   }`}
                 >
                   {msg.sender === 'ai' && (
@@ -248,7 +248,7 @@ const ChatPanel = ({ onClose }) => {
           />
           <button
             type="submit"
-            className="chat-maroon text-white rounded-lg w-12 h-12 flex items-center justify-center shrink-0 shadow-lg hover:brightness-110 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="chat-maroon text-on-chat ring-1 ring-ink/25 rounded-lg w-12 h-12 flex items-center justify-center shrink-0 shadow-lg hover:brightness-110 transition disabled:opacity-50 disabled:cursor-not-allowed"
             disabled={loading || !input.trim()}
             aria-label="Send message"
           >

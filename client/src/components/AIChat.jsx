@@ -42,7 +42,7 @@ const AIAssistant = () => {
         onFocus={loadPanel}
         aria-label="Chat with Rani, our assistant"
         aria-haspopup="dialog"
-        className="text-white bg-chat hover:bg-chat-hover rounded-md w-12 h-12 md:w-auto md:h-auto md:px-5 md:py-3 shadow-lg flex items-center justify-center md:gap-2.5 font-semibold md:text-base hover:-translate-y-0.5 hover:shadow-xl transition-[transform,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-chat"
+        className="chat-launcher text-on-chat bg-chat hover:bg-chat-hover ring-1 ring-ink/25 rounded-md w-12 h-12 md:w-auto md:h-auto md:px-5 md:py-3 shadow-lg flex items-center justify-center md:gap-2.5 font-semibold md:text-base hover:-translate-y-0.5 hover:shadow-xl transition-[transform,box-shadow,background-color] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-ink"
       >
         <IconChat className="w-5 h-5 md:w-[18px] md:h-[18px]" />
         <span className="hidden md:inline">Ask Rani</span>
