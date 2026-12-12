@@ -20,6 +20,12 @@
   --color-footer-map: #e8d8b6;     /* footer map frame */
   --color-footer-mark: #e2cd9f;    /* footer wordmark */
   --color-medal-gold: #c9a24b;     /* since-1940 medallion rings */
+  /* Loading screen (the original gold-and-Om loader, components/SplashOverlay.jsx) */
+  --color-loader-gold: #ece0c4;    /* ground */
+  --color-loader-gold-deep: #b59e56; /* ground edge, particles, ring */
+  --color-loader-gold-bright: #d6b34a; /* spinning ring highlight */
+  --color-loader-maroon: #833737;  /* inner disc, progress, label */
+  --color-loader-red: #953f3f;     /* progress highlight */
   --color-stage: #140604;          /* product stage (dark showcase) */
   --color-stage-deep: #0b0302;
   --color-stage-focus: #f7c22e;    /* focus ring on the dark stage */

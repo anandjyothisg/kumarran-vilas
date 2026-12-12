@@ -1,5 +1,7 @@
 # Why a fresh visitor did not see the loader
 
+> **Update, December 2026:** the blue first-visit splash described below has been replaced by the original gold-and-Om loading screen, shown on every full page load (refresh included) on every page. It is still server-rendered and still skipped for crawlers, automation and `?splash=0`, but it now lifts only when the page is actually ready: every image on the page (at the size the browser will pick), the hero's other slides, the web font, the window load, the app hydrating, and the chat window's code. Minimum 2.2 s, maximum 12 s, 8 s per item. See the comments in `client/src/components/SplashOverlay.jsx`. The sessionStorage flag (`pkv-splash`) is no longer used.
+
 ## Root cause (one sentence)
 
 The loading screen was created by React **after hydration**, but its 3-second clock started at navigation start, so on any real connection the screen appeared only after 1.4 to 6 seconds, stayed for the remainder of the 3 s (or not at all), and the visitor mostly saw a plain gold cover followed by the page; on slow connections the overlay mounted after the 3 s were already over and slid out immediately.

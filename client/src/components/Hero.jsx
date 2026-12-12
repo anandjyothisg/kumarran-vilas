@@ -10,6 +10,12 @@ const slideSrcSet = (i) => `/images/banner${i + 1}-960.webp 960w, /images/banner
 // Full-bleed below lg; inset and capped at max-w-7xl (1280px) from lg up.
 const SLIDE_SIZES = '(min-width: 1024px) min(1280px, calc(100vw - 4rem)), 100vw';
 
+// The other slides, so the loading screen (SplashOverlay.jsx) fetches them before the page shows and
+// autoplay never reveals a half-loaded banner.
+const PRELOAD_SLIDES = JSON.stringify(
+  Array.from({ length: SLIDE_COUNT - 1 }, (_, i) => ({ src: slideSrc(i + 1), srcset: slideSrcSet(i + 1), sizes: SLIDE_SIZES })),
+);
+
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -38,6 +44,7 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative w-full h-auto lg:px-8 lg:pt-8" aria-roledescription="carousel" aria-label="Featured banners">
+      <span hidden data-pkv-preload={PRELOAD_SLIDES} />
       <div
         className="relative w-full overflow-hidden lg:rounded-lg lg:max-w-7xl lg:mx-auto bg-amber-100"
         style={{ aspectRatio: '1920 / 900' }}

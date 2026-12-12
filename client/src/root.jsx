@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Links, Meta, Scripts, Link, useLocation, useOutlet, isRouteErrorResponse } from 'react-router';
 import { LazyMotion, MotionConfig, AnimatePresence, m } from 'motion/react';
 import './index.css';
@@ -15,6 +16,8 @@ import SplashOverlay from './components/SplashOverlay';
 const loadMotionFeatures = () => import('./lib/motionFeatures').then((mod) => mod.default);
 
 export const links = () => [
+  // The loading screen's Om, so it is on screen within the first moments even on a slow phone.
+  { rel: 'preload', href: '/images/om_symbol.webp', as: 'image', type: 'image/webp', fetchPriority: 'high' },
   // The one font file every page needs, fetched in parallel with the CSS.
   { rel: 'preload', href: fontUrl, as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' },
   { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
@@ -23,21 +26,21 @@ export const links = () => [
   { rel: 'manifest', href: '/site.webmanifest' },
 ];
 
-// Runs before first paint and decides whether the first-visit loading screen plays, by adding
-// `html.splash` (SplashOverlay.jsx + index.css do the rest in plain CSS). It plays on the home page
-// on a visitor's first visit in a tab (sessionStorage flag, written when it ends or is skipped).
-// Never for crawlers, automation or other pages. `?splash=1` forces it, `?splash=0` skips it. In
-// development the console says why it did or did not play. Reduced motion is handled in CSS (a short
-// static fade instead of the slide). Server-rendered HTML never has the class, so no-JS visitors
-// and bots see the page at once.
-const splashScript = (dev) => `(function(){var d=document.documentElement,play=false,why='';try{var m=location.search.match(/[?&](?:__)?splash=([01])/),ua=navigator.userAgent;if(m&&m[1]==='0')why='?splash=0';else if(m&&m[1]==='1'){play=true;why='forced by ?splash=1'}else if(location.pathname!=='/')why='not the home page';else if(sessionStorage.getItem('pkv-splash'))why='already played in this tab (sessionStorage pkv-splash; open a new tab or add ?splash=1)';else if(navigator.webdriver)why='automation (navigator.webdriver)';else if(/bot|crawl|spider|slurp|lighthouse|headless/i.test(ua))why='crawler or headless user agent';else{play=true;why='first visit in this tab'}if(play)d.classList.add('splash')}catch(e){why='error: '+e.message}${dev ? "console.info('[splash] '+(play?'playing':'skipped')+': '+why)" : ''}})()`;
+// Runs before first paint and decides whether the loading screen plays, by adding `html.splash`
+// (SplashOverlay.jsx and index.css do the rest). It plays on every full page load, on every page, so a
+// refresh always shows it while the page's images, font and app load behind it. Never for crawlers
+// or automated browsers (so SEO and tests see the page at once); `?splash=0` skips it and
+// `?splash=1` forces it even there. When it does not play, the page is marked ready straight away
+// (window.__pkvReady), so code waiting for the loader does not wait. In development the console
+// says why it did or did not play.
+const splashScript = (dev) => `(function(){var d=document.documentElement,play=false,why='';${dev ? 'window.__pkvDev=1;' : ''}try{var m=location.search.match(/[?&](?:__)?splash=([01])/),ua=navigator.userAgent;if(m&&m[1]==='0')why='?splash=0';else if(m&&m[1]==='1'){play=true;why='forced by ?splash=1'}else if(navigator.webdriver)why='automation (navigator.webdriver)';else if(/bot|crawl|spider|slurp|lighthouse|headless|prerender/i.test(ua))why='crawler or headless user agent';else{play=true;why='page load'}if(play)d.classList.add('splash');else window.__pkvReady=1}catch(e){why='error: '+e.message;window.__pkvReady=1}${dev ? "console.info('[splash] '+(play?'playing':'skipped')+': '+why)" : ''}})()`;
 
 // If scripts are blocked, entrance animations that start hidden must still show.
 const NOSCRIPT_CSS = '[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important;clip-path:none!important}';
 
 export function Layout({ children }) {
   return (
-    <html lang={SITE.lang}>
+    <html lang={SITE.lang} suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -101,6 +104,11 @@ export default function Root() {
   // useOutlet() hands back the element for the page being shown *now*, so the
   // page that is leaving keeps its own content while the curtain covers it.
   const outlet = useOutlet();
+  // Tells the loading screen (SplashOverlay.jsx) that the app is interactive.
+  useEffect(() => {
+    window.__pkvHydrated = 1;
+    window.dispatchEvent(new Event('pkv:hydrated'));
+  }, []);
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       <MotionConfig reducedMotion="user">
