@@ -3,11 +3,16 @@ const CHAT_TIMEOUT_MS = 30000;
 const HEALTH_TIMEOUT_MS = 60000; // a sleeping free-tier server can take ~a minute to wake
 
 export class ApiError extends Error {
-  /** @param {string} message @param {number | 'network' | 'timeout'} status */
-  constructor(message, status) {
+  /**
+   * @param {string} message the server's own wording when it sent one
+   * @param {number | 'network' | 'timeout'} status
+   * @param {number} [retryAfter] seconds to wait, on a 429
+   */
+  constructor(message, status, retryAfter) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.retryAfter = retryAfter;
   }
 }
 
@@ -32,7 +37,8 @@ async function request(path, { timeout, ...init }) {
   }
 
   if (!res.ok) {
-    throw new ApiError(data?.error || `HTTP ${res.status}`, res.status);
+    const retryAfter = Number(data?.retryAfter ?? res.headers.get('Retry-After')) || undefined;
+    throw new ApiError(data?.error || `HTTP ${res.status}`, res.status, retryAfter);
   }
   return data;
 }

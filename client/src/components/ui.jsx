@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 const cx = (...parts) => parts.filter(Boolean).join(' ');
 
 const BUTTON_BASE =
-  'inline-flex items-center justify-center gap-2.5 rounded-[3px] font-semibold whitespace-nowrap select-none ' +
+  'inline-flex items-center justify-center gap-2.5 rounded-[3px] font-semibold select-none ' +
   'transition-[background-color,box-shadow,transform,opacity] duration-200 ' +
   'active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 aria-busy:cursor-progress';
 
@@ -28,7 +28,9 @@ const BUTTON_SIZES = {
  * Renders a router <Link> when `to` is given, an <a> when `href` is given, otherwise a <button type="button">.
  */
 export function Button({ variant = 'outline', size = 'md', loading = false, block = false, className, href, to, children, ...rest }) {
-  const classes = cx(BUTTON_BASE, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], block && 'w-full', className);
+  // A full-width button wraps onto a second line in a narrow column (two product cards side by side
+  // on a 320px phone) instead of pushing the page wider than the screen.
+  const classes = cx(BUTTON_BASE, BUTTON_VARIANTS[variant], BUTTON_SIZES[size], block ? 'w-full whitespace-normal text-center leading-tight py-2' : 'whitespace-nowrap', className);
   if (to) {
     return (
       <Link to={to} className={classes} {...rest}>

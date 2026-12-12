@@ -1,62 +1,161 @@
-/* Rani chat panel — loaded with the panel chunk, not on page load. */
-/* Chat uses the pack yellow with maroon ink (docs/BRAND_COLOURS_FROM_PACK.md). */
-.chat-maroon {
-  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover));
-}
-.chat-maroon:hover { background: linear-gradient(135deg, var(--color-chat-hover), var(--color-chat)); }
+/* Rani chat window: loaded with the panel chunk, not on page load. Pack yellow with maroon ink
+   (docs/BRAND_COLOURS_FROM_PACK.md), on a warm ivory ground. Phones: full screen, following the
+   on-screen keyboard. From md: a floating card anchored where the launcher was. */
 
-.chat-header {
-  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover), var(--color-chat));
-  border-bottom: 1px solid var(--color-chat-deep);
-}
-
-.chat-messages {
-  background: linear-gradient(to bottom, var(--color-chat-ground-top), var(--color-chat-ground-bottom));
-  overscroll-behavior: contain;
-}
-
-.chat-messages::-webkit-scrollbar {
-  width: 6px;
-}
-.chat-messages::-webkit-scrollbar-track {
-  background: rgba(204, 180, 51, 0.1);
-}
-.chat-messages::-webkit-scrollbar-thumb {
-  background: var(--color-chat-deep);
-  border-radius: 3px;
-}
-
-.chat-bubble-user {
-  background: linear-gradient(135deg, var(--color-chat), var(--color-chat-hover));
-}
-
-.chat-bubble-ai {
-  background: var(--color-paper);
-  border: 1px solid var(--color-chat-line);
+.rani-panel {
+  --rani-radius: 1.25rem;
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  width: 100%; height: 100dvh;
+  background: var(--color-paper-pale);
   color: var(--color-ink);
-}
-
-.chat-bubble-error {
-  background: linear-gradient(135deg, var(--color-danger), var(--color-danger-strong));
-}
-
-.chat-typing {
-  background: var(--color-chat-line);
-  color: var(--color-ink);
-}
-
-.chat-input-bar {
-  background: linear-gradient(to right, var(--color-chat-note-from), var(--color-chat-note-to));
-}
-
-.chat-input {
-  border: 1px solid var(--color-chat-field-border);
-  background: var(--color-chat-field-bg);
-}
-
-.chat-input:focus {
-  border-color: var(--color-chat-deep);
-  box-shadow: 0 0 0 3px rgba(116, 45, 32, 0.15);
   outline: none;
+  animation: rani-in 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom right;
+}
+@media (min-width: 768px) {
+  .rani-panel {
+    width: min(25rem, calc(100vw - 3rem));
+    height: min(42rem, calc(100dvh - 3rem));
+    border-radius: var(--rani-radius);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+    box-shadow:
+      0 40px 80px -24px color-mix(in srgb, var(--color-ink) 50%, transparent),
+      0 12px 24px -12px color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+}
+@keyframes rani-in { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+
+/* Header */
+.rani-header {
+  position: relative; display: flex; align-items: center; gap: 0.8rem; flex-shrink: 0;
+  padding: max(0.85rem, env(safe-area-inset-top)) 0.6rem 0.85rem 1rem;
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, white 35%, transparent), transparent 55%),
+    linear-gradient(135deg, var(--color-chat-hover), var(--color-chat) 50%, var(--color-chat-deep));
+  color: var(--color-on-chat);
+}
+.rani-header::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+}
+.rani-title { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.rani-status { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.15rem; font-size: 0.75rem; font-weight: 600; opacity: 0.8; }
+
+/* The emblem from the loading screen, small: maroon disc, gold ring, Om. */
+.rani-avatar {
+  display: grid; place-items: center; flex-shrink: 0; border-radius: 9999px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-loader-maroon) 80%, white), var(--color-loader-maroon) 70%);
+  box-shadow: 0 0 0 2px var(--color-loader-gold-bright), 0 2px 6px color-mix(in srgb, var(--color-ink) 30%, transparent);
+}
+.rani-avatar img { width: 62%; height: 62%; object-fit: contain; filter: drop-shadow(0 0 3px rgb(204 180 51 / 0.7)); }
+.rani-avatar-sm { width: 1.75rem; height: 1.75rem; }
+.rani-avatar-md { width: 2.25rem; height: 2.25rem; }
+.rani-avatar-lg { width: 2.75rem; height: 2.75rem; }
+.rani-avatar-xl { width: 4.5rem; height: 4.5rem; box-shadow: 0 0 0 3px var(--color-loader-gold-bright), 0 0 0 9px color-mix(in srgb, var(--color-chat) 25%, transparent), 0 10px 24px -8px color-mix(in srgb, var(--color-ink) 45%, transparent); }
+.rani-avatar-gap { width: 1.75rem; flex-shrink: 0; }
+
+/* Messages */
+.rani-messages {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 1.25rem 1rem 1rem;
+  background:
+    radial-gradient(100% 60% at 50% 0%, color-mix(in srgb, var(--color-chat) 10%, transparent), transparent 70%),
+    var(--color-paper-pale);
+  scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--color-ink) 20%, transparent) transparent;
+}
+.rani-welcome { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100%; text-align: center; padding: 1rem 0.25rem; }
+.rani-welcome-title { margin-top: 1.25rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.015em; }
+.rani-welcome-text { margin-top: 0.4rem; max-width: 19rem; font-size: 0.9rem; line-height: 1.5; color: var(--color-muted); }
+.rani-suggestions { margin-top: 1.5rem; display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; width: 100%; max-width: 21rem; }
+.rani-suggestions .rani-chip { justify-content: flex-start; border-radius: 0.9rem; padding: 0.65rem 0.95rem; }
+
+.rani-thread { display: flex; flex-direction: column; gap: 0.3rem; list-style: none; margin: 0; padding: 0; }
+.rani-row { display: flex; align-items: flex-end; gap: 0.5rem; }
+.rani-row.is-first { margin-top: 0.6rem; }
+.rani-row.is-first:first-child { margin-top: 0; }
+.rani-row.is-user { justify-content: flex-end; }
+.rani-bubble {
+  max-width: min(85%, 22rem); padding: 0.65rem 0.95rem; border-radius: 1.1rem;
+  font-size: 0.95rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+  animation: rani-msg 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 768px) { .rani-bubble { font-size: 0.9rem; } }
+.rani-bubble-user {
+  background: linear-gradient(145deg, var(--color-chat-hover), var(--color-chat));
+  color: var(--color-on-chat); font-weight: 500; border-bottom-right-radius: 0.35rem;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+.rani-bubble-ai {
+  background: white; color: var(--color-ink); border: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+  border-bottom-left-radius: 0.35rem;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent), 0 6px 16px -10px color-mix(in srgb, var(--color-ink) 25%, transparent);
+}
+.rani-bubble-error {
+  background: color-mix(in srgb, var(--color-danger) 8%, white); color: var(--color-danger-strong);
+  border: 1px solid color-mix(in srgb, var(--color-danger) 30%, transparent); border-bottom-left-radius: 0.35rem;
+}
+@keyframes rani-msg { from { opacity: 0; transform: translateY(6px); } }
+
+.rani-typing { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.85rem 1rem; }
+.rani-typing i { width: 0.4rem; height: 0.4rem; border-radius: 9999px; background: var(--color-muted); opacity: 0.4; animation: rani-dot 1.2s ease-in-out infinite; }
+.rani-typing i:nth-child(3) { animation-delay: 0.15s; }
+.rani-typing i:nth-child(4) { animation-delay: 0.3s; }
+@keyframes rani-dot { 30% { opacity: 1; transform: translateY(-3px); } 60% { opacity: 0.4; transform: none; } }
+
+/* Offline notice */
+.rani-offline {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.15rem 0.6rem; flex-shrink: 0;
+  padding: 0.4rem 1rem; font-size: 0.8rem; text-align: center;
+  background: var(--color-chat-note-from); border-top: 1px solid var(--color-chat-line);
+}
+.rani-offline-link { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; font-weight: 700; color: var(--color-whatsapp); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Composer */
+.rani-composer {
+  flex-shrink: 0; padding: 0.75rem 0.85rem max(0.6rem, env(safe-area-inset-bottom));
+  background: white; border-top: 1px solid color-mix(in srgb, var(--color-ink) 9%, transparent);
+}
+.rani-field {
+  display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border-radius: 9999px; background: var(--color-paper-pale);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 16%, transparent);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rani-field:focus-within { border-color: var(--color-chat-deep); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-chat) 30%, transparent); }
+.rani-field input {
+  flex: 1; min-width: 0; height: 2.75rem; border: 0; background: transparent; outline: none;
+  font-size: 1rem; font-weight: 500; color: var(--color-ink);
+}
+@media (min-width: 768px) { .rani-field input { font-size: 0.92rem; } }
+.rani-field input::placeholder { color: color-mix(in srgb, var(--color-muted) 75%, transparent); }
+.rani-send {
+  display: grid; place-items: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 9999px;
+  background: var(--color-ink); color: var(--color-chat);
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+.rani-send:not(:disabled):hover { transform: scale(1.06); }
+.rani-send:disabled { background: color-mix(in srgb, var(--color-ink) 18%, transparent); color: white; cursor: not-allowed; }
+.rani-send:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.rani-note { margin-top: 0.5rem; text-align: center; font-size: 0.7rem; line-height: 1.4; color: var(--color-muted); }
+.rani-note a { font-weight: 700; color: var(--color-whatsapp); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Short screens (a phone on its side): tighter header and welcome, suggestions side by side. */
+@media (max-height: 560px) {
+  .rani-header { padding-top: max(0.5rem, env(safe-area-inset-top)); padding-bottom: 0.5rem; }
+  .rani-header .rani-avatar-lg { width: 2.25rem; height: 2.25rem; }
+  .rani-messages { padding-top: 0.75rem; }
+  .rani-welcome { padding-block: 0.25rem; }
+  .rani-avatar-xl { width: 2.75rem; height: 2.75rem; }
+  .rani-welcome-title { margin-top: 0.6rem; font-size: 1.05rem; }
+  .rani-welcome-text { display: none; }
+  .rani-suggestions { margin-top: 0.75rem; flex-direction: row; flex-wrap: wrap; justify-content: center; max-width: none; }
+  .rani-suggestions .rani-chip { min-height: 2.25rem; padding-block: 0.4rem; }
+  .rani-composer { padding-top: 0.5rem; }
+  .rani-note { display: none; }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rani-panel, .rani-bubble { animation: none; }
+  .rani-typing i { animation: none; opacity: 0.7; }
+  .rani-field, .rani-send { transition: none; }
+}
