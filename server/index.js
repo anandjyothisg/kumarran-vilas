@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import { Groq } from "groq-sdk";
 import dotenv from "dotenv";
-import rateLimit from "express-rate-limit";
+import { chatLimiters, allRoutesLimiter, groqBudget, describeLimits } from "./rateLimits.js";
 import { knowledgeBase } from "./knowledge.js";
 
 // Load environment variables
@@ -17,6 +17,7 @@ app.use((req, res, next) => {
   next();
 });
 
+// Used for req.ip and req.protocol only. Rate limits identify visitors in rateLimits.js.
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
 
@@ -46,21 +47,44 @@ app.use(cors({
     callback(new Error(`Not allowed by CORS: ${origin}`));
   },
   methods: ["GET", "POST"],
+  // lets the website read how long to wait after a 429
+  exposedHeaders: ["Retry-After", "RateLimit-Limit", "RateLimit-Remaining", "RateLimit-Reset"],
 }));
+
+// A light limit on every route (health checks, probes); the chat has its own, stricter ones.
+app.use(allRoutesLimiter);
 
 // Chat messages are short; anything bigger is rejected before it is parsed.
 app.use(express.json({ limit: "16kb" }));
 
 const MAX_MESSAGE_LENGTH = 1000; // mirrored in the client's input maxLength
 
-// Rate limit the chat endpoint only — it's unauthenticated and costs money per call
-const chatLimiter = rateLimit({
-  windowMs: 60 * 1000,
-  limit: 10,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: { error: "⚠️ Too many messages. Please wait a moment and try again." },
-});
+
+// The chat bubble shows plain text. The model sometimes adds markdown despite the prompt (tables on
+// broad questions), so turn it into plain lines here. If the reply hit the token ceiling, end it at
+// the last complete sentence or line instead of mid-word.
+function toPlainText(text, truncated) {
+  if (!text) return "";
+  let out = text
+    .replace(/\*\*(.+?)\*\*/gs, "$1")
+    .replace(/(^|[^*\w])\*([^*\n]+?)\*(?=[^*\w]|$)/gm, "$1$2")
+    .replace(/^#{1,6}[ \t]+/gm, "")
+    // a table's header row and its |---| separator go; each data row becomes "- a, b, c"
+    .replace(/^[ \t]*\|.*\|[ \t]*\n[ \t]*\|?[ \t]*:?-{2,}.*$/gm, "")
+    .replace(/^[ \t]*\|?[ \t]*:?-{2,}:?[ \t]*(\|[ \t]*:?-{2,}:?[ \t]*)*\|?[ \t]*$/gm, "")
+    .replace(/^[ \t]*\|(.+)\|[ \t]*$/gm, (_, row) => {
+      const cells = row.split("|").map((c) => c.trim()).filter(Boolean);
+      return cells.length ? "- " + cells.join(", ") : "";
+    })
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+  if (truncated) {
+    const cut = Math.max(out.lastIndexOf(". "), out.lastIndexOf("\n"), out.lastIndexOf("! "), out.lastIndexOf("? "));
+    if (cut > out.length * 0.4) out = out.slice(0, cut + 1).trim();
+    out += "\n\nFor the full list, please WhatsApp or call us. 🙏";
+  }
+  return out;
+}
 
 // 🤖 Model Configuration (current Groq lineup — verified live against /v1/models;
 // older names like llama-3.3-70b-versatile have been retired by Groq)
@@ -145,10 +169,9 @@ app.get("/", (req, res) => {
 });
 
 // Enhanced chat endpoint with detailed error handling
-app.post("/chat", chatLimiter, async (req, res) => {
+// Rejects bad input before any limit is spent on it.
+function validateChat(req, res, next) {
   const { message } = req.body ?? {};
-
-  // Input validation
   if (!message) {
     return res.status(400).json({ error: "Please type a message." });
   }
@@ -167,7 +190,12 @@ app.post("/chat", chatLimiter, async (req, res) => {
     console.error("❌ Validation Error: Empty message");
     return res.status(400).json({ error: "Please type a message." });
   }
+  next();
+}
 
+// Order matters: the visitor's own limits, then input checks, then the shop-wide Groq budget.
+app.post("/chat", ...chatLimiters, validateChat, groqBudget, async (req, res) => {
+  const { message } = req.body;
   try {
     // Check if Groq is initialized
     if (!groq) {
@@ -184,18 +212,21 @@ app.post("/chat", chatLimiter, async (req, res) => {
       messages: messages,
       model: SELECTED_MODEL,
       temperature: 0.3,
-      max_tokens: 400, // includes hidden reasoning tokens on gpt-oss
+      // Includes the hidden reasoning tokens on gpt-oss. 400 cut long answers off mid-table; the
+      // prompt keeps replies short, so this is a ceiling, not a target.
+      max_tokens: 1024,
       top_p: 1,
       stream: false,
       reasoning_effort: REASONING_EFFORT,
     });
 
-    // The chat bubble shows plain text, so strip any markdown emphasis/headings
-    // the model adds despite the prompt.
-    const aiReply = chatCompletion.choices?.[0]?.message?.content
-      ?.replace(/\*\*(.+?)\*\*/gs, "$1")
-      .replace(/^#{1,6}\s+/gm, "")
-      .trim();
+    const used = chatCompletion.usage?.total_tokens ?? 0;
+    res.locals.recordGroqUsage?.(used);
+    res.locals.groqUsageRecorded = true;
+    console.log(`🔢 Tokens used: ${used} (prompt ${chatCompletion.usage?.prompt_tokens ?? "?"}, reply ${chatCompletion.usage?.completion_tokens ?? "?"})`);
+
+    const choice = chatCompletion.choices?.[0];
+    const aiReply = toPlainText(choice?.message?.content, choice?.finish_reason === "length");
 
     if (!aiReply) {
       console.error("❌ No content in AI response");
@@ -227,7 +258,11 @@ app.post("/chat", chatLimiter, async (req, res) => {
       statusCode = 503;
       console.error("🔑 API Key issue detected");
     } else if (error.status === 429 || msg.includes("rate limit")) {
-      errorMessage = "⚠️ Too many requests. Please wait a moment and try again.";
+      // Groq's own limit for the account, despite the budget in rateLimits.js (for example another
+      // app using the same key). Pass on how long Groq asks us to wait.
+      const wait = Math.ceil(Number(error.headers?.["retry-after"])) || 30;
+      res.set("Retry-After", String(wait));
+      errorMessage = `Rani is helping many people right now. Please try again in about ${wait} seconds, or WhatsApp or call us directly. 🙏`;
       statusCode = 429;
     } else if (error.name === "APIConnectionTimeoutError" || msg.includes("timed out") || msg.includes("timeout")) {
       errorMessage = "⚠️ Request timed out. Please try again.";
@@ -237,8 +272,10 @@ app.post("/chat", chatLimiter, async (req, res) => {
       statusCode = 400;
     }
 
+    if (!res.locals.groqUsageRecorded) res.locals.recordGroqUsage?.(0);
     res.status(statusCode).json({ 
       error: errorMessage,
+      ...(statusCode === 429 && { retryAfter: Number(res.get("Retry-After")) || 30, scope: "shop" }),
       timestamp: new Date().toISOString(),
       ...(process.env.NODE_ENV === 'development' && { 
         debug: {
@@ -291,6 +328,7 @@ app.listen(PORT, () => {
   console.log(`📋 Available endpoints:`);
   console.log(`   GET  / - Health check`);
   console.log(`   POST /chat - Chat with Rani`);
+  console.log(`🚦 Rate limits: ${describeLimits()}`);
 }).on('error', (error) => {
   console.error("❌ Server failed to start:");
   console.error("Error:", error.message);
