@@ -105,7 +105,12 @@ const REASONING_EFFORT = "low";
 // Initialize Groq with better error handling
 let groq;
 try {
-  const apiKey = process.env.GROQ_API_KEY;
+  // A key pasted into a hosting dashboard often brings a space, a line break or quotes with it,
+  // which makes every call fail. Clean them off and say so (the key itself is never logged).
+  const rawKey = process.env.GROQ_API_KEY ?? "";
+  const apiKey = rawKey.trim().replace(/^["']+|["']+$/g, "").trim();
+  if (apiKey && apiKey !== rawKey) console.warn("⚠️ GROQ_API_KEY had spaces, a line break or quotes around it; they were removed.");
+  if (apiKey && !apiKey.startsWith("gsk_")) console.warn("⚠️ GROQ_API_KEY does not start with gsk_; check that it is a Groq API key.");
 
   if (!apiKey) {
     console.error("❌ GROQ_API_KEY not found in environment variables");
@@ -160,10 +165,34 @@ const SYSTEM_PROMPT = `${RANI_PERSONA}\n\nCONTEXT:\n${knowledgeBase
   .map((doc) => `### ${doc.title}\n${doc.content}`)
   .join("\n\n")}`;
 
+// Whether the AI can answer, checked against Groq at start-up and updated by every chat call.
+// Shown in the health check so a broken key or account is visible without reading the logs.
+// States only, never the key: ready, checking, key-rejected, model-unavailable, account-blocked,
+// groq-unreachable, groq-error-<status>.
+let aiState = "checking";
+function aiStateFrom(error) {
+  if (error.status === 401) return "key-rejected";
+  if (error.status === 404) return "model-unavailable";
+  if (error.status === 403 || error.status === 402) return "account-blocked";
+  if (error.status) return `groq-error-${error.status}`;
+  return "groq-unreachable";
+}
+groq.models
+  .retrieve(SELECTED_MODEL)
+  .then(() => {
+    aiState = "ready";
+    console.log(`✅ Groq accepted the API key and ${SELECTED_MODEL} is available`);
+  })
+  .catch((error) => {
+    aiState = aiStateFrom(error);
+    console.error(`❌ Groq start-up check failed: ${aiState} (${error.status ?? "no status"}) ${String(error.message).slice(0, 200)}`);
+  });
+
 app.get("/", (req, res) => {
   console.log("✅ Health check endpoint accessed");
   res.json({ 
     status: "✅ Rani AI Assistant is up and running at Palani Kumaran Vilas!",
+    ai: aiState,
     timestamp: new Date().toISOString(),
   });
 });
@@ -233,6 +262,7 @@ app.post("/chat", ...chatLimiters, validateChat, groqBudget, async (req, res) =>
       throw new Error("No content received from AI");
     }
 
+    aiState = "ready";
     console.log("✅ Chat request processed successfully");
 
     res.json({
@@ -253,7 +283,10 @@ app.post("/chat", ...chatLimiters, validateChat, groqBudget, async (req, res) =>
     let statusCode = 500;
 
     const msg = String(error.message || "").toLowerCase();
-    if (error.status === 401 || msg.includes("api key")) {
+    // Only Groq's own answers (an HTTP status) or a failed connection to Groq change the AI state.
+    if (error.status && error.status !== 429) aiState = aiStateFrom(error);
+    else if (/Connection/.test(error.constructor?.name ?? "")) aiState = "groq-unreachable";
+    if (error.status === 401 || error.status === 402 || error.status === 403 || error.status === 404 || msg.includes("api key")) {
       errorMessage = "⚠️ Rani is temporarily unavailable. Please call or WhatsApp us.";
       statusCode = 503;
       console.error("🔑 API Key issue detected");
