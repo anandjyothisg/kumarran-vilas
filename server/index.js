@@ -42,11 +42,17 @@ const normalizeOrigin = (value) => {
     return v.replace(/\/+$/, "").toLowerCase();
   }
 };
-const allowedOrigins = [...new Set((process.env.CORS_ALLOWED_ORIGINS || "")
-  .split(/[,\s]+/)
-  .map(normalizeOrigin)
-  .filter(Boolean))];
-if (!allowedOrigins.length) console.warn("⚠️ CORS_ALLOWED_ORIGINS is empty: the website will be refused. Set it in the host's environment settings.");
+// The shop's own public addresses are always allowed, so the chat cannot be broken by a typo in the
+// dashboard. CORS_ALLOWED_ORIGINS adds others (local development, a new domain).
+const SITE_ORIGINS = [
+  "https://kumarran-vilas.vercel.app",
+  "https://palanikumaranvilas.com",
+  "https://www.palanikumaranvilas.com",
+];
+const extraOrigins = (process.env.CORS_ALLOWED_ORIGINS || "").split(/[,\s]+/).map(normalizeOrigin).filter(Boolean);
+const allowedOrigins = [...new Set([...SITE_ORIGINS, ...extraOrigins])];
+const unknownExtras = extraOrigins.filter((o) => !SITE_ORIGINS.includes(o) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o));
+if (unknownExtras.length) console.warn("⚠️ CORS_ALLOWED_ORIGINS also allows:", unknownExtras, "(check these are intended; a misspelt address does nothing)");
 
 console.log("🌐 Allowed CORS origins:", allowedOrigins);
 
