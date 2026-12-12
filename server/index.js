@@ -31,17 +31,29 @@ app.use((req, res, next) => {
   next();
 });
 
-const allowedOrigins = (process.env.CORS_ALLOWED_ORIGINS || "")
-  .split(",")
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+// Forgiving about how the list was typed into the host's dashboard: quotes, spaces, line breaks,
+// a trailing slash or a path (as copied from the address bar) and capital letters are all ignored.
+// A browser's Origin is always scheme://host[:port], lower case, with no slash.
+const normalizeOrigin = (value) => {
+  const v = String(value).trim().replace(/^["']+|["']+$/g, "").trim();
+  try {
+    return new URL(v).origin.toLowerCase();
+  } catch {
+    return v.replace(/\/+$/, "").toLowerCase();
+  }
+};
+const allowedOrigins = [...new Set((process.env.CORS_ALLOWED_ORIGINS || "")
+  .split(/[,\s]+/)
+  .map(normalizeOrigin)
+  .filter(Boolean))];
+if (!allowedOrigins.length) console.warn("⚠️ CORS_ALLOWED_ORIGINS is empty: the website will be refused. Set it in the host's environment settings.");
 
 console.log("🌐 Allowed CORS origins:", allowedOrigins);
 
 app.use(cors({
   origin(origin, callback) {
     // Allow non-browser requests (no Origin header, e.g. curl/health checks)
-    if (!origin || allowedOrigins.includes(origin)) {
+    if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
       return callback(null, true);
     }
     callback(new Error(`Not allowed by CORS: ${origin}`));
