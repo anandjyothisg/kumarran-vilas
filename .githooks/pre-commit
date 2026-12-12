@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks a commit that would add something that looks like a real API key or password.
+# Enabled once per clone with:  git config core.hooksPath .githooks
+node client/scripts/check-secrets.mjs --staged || {
+  echo ""
+  echo "Commit stopped: see the files above. Nothing was committed."
+  exit 1
+}

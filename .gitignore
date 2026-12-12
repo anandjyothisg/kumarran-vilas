@@ -13,11 +13,15 @@ client/node_modules
 dist
 client/dist
 
-# Environment files
+# Environment files: secrets live in server/.env and the host's settings, never in git.
+# Covers .env.local, .env.development, .env.production.local and so on. The only env files
+# committed are the example (placeholders) and client/.env.production (a public URL only).
 .env
-server/.env
-client/.env
+.env.*
+!.env.example
 !client/.env.production
+*.pem
+*.key
 
 # Misc committed-by-mistake binaries
 client/ngrok.exe
